@@ -41,13 +41,29 @@ it('lists held emails and releases one, only for who may see the tickets', funct
         ->and(HeldEmailResource::getNavigationBadge())->toBeNull();
     Event::assertDispatchedTimes(InboundEmailReceived::class, 1);
 
-    Gate::policy(Ticket::class, get_class(new class
+    $policy = new class
     {
+        public static bool $viewAny = true;
+
         public function viewAny(): bool
+        {
+            return self::$viewAny;
+        }
+
+        public function create(): bool
         {
             return false;
         }
-    }));
+    };
+    Gate::policy(Ticket::class, $policy::class);
+
+    $other = $email('held');
+
+    livewire(ListHeldEmails::class)
+        ->assertCanSeeTableRecords([$other])
+        ->assertActionHidden(TestAction::make('release')->table($other));
+
+    $policy::$viewAny = false;
 
     $this->get(HeldEmailResource::getUrl())->assertForbidden();
 });

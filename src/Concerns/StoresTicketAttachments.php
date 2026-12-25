@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace JeffersonGoncalves\FilamentHelpDesk\Concerns;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use JeffersonGoncalves\HelpDesk\Facades\HelpDesk;
 use JeffersonGoncalves\HelpDesk\Models\Ticket;
@@ -20,53 +19,41 @@ use RuntimeException;
  * The upload fields use storeFiles(false): a file stays a temporary upload, which
  * Livewire cleans up by itself, until the ticket or the reply it belongs to
  * exists. Stored any earlier, a refused reply would leave it behind in the
- * attachment folder, where nothing refers to it. A field that does store its
- * files can still pass their disk-relative paths.
+ * attachment folder, where nothing refers to it. Anything else in the state, such
+ * as a path, was put there by the browser and is left alone.
  */
 trait StoresTicketAttachments
 {
     /**
-     * @param  array<array-key, string|TemporaryUploadedFile>  $files
+     * @param  array<array-key, mixed>  $files
      */
     protected function storeTicketAttachments(Ticket $ticket, array $files, Model $uploadedBy, ?TicketComment $comment = null): void
     {
-        $storage = Storage::disk(config('help-desk.ticket.attachment_disk', 'local'));
+        $files = array_filter($files, fn (mixed $file): bool => $file instanceof TemporaryUploadedFile);
 
         try {
             foreach ($files as $file) {
-                if ($file instanceof TemporaryUploadedFile) {
-                    $extension = $file->getClientOriginalExtension();
+                $extension = $file->getClientOriginalExtension();
 
-                    $this->storeTicketAttachment(
-                        $ticket,
-                        $file->get(),
-                        Str::ulid().($extension === '' ? '' : '.'.$extension),
-                        $file->getMimeType(),
-                        $uploadedBy,
-                        $comment,
-                    );
-
-                    continue;
-                }
-
-                $contents = $storage->get($file);
-
-                if ($contents === null) {
-                    continue;
-                }
-
-                $this->storeTicketAttachment($ticket, $contents, basename($file), $storage->mimeType($file), $uploadedBy, $comment);
+                $this->storeTicketAttachment(
+                    $ticket,
+                    $file->get(),
+                    Str::ulid().($extension === '' ? '' : '.'.$extension),
+                    $file->getMimeType(),
+                    $uploadedBy,
+                    $comment,
+                );
             }
         } finally {
             // Every file here is a staging copy. When one fails, the ones after
             // it have to go too: nothing would ever pick them up.
             foreach ($files as $file) {
-                $file instanceof TemporaryUploadedFile ? $file->delete() : $storage->delete($file);
+                $file->delete();
             }
         }
     }
 
-    private function storeTicketAttachment(Ticket $ticket, string $contents, string $fileName, string|false|null $mimeType, Model $uploadedBy, ?TicketComment $comment): void
+    private function storeTicketAttachment(Ticket $ticket, string $contents, string $fileName, string $mimeType, Model $uploadedBy, ?TicketComment $comment): void
     {
         // storeFromPath() reads a real filesystem path — it has to, since
         // the API driver base64-encodes the bytes into the signed body and

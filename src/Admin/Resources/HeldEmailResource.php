@@ -81,11 +81,23 @@ class HeldEmailResource extends Resource
      */
     public static function canViewAny(): bool
     {
-        /** @var class-string<TicketResource> $tickets */
-        $tickets = ConfiguredComponents::entry('filament-help-desk.admin.resources', 'ticket', TicketResource::class)
-            ?? TicketResource::class;
+        return static::getTicketResource()::canAccess();
+    }
 
-        return $tickets::canAccess();
+    /**
+     * Releasing an email opens a ticket, so it is for whoever may create one.
+     */
+    public static function canRelease(): bool
+    {
+        return static::canViewAny() && static::getTicketResource()::canCreate();
+    }
+
+    /** @return class-string<TicketResource> */
+    protected static function getTicketResource(): string
+    {
+        /** @var class-string<TicketResource> */
+        return ConfiguredComponents::entry('filament-help-desk.admin.resources', 'ticket', TicketResource::class)
+            ?? TicketResource::class;
     }
 
     public static function canCreate(): bool
@@ -136,7 +148,7 @@ class HeldEmailResource extends Resource
                     ->label(__('filament-help-desk::filament-help-desk.actions.release_email'))
                     ->icon(Heroicon::OutlinedInboxArrowDown)
                     ->color('primary')
-                    ->authorize(fn (): bool => static::canViewAny())
+                    ->authorize(fn (): bool => static::canRelease())
                     ->requiresConfirmation()
                     ->modalDescription(__('filament-help-desk::filament-help-desk.actions.release_email_description'))
                     ->action(function (InboundEmail $record): void {

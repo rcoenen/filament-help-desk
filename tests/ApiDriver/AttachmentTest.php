@@ -1,11 +1,13 @@
 <?php
 
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\StoresTicketAttachments;
 use JeffersonGoncalves\FilamentHelpDesk\Driver;
 use JeffersonGoncalves\FilamentHelpDesk\Tests\Factories\UserFactory;
 use JeffersonGoncalves\HelpDesk\Models\Ticket;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 /**
  * The trait's method is protected, as it should be — it is page plumbing, not
@@ -19,11 +21,11 @@ function attachmentUploader(): object
         use StoresTicketAttachments;
 
         /**
-         * @param  array<int, string>  $paths
+         * @param  array<int, mixed>  $files
          */
-        public function run(Ticket $ticket, array $paths, $uploadedBy): void
+        public function run(Ticket $ticket, array $files, $uploadedBy): void
         {
-            $this->storeTicketAttachments($ticket, $paths, $uploadedBy);
+            $this->storeTicketAttachments($ticket, $files, $uploadedBy);
         }
     };
 }
@@ -32,7 +34,9 @@ it('sends an upload through the repository instead of writing it to a disk', fun
     $uuid = '9f8e7d6c-5b4a-4938-8271-605f4e3d2c1b';
 
     Storage::fake('local');
-    Storage::disk('local')->put('help-desk/attachments/report.pdf', 'the file bytes');
+    $upload = TemporaryUploadedFile::generateHashNameWithOriginalNameEmbedded(UploadedFile::fake()->create('report.pdf'));
+    Storage::fake('tmp-for-tests')->put("livewire-tmp/{$upload}", 'the file bytes');
+    Storage::disk('local')->put('help-desk/attachments/other.pdf', 'of another ticket');
 
     Http::fake([
         "*/help-desk/api/tickets/{$uuid}/attachments" => Http::response([
@@ -52,19 +56,23 @@ it('sends an upload through the repository instead of writing it to a disk', fun
 
     attachmentUploader()->run(
         $ticket,
-        ['help-desk/attachments/report.pdf'],
+        [new TemporaryUploadedFile($upload, 'tmp-for-tests'), 'help-desk/attachments/other.pdf'],
         UserFactory::new()->create(),
     );
 
+    Http::assertSentCount(1);
     Http::assertSent(fn ($request): bool => $request->method() === 'POST'
         && str_contains($request->url(), "tickets/{$uuid}/attachments")
-        && $request['file_name'] === 'report.pdf'
+        && str_ends_with($request['file_name'], '.pdf')
         && base64_decode($request['contents']) === 'the file bytes');
 
     // The upload was a staging copy on the way to the central application.
     // Keeping it would leave the satellite holding a full second copy of every
     // file it ever sent, on a disk it has no other use for.
-    Storage::disk('local')->assertMissing('help-desk/attachments/report.pdf');
+    Storage::disk('tmp-for-tests')->assertMissing("livewire-tmp/{$upload}");
+
+    // A path is not an upload, so the file it points at is left alone.
+    Storage::disk('local')->assertExists('help-desk/attachments/other.pdf');
 });
 
 it('caps an upload at what the transport can carry inline', function (): void {
