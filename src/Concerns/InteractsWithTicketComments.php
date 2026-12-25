@@ -12,6 +12,7 @@ use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Component;
 use Illuminate\Support\Collection;
 use JeffersonGoncalves\FilamentHelpDesk\Driver;
+use JeffersonGoncalves\HelpDesk\Exceptions\UnauthorizedOperatorException;
 use JeffersonGoncalves\HelpDesk\Facades\HelpDesk;
 use JeffersonGoncalves\HelpDesk\Models\Ticket;
 use JeffersonGoncalves\HelpDesk\Models\TicketComment;
@@ -97,9 +98,21 @@ trait InteractsWithTicketComments
 
         $author = Filament::auth()->user();
 
-        $comment = ($data['is_internal'] ?? false)
-            ? HelpDesk::comments()->addNote(ticket: $ticket, author: $author, body: $data['body'])
-            : HelpDesk::comments()->addReply(ticket: $ticket, author: $author, body: $data['body']);
+        // The form is hidden on a deleted ticket, which stops nobody who had
+        // the page open or calls this directly.
+        if (! Driver::isApi() && ! Ticket::query()->whereKey($ticket->getKey())->exists()) {
+            abort(404);
+        }
+
+        try {
+            $comment = ($data['is_internal'] ?? false)
+                ? HelpDesk::comments()->addNote(ticket: $ticket, author: $author, body: $data['body'])
+                : HelpDesk::comments()->addReply(ticket: $ticket, author: $author, body: $data['body']);
+        } catch (UnauthorizedOperatorException) {
+            $this->onUnauthorizedReply($ticket);
+
+            return;
+        }
 
         $this->storeTicketAttachments($ticket, $data['attachments'] ?? [], $author, $comment);
 
@@ -110,12 +123,47 @@ trait InteractsWithTicketComments
             $this->record = HelpDesk::tickets()->findByUuid($ticket->uuid);
         }
 
-        $this->commentForm->fill();
+        $this->resetCommentForm();
 
         Notification::make()
             ->title(__('filament-help-desk::filament-help-desk.notifications.comment_added'))
             ->success()
             ->send();
+
+        $this->dispatch('$refresh');
+    }
+
+    protected function resetCommentForm(): void
+    {
+        $this->commentForm->fill();
+    }
+
+    protected function onUnauthorizedReply(Ticket $ticket): void
+    {
+        $fresh = Driver::isApi() ? null : $ticket->fresh();
+        $owner = $fresh?->resolvedAssignedTo();
+        $name = $owner?->getAttribute('name');
+
+        if (filled($name)) {
+            $ownerLabel = (string) $name;
+        } elseif ($fresh?->assigned_to_id !== null) {
+            $ownerLabel = '#'.$fresh->assigned_to_id;
+        } else {
+            $ownerLabel = null;
+        }
+
+        $message = $ownerLabel !== null
+            ? __('filament-help-desk::filament-help-desk.notifications.only_owner_replies', ['owner' => $ownerLabel])
+            : __('filament-help-desk::filament-help-desk.notifications.only_owner_replies_unassigned');
+
+        Notification::make()
+            ->title($message)
+            ->danger()
+            ->send();
+
+        if ($fresh !== null && $this->record instanceof Ticket) {
+            $this->record->refresh();
+        }
 
         $this->dispatch('$refresh');
     }

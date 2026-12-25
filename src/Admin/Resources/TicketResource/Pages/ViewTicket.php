@@ -24,6 +24,7 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\Collection;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\TicketResource;
+use JeffersonGoncalves\FilamentHelpDesk\Concerns\HandlesTicketOwnership;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\InteractsWithTicketComments;
 use JeffersonGoncalves\FilamentHelpDesk\Services\TicketContext;
 use JeffersonGoncalves\HelpDesk\Enums\TicketPriority;
@@ -38,6 +39,7 @@ use Symfony\Component\Mime\MimeTypes;
  */
 class ViewTicket extends ViewRecord
 {
+    use HandlesTicketOwnership;
     use InteractsWithTicketComments;
 
     /**
@@ -60,7 +62,52 @@ class ViewTicket extends ViewRecord
     {
         parent::mount($record);
 
-        $this->commentForm->fill();
+        $this->resetCommentForm();
+    }
+
+    protected function resetCommentForm(): void
+    {
+        $this->commentForm->fill([
+            'is_internal' => ! $this->canReplyPublicly(),
+        ]);
+    }
+
+    public function canReplyPublicly(): bool
+    {
+        $user = Filament::auth()->user();
+
+        return $user !== null && $this->record->canBeAnsweredBy($user);
+    }
+
+    public function canTakeTicket(): bool
+    {
+        return $this->record->assigned_to_id === null && static::getResource()::canEdit($this->record);
+    }
+
+    public function canTakeOverTicket(): bool
+    {
+        return static::isOwnedBySomeoneElse($this->record, Filament::auth()->user()) && static::getResource()::canEdit($this->record);
+    }
+
+    public function getTicketOwnerName(): string
+    {
+        return static::ticketOwnerName($this->record);
+    }
+
+    public function getTakeActionName(): string
+    {
+        return 'take';
+    }
+
+    protected function refreshAfterOwnershipChange(): void
+    {
+        $this->record->refresh();
+
+        if ($this->canReplyPublicly()) {
+            $this->commentData['is_internal'] = 0;
+        }
+
+        $this->dispatch('$refresh');
     }
 
     /**
@@ -98,14 +145,18 @@ class ViewTicket extends ViewRecord
                         1 => 'warning',
                     ])
                     ->stateCast(app(BooleanStateCast::class, ['isStoredAsInt' => true]))
-                    ->default(false)
+                    ->default(fn (): bool => ! $this->canReplyPublicly())
+                    ->visible(fn (): bool => $this->canReplyPublicly())
+                    ->dehydratedWhenHidden()
                     ->inline()
                     ->live()
                     ->required(),
 
                 Group::make([
                     RichEditor::make('body')
-                        ->label(__('filament-help-desk::filament-help-desk.comments.reply'))
+                        ->label(fn (): string => $this->canReplyPublicly()
+                            ? __('filament-help-desk::filament-help-desk.comments.reply')
+                            : __('filament-help-desk::filament-help-desk.comments.internal_note'))
                         ->required()
                         ->toolbarButtons([
                             'bold',
@@ -137,7 +188,7 @@ class ViewTicket extends ViewRecord
                         ->columnSpanFull(),
                 ])
                     ->extraAttributes(
-                        fn (Get $get): array => ['class' => $get('is_internal') ? 'fi-hd-comment-form-internal' : 'fi-hd-comment-form-public'],
+                        fn (Get $get): array => ['class' => ($get('is_internal') || ! $this->canReplyPublicly()) ? 'fi-hd-comment-form-internal' : 'fi-hd-comment-form-public'],
                     ),
             ])
             ->statePath('commentData');
@@ -145,6 +196,10 @@ class ViewTicket extends ViewRecord
 
     public function isInternalNote(): bool
     {
+        if (! $this->canReplyPublicly()) {
+            return true;
+        }
+
         return (bool) ($this->commentData['is_internal'] ?? false);
     }
 
@@ -166,6 +221,23 @@ class ViewTicket extends ViewRecord
         $operatorModel = config('help-desk.models.operator');
 
         return [
+            Actions\Action::make('take')
+                ->label(__('filament-help-desk::filament-help-desk.actions.take_ticket'))
+                ->icon(Heroicon::OutlinedUserPlus)
+                ->color('primary')
+                ->visible(fn (): bool => $this->canTakeTicket())
+                ->action(function (): void {
+                    static::attemptTakeTicket($this->record);
+                    $this->refreshAfterOwnershipChange();
+                }),
+
+            static::makeTakeOverAction(
+                canEdit: fn (Ticket $record): bool => static::getResource()::canEdit($record),
+                after: function (): void {
+                    $this->refreshAfterOwnershipChange();
+                },
+            ),
+
             Actions\Action::make('assign')
                 ->label(__('filament-help-desk::filament-help-desk.actions.assign'))
                 ->icon(Heroicon::OutlinedUserPlus)

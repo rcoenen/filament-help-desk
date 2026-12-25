@@ -44,7 +44,11 @@ final class DownloadTicketAttachmentController
             );
         }
 
-        $file = $record->attachments->firstWhere('uuid', $attachment);
+        // A file of a private note is not the requester's to open. The API sends
+        // only what the requester may see, so there the relation is the list.
+        $file = Driver::isApi()
+            ? $record->attachments->firstWhere('uuid', $attachment)
+            : $record->publicAttachments()->where('uuid', $attachment)->first();
 
         if ($file === null) {
             abort(Response::HTTP_NOT_FOUND);

@@ -51,6 +51,40 @@
                     :heading="__('filament-help-desk::filament-help-desk.actions.add_comment')"
                     icon="heroicon-o-paper-airplane"
                 >
+                    @if (! $this->canReplyPublicly())
+                        <div class="fi-hd-owner-only-notice">
+                            <span>
+                                @if ($this->record->assigned_to_id === null)
+                                    {{ __('filament-help-desk::filament-help-desk.comments.only_owner_replies_unassigned') }}
+                                @else
+                                    {{ __('filament-help-desk::filament-help-desk.comments.only_owner_replies_owned_by', [
+                                        'owner' => $this->getTicketOwnerName(),
+                                    ]) }}
+                                @endif
+                            </span>
+
+                            @if ($this->canTakeTicket())
+                                <x-filament::button
+                                    size="sm"
+                                    color="primary"
+                                    icon="heroicon-o-user-plus"
+                                    wire:click="mountAction('{{ $this->getTakeActionName() }}')"
+                                >
+                                    {{ __('filament-help-desk::filament-help-desk.actions.take_ticket') }}
+                                </x-filament::button>
+                            @elseif ($this->canTakeOverTicket())
+                                <x-filament::button
+                                    size="sm"
+                                    color="warning"
+                                    icon="heroicon-o-arrows-right-left"
+                                    wire:click="mountAction('take_over')"
+                                >
+                                    {{ __('filament-help-desk::filament-help-desk.actions.take_over') }}
+                                </x-filament::button>
+                            @endif
+                        </div>
+                    @endif
+
                     <form wire:submit="submitComment">
                         {{ $this->commentForm }}
 

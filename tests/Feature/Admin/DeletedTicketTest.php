@@ -73,7 +73,12 @@ it('opens a deleted ticket to look at, not to work on', function () {
         ->assertSuccessful()
         ->assertActionHidden('assign')
         ->assertActionHidden('reopen')
-        ->assertDontSeeHtml('wire:submit="submitComment"');
+        ->assertDontSeeHtml('wire:submit="submitComment"')
+        ->set('commentData.body', 'Sent past the hidden form')
+        ->call('submitComment')
+        ->assertNotFound();
+
+    expect($this->ticket->comments()->count())->toBe(0);
 
     $this->get(EditTicket::getUrl(['record' => $this->ticket->uuid]))->assertNotFound();
 });

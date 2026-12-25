@@ -33,12 +33,10 @@ trait HasDeletedTicketActions
             ->modalDescription(__('filament-help-desk::filament-help-desk.actions.erase_permanently_description'))
             ->modalSubmitActionLabel($label)
             ->successNotificationTitle(__('filament-help-desk::filament-help-desk.notifications.ticket_erased'))
+            ->failureNotificationTitle(__('filament-help-desk::filament-help-desk.notifications.ticket_not_erased'))
             // A plain forceDelete() would leave the stored files and the
-            // inbound emails behind.
-            ->using(function (Ticket $record): bool {
-                app(TicketEraser::class)->erase($record);
-
-                return true;
-            });
+            // inbound emails behind. Someone may have restored the ticket
+            // while this page was open: then it stays.
+            ->using(fn (Ticket $record): bool => app(TicketEraser::class)->erase($record, onlyIfDeleted: true));
     }
 }

@@ -92,6 +92,8 @@ return [
         'operator' => 'Operator',
         'other_open_tickets' => 'Other Open Tickets',
         'email_notifications' => 'Email Notifications',
+        'only_owner_replies' => 'Only owner may reply',
+        'only_owner_replies_help' => 'When enabled, only the assigned operator may send public replies. Everyone else can still write internal notes.',
     ],
 
     /*
@@ -160,6 +162,9 @@ return [
         'test_connection' => 'Test Connection',
         'enable_email_notifications' => 'Enable Emails',
         'disable_email_notifications' => 'Disable Emails',
+        'take_ticket' => 'Take this ticket',
+        'take_over' => 'Take over',
+        'take_over_confirmation' => 'This ticket is currently owned by :owner. Take it over?',
     ],
 
     /*
@@ -218,6 +223,8 @@ return [
         'empty' => 'No comments yet.',
         'reply_placeholder' => 'Write your reply...',
         'internal_note_help' => 'Internal notes are only visible to operators and admins.',
+        'only_owner_replies_unassigned' => 'This ticket has no owner yet. Take it to reply publicly.',
+        'only_owner_replies_owned_by' => 'Only :owner may reply publicly to this ticket.',
         'submitted' => 'Comment submitted successfully.',
         'ticket_closed_message' => 'This ticket is currently :status. Reopen it to add new replies.',
         'ticket_deleted_message' => 'This ticket is deleted. Restore it to reply.',
@@ -277,11 +284,18 @@ return [
         'ticket_reopened' => 'Ticket reopened.',
         'ticket_restored' => 'Ticket restored.',
         'ticket_erased' => 'Ticket erased permanently.',
+        'ticket_not_erased' => 'The ticket was not erased: it was restored, or is already gone.',
         'ticket_resolved' => 'Glad we could help! Your ticket is marked resolved.',
         'ticket_assigned' => 'Ticket assigned successfully.',
         'status_changed' => 'Status changed successfully.',
         'priority_changed' => 'Priority changed successfully.',
         'comment_added' => 'Comment added successfully.',
+        'ticket_taken' => 'You now own this ticket.',
+        'ticket_already_taken' => 'This ticket was just taken by :owner.',
+        'ticket_taken_over' => 'You have taken over this ticket.',
+        'tickets_taken_partial' => ':taken ticket(s) taken; :skipped already owned.',
+        'only_owner_replies' => 'Only the ticket owner (:owner) may post a public reply.',
+        'only_owner_replies_unassigned' => 'Take this ticket before posting a public reply.',
     ],
 
     /*

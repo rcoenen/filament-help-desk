@@ -29,9 +29,19 @@
                 </span>
             @endif
 
-            <span class="fi-hd-comment-time">
-                {{ $comment->created_at->diffForHumans() }}
-            </span>
+            @if (filled($dateTimeFormat ?? null))
+                <time
+                    class="fi-hd-comment-time"
+                    datetime="{{ $comment->created_at->toIso8601String() }}"
+                    title="{{ $comment->created_at->diffForHumans() }}"
+                >
+                    {{ $comment->created_at->copy()->setTimezone(\Filament\Support\Facades\FilamentTimezone::get())->translatedFormat($dateTimeFormat) }}
+                </time>
+            @else
+                <span class="fi-hd-comment-time">
+                    {{ $comment->created_at->diffForHumans() }}
+                </span>
+            @endif
         </div>
 
         <div class="fi-hd-comment-content prose prose-sm dark:prose-invert">

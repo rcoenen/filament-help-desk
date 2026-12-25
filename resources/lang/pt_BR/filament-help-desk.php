@@ -91,6 +91,8 @@ return [
         'operator' => 'Operador',
         'other_open_tickets' => 'Outros Chamados Abertos',
         'email_notifications' => 'Notificações por E-mail',
+        'only_owner_replies' => 'Apenas o responsável pode responder',
+        'only_owner_replies_help' => 'Quando ativado, apenas o operador atribuído pode enviar respostas públicas. Os demais ainda podem escrever notas internas.',
     ],
 
     /*
@@ -159,6 +161,9 @@ return [
         'test_connection' => 'Testar Conexão',
         'enable_email_notifications' => 'Ativar E-mails',
         'disable_email_notifications' => 'Desativar E-mails',
+        'take_ticket' => 'Assumir este ticket',
+        'take_over' => 'Assumir no lugar',
+        'take_over_confirmation' => 'Este ticket está atualmente com :owner. Deseja assumi-lo?',
     ],
 
     /*
@@ -217,6 +222,8 @@ return [
         'empty' => 'Nenhum comentário ainda.',
         'reply_placeholder' => 'Escreva sua resposta...',
         'internal_note_help' => 'Notas internas são visíveis apenas para operadores e administradores.',
+        'only_owner_replies_unassigned' => 'Este ticket ainda não tem responsável. Assuma-o para responder publicamente.',
+        'only_owner_replies_owned_by' => 'Apenas :owner pode responder publicamente a este ticket.',
         'submitted' => 'Comentário enviado com sucesso.',
         'ticket_closed_message' => 'Este ticket está atualmente :status. Reabra-o para adicionar novas respostas.',
         'ticket_deleted_message' => 'Este ticket foi excluído. Restaure-o para responder.',
@@ -275,11 +282,18 @@ return [
         'ticket_reopened' => 'Ticket reaberto.',
         'ticket_restored' => 'Ticket restaurado.',
         'ticket_erased' => 'Ticket excluído definitivamente.',
+        'ticket_not_erased' => 'O ticket não foi excluído: ele foi restaurado ou já não existe.',
         'ticket_resolved' => 'Que bom que ajudamos! Seu ticket foi marcado como resolvido.',
         'ticket_assigned' => 'Ticket atribuído com sucesso.',
         'status_changed' => 'Status alterado com sucesso.',
         'priority_changed' => 'Prioridade alterada com sucesso.',
         'comment_added' => 'Comentário adicionado com sucesso.',
+        'ticket_taken' => 'Agora você é o responsável por este ticket.',
+        'ticket_already_taken' => 'Este ticket acabou de ser assumido por :owner.',
+        'ticket_taken_over' => 'Você assumiu este ticket.',
+        'tickets_taken_partial' => ':taken ticket(s) assumido(s); :skipped já tinham responsável.',
+        'only_owner_replies' => 'Apenas o responsável pelo ticket (:owner) pode publicar uma resposta pública.',
+        'only_owner_replies_unassigned' => 'Assuma este ticket antes de publicar uma resposta pública.',
     ],
 
     /*

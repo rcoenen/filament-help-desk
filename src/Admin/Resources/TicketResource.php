@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace JeffersonGoncalves\FilamentHelpDesk\Admin\Resources;
 
 use BackedEnum;
+use Filament\Actions\Action;
 use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
@@ -19,6 +20,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Collection;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\TicketResource\Pages;
+use JeffersonGoncalves\FilamentHelpDesk\Concerns\HandlesTicketOwnership;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\HasDeletedTicketActions;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\HasTicketForm;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\HasTicketInfolist;
@@ -31,6 +33,7 @@ use JeffersonGoncalves\HelpDesk\Services\TicketService;
 
 class TicketResource extends Resource
 {
+    use HandlesTicketOwnership;
     use HasDeletedTicketActions;
     use HasTicketForm;
     use HasTicketInfolist;
@@ -79,6 +82,17 @@ class TicketResource extends Resource
             ->filters(static::getTicketTableFilters(showApplication: true, showCompany: true))
             ->defaultSort('created_at', 'desc')
             ->recordActions([
+                Action::make('take')
+                    ->label(__('filament-help-desk::filament-help-desk.actions.take_ticket'))
+                    ->icon(Heroicon::OutlinedUserPlus)
+                    ->color('primary')
+                    ->visible(fn (Ticket $record): bool => $record->assigned_to_id === null && static::canEdit($record))
+                    ->action(function (Ticket $record): void {
+                        static::attemptTakeTicket($record);
+                    }),
+                static::makeTakeOverAction(
+                    canEdit: fn (Ticket $record): bool => static::canEdit($record),
+                ),
                 ViewAction::make(),
                 EditAction::make()
                     ->hidden(fn (Ticket $record): bool => $record->trashed()),
