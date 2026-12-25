@@ -8,6 +8,7 @@ use Filament\Support\Facades\FilamentAsset;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\TicketResource as AdminTicketResource;
 use JeffersonGoncalves\FilamentHelpDesk\Contracts\KnowledgeBaseProvider;
 use JeffersonGoncalves\FilamentHelpDesk\Operator\Resources\TicketResource as OperatorTicketResource;
+use JeffersonGoncalves\FilamentHelpDesk\Services\TicketContext;
 use JeffersonGoncalves\FilamentHelpDesk\User\Resources\TicketResource as UserTicketResource;
 use JeffersonGoncalves\HelpDesk\Models\Department;
 use JeffersonGoncalves\HelpDesk\Models\Ticket;
@@ -26,6 +27,11 @@ class FilamentHelpDeskServiceProvider extends PackageServiceProvider
             ->hasConfigFile()
             ->hasViews()
             ->hasTranslations();
+    }
+
+    public function packageRegistered(): void
+    {
+        $this->app->singleton(TicketContext::class);
     }
 
     public function packageBooted(): void

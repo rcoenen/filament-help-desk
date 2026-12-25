@@ -26,6 +26,13 @@
         </x-filament::section>
     @endif
 
+    @php($contextItems = $this->getContextItems())
+
+    @if ($contextItems !== [])
+        <div class="fi-hd-view-ticket-grid">
+            <div class="fi-hd-view-ticket-main">
+    @endif
+
     {{-- Comments Timeline (admins can see internal notes) --}}
     <x-filament::section
         :heading="__('filament-help-desk::filament-help-desk.comments.reply')"
@@ -71,5 +78,22 @@
                 ]) }}
             </div>
         </x-filament::section>
+    @endif
+
+    @if ($contextItems !== [])
+            </div>
+
+            <div class="fi-hd-view-ticket-sidebar">
+                @foreach ($contextItems as $index => $item)
+                    @if ($item['type'] === 'livewire')
+                        @livewire($item['content'], ['ticket' => $this->record], key('ticket-context-'.$index.'-'.$this->record->getKey()))
+                    @else
+                        <x-filament::section>
+                            {{ $item['content'] }}
+                        </x-filament::section>
+                    @endif
+                @endforeach
+            </div>
+        </div>
     @endif
 </x-filament-panels::page>
