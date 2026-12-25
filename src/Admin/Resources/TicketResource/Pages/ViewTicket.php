@@ -17,9 +17,11 @@ use Filament\Schemas\Components\StateCasts\BooleanStateCast;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\Collection;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\TicketResource;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\InteractsWithTicketComments;
+use JeffersonGoncalves\FilamentHelpDesk\Services\TicketContext;
 use JeffersonGoncalves\HelpDesk\Enums\TicketPriority;
 use JeffersonGoncalves\HelpDesk\Enums\TicketStatus;
 use JeffersonGoncalves\HelpDesk\Models\Ticket;
@@ -131,6 +133,14 @@ class ViewTicket extends ViewRecord
     public function getComments(): Collection
     {
         return $this->getCommentsForTimeline();
+    }
+
+    /**
+     * @return array<int, array{type: 'livewire'|'content', content: Htmlable|string}>
+     */
+    public function getContextItems(): array
+    {
+        return app(TicketContext::class)->resolve($this->record);
     }
 
     protected function getHeaderActions(): array

@@ -65,6 +65,7 @@ return [
         'company' => 'Company',
         'created_at' => 'Created At',
         'updated_at' => 'Updated At',
+        'last_activity' => 'Last Activity',
         'closed_at' => 'Closed At',
         'due_at' => 'Due Date',
         'source' => 'Source',
@@ -258,6 +259,7 @@ return [
             'resolved_label' => 'Resolved',
         ],
         'my_assigned_tickets' => 'My Assigned Tickets',
+        'tickets_about_record' => 'Related Tickets',
     ],
 
     /*
