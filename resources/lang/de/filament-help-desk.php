@@ -227,6 +227,7 @@ return [
         'ticket_needs_take_over' => 'Dieses Ticket gehört :owner. Verwenden Sie „Übernehmen“, um den Besitzer zu ändern.',
         'tickets_assigned_partial' => ':assigned Ticket(s) zugewiesen; :skipped übersprungen, da sie bereits einen Besitzer haben.',
         'email_released' => 'E-Mail freigegeben.',
+        'email_not_held' => 'Diese E-Mail wird nicht mehr zurückgehalten.',
         'only_owner_replies' => 'Nur der Ticket-Eigentümer (:owner) darf eine öffentliche Antwort senden.',
         'only_owner_replies_unassigned' => 'Übernehmen Sie dieses Ticket, bevor Sie eine öffentliche Antwort senden.',
     ],

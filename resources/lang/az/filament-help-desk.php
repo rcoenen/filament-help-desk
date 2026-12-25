@@ -227,6 +227,7 @@ return [
         'ticket_needs_take_over' => 'Bu bilet :owner adlı şəxsə məxsusdur. Sahibini dəyişmək üçün «Təhvil al» seçimindən istifadə edin.',
         'tickets_assigned_partial' => ':assigned bilet təyin edildi; :skipped bilet artıq sahibi olduğu üçün ötürüldü.',
         'email_released' => 'E-məktub buraxıldı.',
+        'email_not_held' => 'Bu e-məktub artıq saxlanılmır.',
         'only_owner_replies' => 'Açıq cavabı yalnız biletin sahibi (:owner) göndərə bilər.',
         'only_owner_replies_unassigned' => 'Açıq cavab göndərməzdən əvvəl bu bileti götürün.',
     ],

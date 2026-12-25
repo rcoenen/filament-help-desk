@@ -227,6 +227,7 @@ return [
         'ticket_needs_take_over' => 'هذه التذكرة مملوكة لـ :owner. استخدم «تولي التذكرة» لتغيير مالكها.',
         'tickets_assigned_partial' => 'تم إسناد :assigned تذكرة؛ وتم تخطي :skipped لأن لها مالكًا بالفعل.',
         'email_released' => 'تم الإفراج عن الرسالة.',
+        'email_not_held' => 'لم تعد هذه الرسالة محجوزة.',
         'only_owner_replies' => 'يمكن لمالك التذكرة (:owner) فقط نشر رد عام.',
         'only_owner_replies_unassigned' => 'استلم هذه التذكرة قبل نشر رد عام.',
     ],

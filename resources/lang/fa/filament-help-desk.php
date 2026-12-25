@@ -227,6 +227,7 @@ return [
         'ticket_needs_take_over' => 'این تیکت در اختیار :owner است. برای تغییر مالک از «تحویل گرفتن» استفاده کنید.',
         'tickets_assigned_partial' => ':assigned تیکت واگذار شد؛ :skipped تیکت چون از قبل مالک دارد رد شد.',
         'email_released' => 'ایمیل آزاد شد.',
+        'email_not_held' => 'این ایمیل دیگر نگه داشته نشده است.',
         'only_owner_replies' => 'فقط مالک تیکت (:owner) می‌تواند پاسخ عمومی ارسال کند.',
         'only_owner_replies_unassigned' => 'پیش از ارسال پاسخ عمومی، این تیکت را بر عهده بگیرید.',
     ],

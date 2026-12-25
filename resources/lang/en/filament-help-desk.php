@@ -307,6 +307,7 @@ return [
         'ticket_needs_take_over' => 'This ticket belongs to :owner. Use Take over to change its owner.',
         'tickets_assigned_partial' => ':assigned ticket(s) assigned; :skipped skipped, as they already have an owner.',
         'email_released' => 'Email released.',
+        'email_not_held' => 'This email is no longer held.',
         'only_owner_replies' => 'Only the ticket owner (:owner) may post a public reply.',
         'only_owner_replies_unassigned' => 'Take this ticket before posting a public reply.',
     ],

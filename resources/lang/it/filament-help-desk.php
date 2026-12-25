@@ -227,6 +227,7 @@ return [
         'ticket_needs_take_over' => 'Questo ticket è di :owner. Usa Subentra per cambiare assegnatario.',
         'tickets_assigned_partial' => ':assigned ticket assegnati; :skipped ignorati perché hanno già un assegnatario.',
         'email_released' => 'Email rilasciata.',
+        'email_not_held' => 'Questa email non è più trattenuta.',
         'only_owner_replies' => 'Solo il proprietario del ticket (:owner) può pubblicare una risposta pubblica.',
         'only_owner_replies_unassigned' => 'Prendi questo ticket prima di pubblicare una risposta pubblica.',
     ],

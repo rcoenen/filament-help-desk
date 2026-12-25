@@ -227,6 +227,7 @@ return [
         'ticket_needs_take_over' => 'Dit ticket is van :owner. Gebruik Overnemen om de eigenaar te wijzigen.',
         'tickets_assigned_partial' => ':assigned ticket(s) toegewezen; :skipped overgeslagen omdat ze al een eigenaar hebben.',
         'email_released' => 'E-mail vrijgegeven.',
+        'email_not_held' => 'Deze e-mail wordt niet meer vastgehouden.',
         'only_owner_replies' => 'Alleen de eigenaar van het ticket (:owner) mag een openbare reactie plaatsen.',
         'only_owner_replies_unassigned' => 'Pak dit ticket op voordat je een openbare reactie plaatst.',
     ],

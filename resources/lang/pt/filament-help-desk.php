@@ -227,6 +227,7 @@ return [
         'ticket_needs_take_over' => 'Este pedido pertence a :owner. Utilize Assumir em substituição para mudar o responsável.',
         'tickets_assigned_partial' => ':assigned pedido(s) atribuído(s); :skipped ignorado(s) por já terem responsável.',
         'email_released' => 'E-mail libertado.',
+        'email_not_held' => 'Este e-mail já não está retido.',
         'only_owner_replies' => 'Apenas o responsável pelo pedido (:owner) pode publicar uma resposta pública.',
         'only_owner_replies_unassigned' => 'Assuma este pedido antes de publicar uma resposta pública.',
     ],

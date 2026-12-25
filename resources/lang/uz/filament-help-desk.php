@@ -227,6 +227,7 @@ return [
         'ticket_needs_take_over' => 'Bu murojaat :owner nomida. Egasini oʻzgartirish uchun «Qabul qilib olish»dan foydalaning.',
         'tickets_assigned_partial' => ':assigned ta murojaat tayinlandi; :skipped tasi egasi borligi uchun oʻtkazib yuborildi.',
         'email_released' => 'Xat oʻtkazildi.',
+        'email_not_held' => 'Bu xat endi ushlab turilmayapti.',
         'only_owner_replies' => 'Ommaviy javobni faqat murojaat egasi (:owner) yozishi mumkin.',
         'only_owner_replies_unassigned' => 'Ommaviy javob yozishdan oldin bu murojaatni oling.',
     ],

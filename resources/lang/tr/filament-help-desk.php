@@ -227,6 +227,7 @@ return [
         'ticket_needs_take_over' => 'Bu talep :owner üzerinde. Sahibini değiştirmek için Devral seçeneğini kullanın.',
         'tickets_assigned_partial' => ':assigned talep atandı; :skipped talep zaten bir sahibi olduğu için atlandı.',
         'email_released' => 'E-posta serbest bırakıldı.',
+        'email_not_held' => 'Bu e-posta artık bekletilmiyor.',
         'only_owner_replies' => 'Yalnızca talep sahibi (:owner) herkese açık yanıt gönderebilir.',
         'only_owner_replies_unassigned' => 'Herkese açık yanıt göndermeden önce bu talebi üstlenin.',
     ],

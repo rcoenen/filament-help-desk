@@ -227,6 +227,7 @@ return [
         'ticket_needs_take_over' => 'यह टिकट :owner के पास है। इसका मालिक बदलने के लिए "अधिकार लें" का उपयोग करें।',
         'tickets_assigned_partial' => ':assigned टिकट सौंपे गए; :skipped छोड़ दिए गए क्योंकि उनका मालिक पहले से है।',
         'email_released' => 'ईमेल जारी किया गया।',
+        'email_not_held' => 'यह ईमेल अब रोका हुआ नहीं है।',
         'only_owner_replies' => 'केवल टिकट का स्वामी (:owner) ही सार्वजनिक उत्तर पोस्ट कर सकता है।',
         'only_owner_replies_unassigned' => 'सार्वजनिक उत्तर पोस्ट करने से पहले यह टिकट लें।',
     ],

@@ -227,6 +227,7 @@ return [
         'ticket_needs_take_over' => '此工单由 :owner 负责。如需更换负责人，请使用“接管”。',
         'tickets_assigned_partial' => '已分配 :assigned 个工单；:skipped 个因已有负责人而跳过。',
         'email_released' => '邮件已放行。',
+        'email_not_held' => '此邮件已不再被保留。',
         'only_owner_replies' => '只有工单负责人（:owner）可以发布公开回复。',
         'only_owner_replies_unassigned' => '发布公开回复前请先接手此工单。',
     ],

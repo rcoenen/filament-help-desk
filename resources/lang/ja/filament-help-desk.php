@@ -227,6 +227,7 @@ return [
         'ticket_needs_take_over' => 'このチケットは :owner が担当しています。担当者を変更するには「引き継ぐ」を使用してください。',
         'tickets_assigned_partial' => ':assigned 件のチケットを割り当てました。:skipped 件は既に担当者がいるためスキップしました。',
         'email_released' => 'メールの保留を解除しました。',
+        'email_not_held' => 'このメールはすでに保留されていません。',
         'only_owner_replies' => '公開返信を投稿できるのはチケット担当者（:owner）のみです。',
         'only_owner_replies_unassigned' => '公開返信を投稿する前に、このチケットを担当してください。',
     ],

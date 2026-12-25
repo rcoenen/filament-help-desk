@@ -140,11 +140,12 @@ class HeldEmailResource extends Resource
                     ->requiresConfirmation()
                     ->modalDescription(__('filament-help-desk::filament-help-desk.actions.release_email_description'))
                     ->action(function (InboundEmail $record): void {
-                        app(InboundEmailService::class)->release($record);
+                        // A colleague may have been first.
+                        $released = app(InboundEmailService::class)->release($record);
 
                         Notification::make()
-                            ->title(__('filament-help-desk::filament-help-desk.notifications.email_released'))
-                            ->success()
+                            ->title(__('filament-help-desk::filament-help-desk.notifications.'.($released ? 'email_released' : 'email_not_held')))
+                            ->status($released ? 'success' : 'warning')
                             ->send();
                     }),
             ]);

@@ -227,6 +227,7 @@ return [
         'ticket_needs_take_over' => 'Este ticket pertenece a :owner. Usa Asumir ticket para cambiar el responsable.',
         'tickets_assigned_partial' => ':assigned ticket(s) asignado(s); :skipped omitido(s) porque ya tienen responsable.',
         'email_released' => 'Correo liberado.',
+        'email_not_held' => 'Este correo ya no está retenido.',
         'only_owner_replies' => 'Solo el propietario del ticket (:owner) puede publicar una respuesta pública.',
         'only_owner_replies_unassigned' => 'Toma este ticket antes de publicar una respuesta pública.',
     ],

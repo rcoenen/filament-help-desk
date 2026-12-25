@@ -227,6 +227,7 @@ return [
         'ticket_needs_take_over' => 'To zgłoszenie należy do :owner. Użyj opcji „Przejmij od właściciela”, aby zmienić właściciela.',
         'tickets_assigned_partial' => 'Przypisane zgłoszenia: :assigned; pominięte, bo mają już właściciela: :skipped.',
         'email_released' => 'E-mail zwolniony.',
+        'email_not_held' => 'Ten e-mail nie jest już wstrzymany.',
         'only_owner_replies' => 'Tylko właściciel zgłoszenia (:owner) może dodać publiczną odpowiedź.',
         'only_owner_replies_unassigned' => 'Przejmij to zgłoszenie przed dodaniem publicznej odpowiedzi.',
     ],
