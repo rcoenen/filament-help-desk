@@ -89,8 +89,10 @@ trait HasTicketInfolist
                             ->placeholder(__('filament-help-desk::filament-help-desk.placeholders.unassigned')),
                     ]),
 
+                    // Whoever wrote by mail has no account to look the address up in.
                     TextEntry::make('requester_name')
-                        ->label(__('filament-help-desk::filament-help-desk.fields.requester')),
+                        ->label(__('filament-help-desk::filament-help-desk.fields.requester'))
+                        ->helperText(fn (Ticket $record): ?string => $record->isFromGuest() ? $record->requesterEmail() : null),
 
                     // Only the panels that serve several applications ask for
                     // this, and only tickets that came from an identified
