@@ -22,6 +22,7 @@ use Illuminate\Database\Eloquent\Model;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\HasTicketForm;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\HasTicketInfolist;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\HasTicketTable;
+use JeffersonGoncalves\FilamentHelpDesk\ConfiguredComponents;
 use JeffersonGoncalves\FilamentHelpDesk\Operator\Resources\TicketResource\Pages;
 use JeffersonGoncalves\HelpDesk\Enums\TicketPriority;
 use JeffersonGoncalves\HelpDesk\Enums\TicketStatus;
@@ -243,7 +244,7 @@ class TicketResource extends Resource
 
     public static function shouldRegisterNavigation(): bool
     {
-        return config('filament-help-desk.operator.resource') !== null;
+        return ConfiguredComponents::one('filament-help-desk.operator.resource', static::class) !== null;
     }
 
     public static function getPages(): array

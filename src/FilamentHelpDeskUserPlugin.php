@@ -19,11 +19,11 @@ class FilamentHelpDeskUserPlugin implements Plugin
 
     public function register(Panel $panel): void
     {
-        $panel->resources([
-            config('filament-help-desk.user.resource', TicketResource::class),
-        ]);
+        $resource = ConfiguredComponents::one('filament-help-desk.user.resource', TicketResource::class);
 
-        $panel->widgets(config('filament-help-desk.user.widgets', []));
+        $panel->resources($resource !== null ? [$resource] : []);
+
+        $panel->widgets(ConfiguredComponents::list('filament-help-desk.user.widgets'));
 
         // Registered on the panel rather than as a package route, so it
         // inherits the panel's own authentication: whoever may see the ticket
