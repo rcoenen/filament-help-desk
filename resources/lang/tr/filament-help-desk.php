@@ -112,6 +112,8 @@ return [
         'add_comment' => 'Yorum ekle',
         'delete' => 'Sil',
         'restore' => 'Geri yükle',
+        'erase_permanently' => 'Kalıcı olarak sil',
+        'erase_permanently_description' => 'Talep, yanıtları, ekleri ve talebin oluşturulduğu e-postalar silinir. Bu işlem geri alınamaz.',
         'test_connection' => 'Bağlantıyı test et',
         'enable_email_notifications' => 'E-postaları etkinleştir',
         'disable_email_notifications' => 'E-postaları devre dışı bırak',
@@ -151,6 +153,7 @@ return [
         'internal_note_help' => 'Dahili notları yalnızca operatörler ve yöneticiler görebilir.',
         'submitted' => 'Yorum başarıyla gönderildi.',
         'ticket_closed_message' => 'Bu talep şu anda :status durumunda. Yeni yanıt eklemek için yeniden açın.',
+        'ticket_deleted_message' => 'Bu talep silinmiş. Yanıtlamak için geri yükleyin.',
     ],
     'widgets' => [
         'admin_stats' => [
@@ -192,6 +195,8 @@ return [
         'ticket_updated' => 'Talep başarıyla güncellendi.',
         'ticket_closed' => 'Talep kapatıldı.',
         'ticket_reopened' => 'Talep yeniden açıldı.',
+        'ticket_restored' => 'Talep geri yüklendi.',
+        'ticket_erased' => 'Talep kalıcı olarak silindi.',
         'ticket_resolved' => 'Yardımcı olabildiğimize sevindik! Talebiniz çözüldü olarak işaretlendi.',
         'ticket_assigned' => 'Talep başarıyla atandı.',
         'status_changed' => 'Durum başarıyla değiştirildi.',

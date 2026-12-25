@@ -38,7 +38,13 @@
     </x-filament::section>
 
     {{-- Reply / Note Form --}}
-    @if (in_array($this->record->status, [
+    @if ($this->record->trashed())
+        <x-filament::section>
+            <div class="fi-hd-ticket-closed-message">
+                {{ __('filament-help-desk::filament-help-desk.comments.ticket_deleted_message') }}
+            </div>
+        </x-filament::section>
+    @elseif (in_array($this->record->status, [
         \JeffersonGoncalves\HelpDesk\Enums\TicketStatus::Open,
         \JeffersonGoncalves\HelpDesk\Enums\TicketStatus::Pending,
         \JeffersonGoncalves\HelpDesk\Enums\TicketStatus::InProgress,

@@ -17,6 +17,10 @@ use Filament\Schemas\Components\StateCasts\BooleanStateCast;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\Collection;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\TicketResource;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\InteractsWithTicketComments;
@@ -55,6 +59,20 @@ class ViewTicket extends ViewRecord
         parent::mount($record);
 
         $this->commentForm->fill();
+    }
+
+    /**
+     * A deleted ticket can be opened here, to look before restoring or erasing
+     * it. The edit page keeps refusing it.
+     */
+    protected function resolveRecord(int|string $key): Model
+    {
+        return TicketResource::resolveRecordRouteBinding(
+            $key,
+            fn (Builder $query): Builder => $query
+                ->withoutGlobalScope(SoftDeletingScope::class)
+                ->useWritePdo(),
+        ) ?? throw (new ModelNotFoundException)->setModel(Ticket::class, [$key]);
     }
 
     public function commentForm(Schema $schema): Schema
@@ -142,6 +160,7 @@ class ViewTicket extends ViewRecord
                 ->label(__('filament-help-desk::filament-help-desk.actions.assign'))
                 ->icon(Heroicon::OutlinedUserPlus)
                 ->color('info')
+                ->hidden(fn (): bool => $this->record->trashed())
                 ->form([
                     Select::make('assigned_to_id')
                         ->label(__('filament-help-desk::filament-help-desk.fields.assigned_to'))
@@ -179,6 +198,7 @@ class ViewTicket extends ViewRecord
                 ->label(__('filament-help-desk::filament-help-desk.actions.change_status'))
                 ->icon(Heroicon::OutlinedArrowPath)
                 ->color('warning')
+                ->hidden(fn (): bool => $this->record->trashed())
                 ->form([
                     Select::make('status')
                         ->label(__('filament-help-desk::filament-help-desk.fields.status'))
@@ -215,6 +235,7 @@ class ViewTicket extends ViewRecord
                 ->label(__('filament-help-desk::filament-help-desk.actions.change_priority'))
                 ->icon(Heroicon::OutlinedFlag)
                 ->color('info')
+                ->hidden(fn (): bool => $this->record->trashed())
                 ->form([
                     Select::make('priority')
                         ->label(__('filament-help-desk::filament-help-desk.fields.priority'))
@@ -251,6 +272,7 @@ class ViewTicket extends ViewRecord
                 ->label(__('filament-help-desk::filament-help-desk.actions.close_ticket'))
                 ->icon(Heroicon::OutlinedXCircle)
                 ->color('danger')
+                ->hidden(fn (): bool => $this->record->trashed())
                 ->requiresConfirmation()
                 ->visible(fn (): bool => ! in_array($this->record->status, [
                     TicketStatus::Closed,
@@ -278,6 +300,7 @@ class ViewTicket extends ViewRecord
                 ->label(__('filament-help-desk::filament-help-desk.actions.reopen_ticket'))
                 ->icon(Heroicon::OutlinedArrowPath)
                 ->color('warning')
+                ->hidden(fn (): bool => $this->record->trashed())
                 ->requiresConfirmation()
                 ->visible(fn (): bool => in_array($this->record->status, [
                     TicketStatus::Closed,
@@ -303,6 +326,10 @@ class ViewTicket extends ViewRecord
 
             Actions\DeleteAction::make()
                 ->requiresConfirmation(),
+
+            TicketResource::getRestoreTicketAction(),
+
+            TicketResource::getEraseTicketAction(),
         ];
     }
 

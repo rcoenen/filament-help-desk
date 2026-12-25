@@ -112,6 +112,8 @@ return [
         'add_comment' => '添加评论',
         'delete' => '删除',
         'restore' => '恢复',
+        'erase_permanently' => '永久删除',
+        'erase_permanently_description' => '工单及其回复、附件和来源邮件都将被删除。此操作无法撤销。',
         'test_connection' => '测试连接',
         'enable_email_notifications' => '启用邮件',
         'disable_email_notifications' => '停用邮件',
@@ -151,6 +153,7 @@ return [
         'internal_note_help' => '内部备注仅客服人员和管理员可见。',
         'submitted' => '评论提交成功。',
         'ticket_closed_message' => '此工单当前状态为 :status。请重新打开后再添加回复。',
+        'ticket_deleted_message' => '此工单已删除。如需回复，请先恢复。',
     ],
     'widgets' => [
         'admin_stats' => [
@@ -192,6 +195,8 @@ return [
         'ticket_updated' => '工单更新成功。',
         'ticket_closed' => '工单已关闭。',
         'ticket_reopened' => '工单已重新打开。',
+        'ticket_restored' => '工单已恢复。',
+        'ticket_erased' => '工单已永久删除。',
         'ticket_resolved' => '很高兴能帮到你！你的工单已标记为已解决。',
         'ticket_assigned' => '工单分配成功。',
         'status_changed' => '状态更改成功。',

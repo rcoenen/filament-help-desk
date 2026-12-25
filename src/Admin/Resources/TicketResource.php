@@ -19,6 +19,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Collection;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\TicketResource\Pages;
+use JeffersonGoncalves\FilamentHelpDesk\Concerns\HasDeletedTicketActions;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\HasTicketForm;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\HasTicketInfolist;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\HasTicketTable;
@@ -29,6 +30,7 @@ use JeffersonGoncalves\HelpDesk\Services\TicketService;
 
 class TicketResource extends Resource
 {
+    use HasDeletedTicketActions;
     use HasTicketForm;
     use HasTicketInfolist;
     use HasTicketTable;
@@ -77,9 +79,12 @@ class TicketResource extends Resource
             ->defaultSort('created_at', 'desc')
             ->recordActions([
                 ViewAction::make(),
-                EditAction::make(),
+                EditAction::make()
+                    ->hidden(fn (Ticket $record): bool => $record->trashed()),
                 DeleteAction::make()
                     ->requiresConfirmation(),
+                static::getRestoreTicketAction(),
+                static::getEraseTicketAction(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

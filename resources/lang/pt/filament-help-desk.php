@@ -112,6 +112,8 @@ return [
         'add_comment' => 'Adicionar comentário',
         'delete' => 'Eliminar',
         'restore' => 'Restaurar',
+        'erase_permanently' => 'Eliminar definitivamente',
+        'erase_permanently_description' => 'O pedido, as respostas, os anexos e os e-mails que lhe deram origem serão eliminados. Esta ação não pode ser anulada.',
         'test_connection' => 'Testar ligação',
         'enable_email_notifications' => 'Ativar e-mails',
         'disable_email_notifications' => 'Desativar e-mails',
@@ -151,6 +153,7 @@ return [
         'internal_note_help' => 'As notas internas só são visíveis para operadores e administradores.',
         'submitted' => 'Comentário enviado com sucesso.',
         'ticket_closed_message' => 'Este pedido está atualmente :status. Reabra-o para adicionar novas respostas.',
+        'ticket_deleted_message' => 'Este pedido foi eliminado. Restaure-o para responder.',
     ],
     'widgets' => [
         'admin_stats' => [
@@ -192,6 +195,8 @@ return [
         'ticket_updated' => 'Pedido atualizado com sucesso.',
         'ticket_closed' => 'Pedido fechado.',
         'ticket_reopened' => 'Pedido reaberto.',
+        'ticket_restored' => 'Pedido restaurado.',
+        'ticket_erased' => 'Pedido eliminado definitivamente.',
         'ticket_resolved' => 'Ainda bem que pudemos ajudar! O seu pedido foi marcado como resolvido.',
         'ticket_assigned' => 'Pedido atribuído com sucesso.',
         'status_changed' => 'Estado alterado com sucesso.',

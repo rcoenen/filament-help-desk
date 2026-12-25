@@ -112,6 +112,8 @@ return [
         'add_comment' => 'Dodaj komentarz',
         'delete' => 'Usuń',
         'restore' => 'Przywróć',
+        'erase_permanently' => 'Usuń trwale',
+        'erase_permanently_description' => 'Zgłoszenie, odpowiedzi, załączniki oraz wiadomości e-mail, z których powstało, zostaną usunięte. Tej operacji nie można cofnąć.',
         'test_connection' => 'Testuj połączenie',
         'enable_email_notifications' => 'Włącz e-maile',
         'disable_email_notifications' => 'Wyłącz e-maile',
@@ -151,6 +153,7 @@ return [
         'internal_note_help' => 'Notatki wewnętrzne są widoczne tylko dla operatorów i administratorów.',
         'submitted' => 'Komentarz został wysłany.',
         'ticket_closed_message' => 'To zgłoszenie ma obecnie status: :status. Otwórz je ponownie, aby dodać nowe odpowiedzi.',
+        'ticket_deleted_message' => 'To zgłoszenie jest usunięte. Przywróć je, aby odpowiedzieć.',
     ],
     'widgets' => [
         'admin_stats' => [
@@ -192,6 +195,8 @@ return [
         'ticket_updated' => 'Zgłoszenie zostało zaktualizowane.',
         'ticket_closed' => 'Zgłoszenie zamknięte.',
         'ticket_reopened' => 'Zgłoszenie otwarte ponownie.',
+        'ticket_restored' => 'Zgłoszenie przywrócone.',
+        'ticket_erased' => 'Zgłoszenie trwale usunięte.',
         'ticket_resolved' => 'Cieszymy się, że mogliśmy pomóc! Twoje zgłoszenie oznaczono jako rozwiązane.',
         'ticket_assigned' => 'Zgłoszenie zostało przypisane.',
         'status_changed' => 'Status został zmieniony.',

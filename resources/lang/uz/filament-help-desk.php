@@ -112,6 +112,8 @@ return [
         'add_comment' => 'Izoh qoʻshish',
         'delete' => 'Oʻchirish',
         'restore' => 'Tiklash',
+        'erase_permanently' => 'Butunlay oʻchirish',
+        'erase_permanently_description' => 'Murojaat, uning javoblari, ilovalari va u yaratilgan elektron xatlar oʻchiriladi. Bu amalni ortga qaytarib boʻlmaydi.',
         'test_connection' => 'Ulanishni tekshirish',
         'enable_email_notifications' => 'Xatlarni yoqish',
         'disable_email_notifications' => 'Xatlarni o\'chirish',
@@ -151,6 +153,7 @@ return [
         'internal_note_help' => 'Ichki izohlarni faqat operatorlar va administratorlar koʻradi.',
         'submitted' => 'Izoh muvaffaqiyatli yuborildi.',
         'ticket_closed_message' => 'Bu murojaat hozirda :status holatida. Yangi javob qoʻshish uchun uni qayta oching.',
+        'ticket_deleted_message' => 'Bu murojaat oʻchirilgan. Javob berish uchun uni tiklang.',
     ],
     'widgets' => [
         'admin_stats' => [
@@ -192,6 +195,8 @@ return [
         'ticket_updated' => 'Murojaat muvaffaqiyatli yangilandi.',
         'ticket_closed' => 'Murojaat yopildi.',
         'ticket_reopened' => 'Murojaat qayta ochildi.',
+        'ticket_restored' => 'Murojaat tiklandi.',
+        'ticket_erased' => 'Murojaat butunlay oʻchirildi.',
         'ticket_resolved' => 'Yordam bera olganimizdan xursandmiz! Murojaatingiz hal qilingan deb belgilandi.',
         'ticket_assigned' => 'Murojaat muvaffaqiyatli biriktirildi.',
         'status_changed' => 'Holat muvaffaqiyatli oʻzgartirildi.',

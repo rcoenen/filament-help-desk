@@ -154,6 +154,8 @@ return [
         'add_comment' => 'Add Comment',
         'delete' => 'Delete',
         'restore' => 'Restore',
+        'erase_permanently' => 'Erase Permanently',
+        'erase_permanently_description' => 'The ticket, its replies, its attachments and the emails it came from are erased. This cannot be undone.',
         'test_connection' => 'Test Connection',
         'enable_email_notifications' => 'Enable Emails',
         'disable_email_notifications' => 'Disable Emails',
@@ -217,6 +219,7 @@ return [
         'internal_note_help' => 'Internal notes are only visible to operators and admins.',
         'submitted' => 'Comment submitted successfully.',
         'ticket_closed_message' => 'This ticket is currently :status. Reopen it to add new replies.',
+        'ticket_deleted_message' => 'This ticket is deleted. Restore it to reply.',
     ],
 
     /*
@@ -270,6 +273,8 @@ return [
         'ticket_updated' => 'Ticket updated successfully.',
         'ticket_closed' => 'Ticket closed.',
         'ticket_reopened' => 'Ticket reopened.',
+        'ticket_restored' => 'Ticket restored.',
+        'ticket_erased' => 'Ticket erased permanently.',
         'ticket_resolved' => 'Glad we could help! Your ticket is marked resolved.',
         'ticket_assigned' => 'Ticket assigned successfully.',
         'status_changed' => 'Status changed successfully.',
