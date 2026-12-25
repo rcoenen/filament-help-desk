@@ -19,11 +19,13 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
+use JeffersonGoncalves\FilamentHelpDesk\Concerns\HandlesTicketOwnership;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\InteractsWithTicketComments;
 use JeffersonGoncalves\FilamentHelpDesk\Operator\Resources\TicketResource;
 use JeffersonGoncalves\HelpDesk\Enums\TicketPriority;
 use JeffersonGoncalves\HelpDesk\Enums\TicketStatus;
 use JeffersonGoncalves\HelpDesk\Events\AttachmentAdded;
+use JeffersonGoncalves\HelpDesk\Exceptions\UnauthorizedOperatorException;
 use JeffersonGoncalves\HelpDesk\Models\CannedResponse;
 use JeffersonGoncalves\HelpDesk\Models\Ticket;
 use JeffersonGoncalves\HelpDesk\Models\TicketAttachment;
@@ -37,6 +39,7 @@ use Symfony\Component\Mime\MimeTypes;
  */
 class ViewTicket extends ViewRecord
 {
+    use HandlesTicketOwnership;
     use InteractsWithTicketComments;
 
     /**
@@ -59,7 +62,52 @@ class ViewTicket extends ViewRecord
     {
         parent::mount($record);
 
-        $this->commentForm->fill();
+        $this->resetCommentForm();
+    }
+
+    protected function resetCommentForm(): void
+    {
+        $this->commentForm->fill([
+            'is_internal' => ! $this->canReplyPublicly(),
+        ]);
+    }
+
+    public function canReplyPublicly(): bool
+    {
+        $user = Filament::auth()->user();
+
+        return $user !== null && $this->record->canBeAnsweredBy($user);
+    }
+
+    public function canTakeTicket(): bool
+    {
+        return $this->record->assigned_to_id === null && static::getResource()::canEdit($this->record);
+    }
+
+    public function canTakeOverTicket(): bool
+    {
+        return static::isOwnedBySomeoneElse($this->record, Filament::auth()->user()) && static::getResource()::canEdit($this->record);
+    }
+
+    public function getTicketOwnerName(): string
+    {
+        return static::ticketOwnerName($this->record);
+    }
+
+    public function getTakeActionName(): string
+    {
+        return 'assign_to_me';
+    }
+
+    protected function refreshAfterOwnershipChange(): void
+    {
+        $this->record->refresh();
+
+        if ($this->canReplyPublicly()) {
+            $this->commentData['is_internal'] = 0;
+        }
+
+        $this->dispatch('$refresh');
     }
 
     public function commentForm(Schema $schema): Schema
@@ -83,14 +131,18 @@ class ViewTicket extends ViewRecord
                         1 => 'warning',
                     ])
                     ->stateCast(app(BooleanStateCast::class, ['isStoredAsInt' => true]))
-                    ->default(false)
+                    ->default(fn (): bool => ! $this->canReplyPublicly())
+                    ->visible(fn (): bool => $this->canReplyPublicly())
+                    ->dehydratedWhenHidden()
                     ->inline()
                     ->live()
                     ->required(),
 
                 Group::make([
                     RichEditor::make('body')
-                        ->label(__('filament-help-desk::filament-help-desk.comments.reply'))
+                        ->label(fn (): string => $this->canReplyPublicly()
+                            ? __('filament-help-desk::filament-help-desk.comments.reply')
+                            : __('filament-help-desk::filament-help-desk.comments.internal_note'))
                         ->required()
                         ->toolbarButtons([
                             'bold',
@@ -122,7 +174,7 @@ class ViewTicket extends ViewRecord
                         ->columnSpanFull(),
                 ])
                     ->extraAttributes(
-                        fn (Get $get): array => ['class' => $get('is_internal') ? 'fi-hd-comment-form-internal' : 'fi-hd-comment-form-public'],
+                        fn (Get $get): array => ['class' => ($get('is_internal') || ! $this->canReplyPublicly()) ? 'fi-hd-comment-form-internal' : 'fi-hd-comment-form-public'],
                     ),
             ])
             ->statePath('commentData');
@@ -130,6 +182,10 @@ class ViewTicket extends ViewRecord
 
     public function isInternalNote(): bool
     {
+        if (! $this->canReplyPublicly()) {
+            return true;
+        }
+
         return (bool) ($this->commentData['is_internal'] ?? false);
     }
 
@@ -149,18 +205,24 @@ class ViewTicket extends ViewRecord
 
         $author = Filament::auth()->user();
 
-        if ($data['is_internal'] ?? false) {
-            $comment = $commentService->addNote(
-                ticket: $ticket,
-                author: $author,
-                body: $data['body'],
-            );
-        } else {
-            $comment = $commentService->addReply(
-                ticket: $ticket,
-                author: $author,
-                body: $data['body'],
-            );
+        try {
+            if ($data['is_internal'] ?? false) {
+                $comment = $commentService->addNote(
+                    ticket: $ticket,
+                    author: $author,
+                    body: $data['body'],
+                );
+            } else {
+                $comment = $commentService->addReply(
+                    ticket: $ticket,
+                    author: $author,
+                    body: $data['body'],
+                );
+            }
+        } catch (UnauthorizedOperatorException) {
+            $this->onUnauthorizedReply($ticket);
+
+            return;
         }
 
         $attachments = $data['attachments'] ?? [];
@@ -194,7 +256,7 @@ class ViewTicket extends ViewRecord
             }
         }
 
-        $this->commentForm->fill();
+        $this->resetCommentForm();
 
         Notification::make()
             ->title(__('filament-help-desk::filament-help-desk.notifications.comment_added'))
@@ -232,28 +294,18 @@ class ViewTicket extends ViewRecord
                 ->icon(Heroicon::OutlinedUserPlus)
                 ->color('primary')
                 ->requiresConfirmation()
-                ->visible(fn (): bool => $this->record->assigned_to_id !== Filament::auth()->id()
-                    || $this->record->assigned_to_type !== Filament::auth()->user()->getMorphClass())
+                ->visible(fn (): bool => $this->canTakeTicket())
                 ->action(function (): void {
-                    /** @var TicketService $ticketService */
-                    $ticketService = app(TicketService::class);
-
-                    $operator = Filament::auth()->user();
-
-                    $ticketService->assign(
-                        ticket: $this->record,
-                        operator: $operator,
-                        assignedBy: $operator,
-                    );
-
-                    Notification::make()
-                        ->title(__('filament-help-desk::filament-help-desk.notifications.ticket_assigned'))
-                        ->success()
-                        ->send();
-
-                    $this->record->refresh();
-                    $this->dispatch('$refresh');
+                    static::attemptTakeTicket($this->record);
+                    $this->refreshAfterOwnershipChange();
                 }),
+
+            static::makeTakeOverAction(
+                canEdit: fn (Ticket $record): bool => static::getResource()::canEdit($record),
+                after: function (): void {
+                    $this->refreshAfterOwnershipChange();
+                },
+            ),
 
             Actions\Action::make('change_status')
                 ->label(__('filament-help-desk::filament-help-desk.actions.change_status'))
@@ -333,7 +385,7 @@ class ViewTicket extends ViewRecord
                 ->label(__('filament-help-desk::filament-help-desk.actions.use_canned_response'))
                 ->icon(Heroicon::OutlinedDocumentText)
                 ->color('gray')
-                ->visible(fn (): bool => ! in_array($this->record->status, [TicketStatus::Closed, TicketStatus::Resolved]))
+                ->visible(fn (): bool => ! in_array($this->record->status, [TicketStatus::Closed, TicketStatus::Resolved]) && $this->canReplyPublicly())
                 ->form([
                     Select::make('canned_response_id')
                         ->label(__('filament-help-desk::filament-help-desk.placeholders.select_canned_response'))
@@ -359,11 +411,17 @@ class ViewTicket extends ViewRecord
                     /** @var CommentService $commentService */
                     $commentService = app(CommentService::class);
 
-                    $commentService->addReply(
-                        ticket: $this->record,
-                        author: Filament::auth()->user(),
-                        body: $cannedResponse->body,
-                    );
+                    try {
+                        $commentService->addReply(
+                            ticket: $this->record,
+                            author: Filament::auth()->user(),
+                            body: $cannedResponse->body,
+                        );
+                    } catch (UnauthorizedOperatorException) {
+                        $this->onUnauthorizedReply($this->record);
+
+                        return;
+                    }
 
                     Notification::make()
                         ->title(__('filament-help-desk::filament-help-desk.notifications.comment_added'))

@@ -92,6 +92,11 @@ class DepartmentResource extends Resource
                     ->label(__('filament-help-desk::filament-help-desk.fields.is_active'))
                     ->default(true),
 
+                Toggle::make('only_owner_replies')
+                    ->label(__('filament-help-desk::filament-help-desk.fields.only_owner_replies'))
+                    ->helperText(__('filament-help-desk::filament-help-desk.fields.only_owner_replies_help'))
+                    ->default(false),
+
                 TextInput::make('sort_order')
                     ->label(__('filament-help-desk::filament-help-desk.fields.sort_order'))
                     ->numeric()

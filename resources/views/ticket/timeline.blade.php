@@ -5,7 +5,10 @@
         @endif
 
         <div class="fi-hd-timeline-item {{ $comment->is_internal ? 'fi-hd-timeline-item--internal' : '' }}">
-            @include('filament-help-desk::ticket.comment', ['comment' => $comment])
+            @include('filament-help-desk::ticket.comment', [
+                'comment' => $comment,
+                'dateTimeFormat' => $dateTimeFormat ?? null,
+            ])
         </div>
     @empty
         <div class="fi-hd-timeline-empty">

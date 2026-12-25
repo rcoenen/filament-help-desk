@@ -19,6 +19,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use JeffersonGoncalves\FilamentHelpDesk\Concerns\HandlesTicketOwnership;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\HasTicketForm;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\HasTicketInfolist;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\HasTicketTable;
@@ -31,6 +32,7 @@ use JeffersonGoncalves\HelpDesk\Services\TicketService;
 
 class TicketResource extends Resource
 {
+    use HandlesTicketOwnership;
     use HasTicketForm;
     use HasTicketInfolist;
     use HasTicketTable;
@@ -117,23 +119,13 @@ class TicketResource extends Resource
                     ->label(__('filament-help-desk::filament-help-desk.actions.assign_to_me'))
                     ->icon(Heroicon::OutlinedUserPlus)
                     ->color('primary')
-                    ->visible(fn (Ticket $record): bool => is_null($record->assigned_to_id))
+                    ->visible(fn (Ticket $record): bool => is_null($record->assigned_to_id) && static::canEdit($record))
                     ->action(function (Ticket $record): void {
-                        /** @var TicketService $ticketService */
-                        $ticketService = app(TicketService::class);
-                        $operator = Filament::auth()->user();
-
-                        $ticketService->assign(
-                            ticket: $record,
-                            operator: $operator,
-                            assignedBy: $operator,
-                        );
-
-                        Notification::make()
-                            ->title(__('filament-help-desk::filament-help-desk.notifications.ticket_assigned'))
-                            ->success()
-                            ->send();
+                        static::attemptTakeTicket($record);
                     }),
+                static::makeTakeOverAction(
+                    canEdit: fn (Ticket $record): bool => static::canEdit($record),
+                ),
                 ViewAction::make(),
                 EditAction::make(),
             ])
@@ -148,12 +140,31 @@ class TicketResource extends Resource
                         $ticketService = app(TicketService::class);
                         $operator = Filament::auth()->user();
 
+                        $taken = 0;
+                        $skipped = 0;
+
                         foreach ($records as $record) {
-                            $ticketService->assign($record, $operator, $operator);
+                            if ($ticketService->take($record, $operator)) {
+                                $taken++;
+                            } else {
+                                $skipped++;
+                            }
+                        }
+
+                        if ($skipped > 0) {
+                            Notification::make()
+                                ->title(__('filament-help-desk::filament-help-desk.notifications.tickets_taken_partial', [
+                                    'taken' => $taken,
+                                    'skipped' => $skipped,
+                                ]))
+                                ->warning()
+                                ->send();
+
+                            return;
                         }
 
                         Notification::make()
-                            ->title(__('filament-help-desk::filament-help-desk.notifications.ticket_assigned'))
+                            ->title(__('filament-help-desk::filament-help-desk.notifications.ticket_taken'))
                             ->success()
                             ->send();
                     }),
