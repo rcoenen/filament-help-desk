@@ -32,6 +32,11 @@ return [
             'model_label' => 'Canal de e-mail',
             'plural_model_label' => 'Canais de e-mail',
         ],
+        'held_email' => [
+            'navigation_label' => 'E-mails retidos',
+            'model_label' => 'E-mail retido',
+            'plural_model_label' => 'E-mails retidos',
+        ],
     ],
     'fields' => [
         'reference_number' => 'Referência',
@@ -75,6 +80,9 @@ return [
         'email_notifications' => 'Notificações por e-mail',
         'only_owner_replies' => 'Apenas o responsável pode responder',
         'only_owner_replies_help' => 'Quando ativado, apenas o operador atribuído pode enviar respostas públicas. Os restantes ainda podem escrever notas internas.',
+        'from' => 'De',
+        'subject' => 'Assunto',
+        'received_at' => 'Recebido em',
     ],
     'statuses' => [
         'open' => 'Aberto',
@@ -122,6 +130,8 @@ return [
         'take_ticket' => 'Assumir este pedido',
         'take_over' => 'Assumir em substituição',
         'take_over_confirmation' => 'Este pedido está atualmente atribuído a :owner. Pretende assumi-lo?',
+        'release_email' => 'Libertar',
+        'release_email_description' => 'Será aberto um pedido para este e-mail, embora o remetente tenha ultrapassado o limite diário.',
     ],
     'tabs' => [
         'all' => 'Todos',
@@ -214,6 +224,9 @@ return [
         'ticket_already_taken' => 'Este pedido acabou de ser assumido por :owner.',
         'ticket_taken_over' => 'Assumiu este pedido.',
         'tickets_taken_partial' => ':taken pedido(s) assumido(s); :skipped já tinham responsável.',
+        'ticket_needs_take_over' => 'Este pedido pertence a :owner. Utilize Assumir em substituição para mudar o responsável.',
+        'tickets_assigned_partial' => ':assigned pedido(s) atribuído(s); :skipped ignorado(s) por já terem responsável.',
+        'email_released' => 'E-mail libertado.',
         'only_owner_replies' => 'Apenas o responsável pelo pedido (:owner) pode publicar uma resposta pública.',
         'only_owner_replies_unassigned' => 'Assuma este pedido antes de publicar uma resposta pública.',
     ],

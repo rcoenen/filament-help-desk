@@ -32,6 +32,11 @@ return [
             'model_label' => 'Pochta kanali',
             'plural_model_label' => 'Pochta kanallari',
         ],
+        'held_email' => [
+            'navigation_label' => 'Ushlab turilgan xatlar',
+            'model_label' => 'Ushlab turilgan xat',
+            'plural_model_label' => 'Ushlab turilgan xatlar',
+        ],
     ],
     'fields' => [
         'reference_number' => 'Raqam',
@@ -75,6 +80,9 @@ return [
         'email_notifications' => 'Elektron pochta bildirishnomalari',
         'only_owner_replies' => 'Faqat egasi javob bera oladi',
         'only_owner_replies_help' => 'Yoqilganda faqat biriktirilgan operator ommaviy javob yubora oladi. Boshqalar ichki izoh yozishda davom eta oladi.',
+        'from' => 'Kimdan',
+        'subject' => 'Mavzu',
+        'received_at' => 'Qabul qilingan',
     ],
     'statuses' => [
         'open' => 'Ochiq',
@@ -122,6 +130,8 @@ return [
         'take_ticket' => 'Ushbu murojaatni olish',
         'take_over' => 'Qabul qilib olish',
         'take_over_confirmation' => 'Ushbu murojaat hozirda :owner nomida. Uni qabul qilib olasizmi?',
+        'release_email' => 'Oʻtkazish',
+        'release_email_description' => 'Joʻnatuvchi kunlik chegaradan oshgan boʻlsa ham, bu xat uchun murojaat ochiladi.',
     ],
     'tabs' => [
         'all' => 'Barchasi',
@@ -214,6 +224,9 @@ return [
         'ticket_already_taken' => 'Bu murojaatni hozirgina :owner oldi.',
         'ticket_taken_over' => 'Ushbu murojaatni qabul qilib oldingiz.',
         'tickets_taken_partial' => ':taken ta murojaat olindi; :skipped tasi allaqachon biriktirilgan edi.',
+        'ticket_needs_take_over' => 'Bu murojaat :owner nomida. Egasini oʻzgartirish uchun «Qabul qilib olish»dan foydalaning.',
+        'tickets_assigned_partial' => ':assigned ta murojaat tayinlandi; :skipped tasi egasi borligi uchun oʻtkazib yuborildi.',
+        'email_released' => 'Xat oʻtkazildi.',
         'only_owner_replies' => 'Ommaviy javobni faqat murojaat egasi (:owner) yozishi mumkin.',
         'only_owner_replies_unassigned' => 'Ommaviy javob yozishdan oldin bu murojaatni oling.',
     ],

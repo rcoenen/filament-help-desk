@@ -32,6 +32,11 @@ return [
             'model_label' => 'Canal de correo',
             'plural_model_label' => 'Canales de correo',
         ],
+        'held_email' => [
+            'navigation_label' => 'Correos retenidos',
+            'model_label' => 'Correo retenido',
+            'plural_model_label' => 'Correos retenidos',
+        ],
     ],
     'fields' => [
         'reference_number' => 'Referencia',
@@ -75,6 +80,9 @@ return [
         'email_notifications' => 'Notificaciones por correo',
         'only_owner_replies' => 'Solo el propietario puede responder',
         'only_owner_replies_help' => 'Cuando está activado, solo el operador asignado puede enviar respuestas públicas. Los demás pueden seguir escribiendo notas internas.',
+        'from' => 'De',
+        'subject' => 'Asunto',
+        'received_at' => 'Recibido el',
     ],
     'statuses' => [
         'open' => 'Abierto',
@@ -122,6 +130,8 @@ return [
         'take_ticket' => 'Tomar este ticket',
         'take_over' => 'Asumir ticket',
         'take_over_confirmation' => 'Este ticket pertenece actualmente a :owner. ¿Quieres asumirlo?',
+        'release_email' => 'Liberar',
+        'release_email_description' => 'Se abrirá un ticket para este correo, aunque el remitente haya superado el límite diario.',
     ],
     'tabs' => [
         'all' => 'Todos',
@@ -214,6 +224,9 @@ return [
         'ticket_already_taken' => 'Este ticket acaba de ser tomado por :owner.',
         'ticket_taken_over' => 'Has asumido este ticket.',
         'tickets_taken_partial' => ':taken ticket(s) tomado(s); :skipped ya tenían propietario.',
+        'ticket_needs_take_over' => 'Este ticket pertenece a :owner. Usa Asumir ticket para cambiar el responsable.',
+        'tickets_assigned_partial' => ':assigned ticket(s) asignado(s); :skipped omitido(s) porque ya tienen responsable.',
+        'email_released' => 'Correo liberado.',
         'only_owner_replies' => 'Solo el propietario del ticket (:owner) puede publicar una respuesta pública.',
         'only_owner_replies_unassigned' => 'Toma este ticket antes de publicar una respuesta pública.',
     ],

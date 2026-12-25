@@ -32,6 +32,11 @@ return [
             'model_label' => 'Почтовый канал',
             'plural_model_label' => 'Почтовые каналы',
         ],
+        'held_email' => [
+            'navigation_label' => 'Задержанные письма',
+            'model_label' => 'Задержанное письмо',
+            'plural_model_label' => 'Задержанные письма',
+        ],
     ],
     'fields' => [
         'reference_number' => 'Номер',
@@ -75,6 +80,9 @@ return [
         'email_notifications' => 'Уведомления по e-mail',
         'only_owner_replies' => 'Отвечать может только владелец',
         'only_owner_replies_help' => 'Если включено, публичные ответы может отправлять только назначенный оператор. Остальные по-прежнему могут писать внутренние заметки.',
+        'from' => 'От',
+        'subject' => 'Тема',
+        'received_at' => 'Получено',
     ],
     'statuses' => [
         'open' => 'Открыта',
@@ -122,6 +130,8 @@ return [
         'take_ticket' => 'Взять эту заявку',
         'take_over' => 'Перехватить',
         'take_over_confirmation' => 'Эта заявка сейчас принадлежит :owner. Перехватить её?',
+        'release_email' => 'Пропустить',
+        'release_email_description' => 'Для этого письма будет создана заявка, хотя отправитель превысил дневной лимит.',
     ],
     'tabs' => [
         'all' => 'Все',
@@ -214,6 +224,9 @@ return [
         'ticket_already_taken' => 'Эту заявку только что взял :owner.',
         'ticket_taken_over' => 'Вы перехватили эту заявку.',
         'tickets_taken_partial' => 'Взято заявок: :taken; уже занято: :skipped.',
+        'ticket_needs_take_over' => 'Эта заявка принадлежит :owner. Чтобы сменить владельца, используйте «Перехватить».',
+        'tickets_assigned_partial' => 'Назначено заявок: :assigned; пропущено, так как у них уже есть владелец: :skipped.',
+        'email_released' => 'Письмо пропущено.',
         'only_owner_replies' => 'Публичный ответ может оставить только владелец заявки (:owner).',
         'only_owner_replies_unassigned' => 'Возьмите эту заявку, прежде чем отправлять публичный ответ.',
     ],

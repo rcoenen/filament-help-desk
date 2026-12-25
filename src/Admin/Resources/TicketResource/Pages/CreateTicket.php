@@ -6,14 +6,14 @@ namespace JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\TicketResource\Pag
 
 use Filament\Facades\Filament;
 use Filament\Resources\Pages\CreateRecord;
-use Illuminate\Support\Facades\Storage;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\TicketResource;
-use JeffersonGoncalves\HelpDesk\Events\AttachmentAdded;
+use JeffersonGoncalves\FilamentHelpDesk\Concerns\StoresTicketAttachments;
 use JeffersonGoncalves\HelpDesk\Models\Ticket;
-use JeffersonGoncalves\HelpDesk\Models\TicketAttachment;
 
 class CreateTicket extends CreateRecord
 {
+    use StoresTicketAttachments;
+
     protected static string $resource = TicketResource::class;
 
     protected function mutateFormDataBeforeCreate(array $data): array
@@ -36,38 +36,12 @@ class CreateTicket extends CreateRecord
     {
         /** @var Ticket $ticket */
         $ticket = $this->record;
-        $attachments = $this->data['attachments'] ?? [];
 
-        if (empty($attachments)) {
-            return;
-        }
-
-        $disk = config('help-desk.ticket.attachment_disk', 'local');
-        $storage = Storage::disk($disk);
-        $storagePath = config('help-desk.ticket.attachment_path', 'help-desk/attachments');
-        $user = Filament::auth()->user();
-
-        foreach ($attachments as $filePath) {
-            $mimeType = $storage->mimeType($filePath) ?: 'application/octet-stream';
-            $fileSize = $storage->size($filePath) ?: 0;
-            $destination = $storagePath.'/'.$ticket->uuid.'/'.basename($filePath);
-
-            $storage->move($filePath, $destination);
-
-            $attachment = TicketAttachment::create([
-                'ticket_id' => $ticket->id,
-                'uploaded_by_type' => $user->getMorphClass(),
-                'uploaded_by_id' => $user->getKey(),
-                'file_name' => basename($filePath),
-                'file_path' => $destination,
-                'disk' => $disk,
-                'mime_type' => $mimeType,
-                'file_size' => $fileSize,
-                'metadata' => ['uploader' => TicketAttachment::snapshotOf($user)],
-            ]);
-
-            event(new AttachmentAdded($ticket, $attachment));
-        }
+        $this->storeTicketAttachments(
+            $ticket,
+            $this->data['attachments'] ?? [],
+            Filament::auth()->user(),
+        );
     }
 
     protected function getRedirectUrl(): string

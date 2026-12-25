@@ -4,6 +4,7 @@ use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\CannedResponseResource;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\CategoryResource;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\DepartmentResource;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\EmailChannelResource;
+use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\HeldEmailResource;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Widgets\OperatorWorkloadWidget;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Widgets\TicketsByCategoryWidget;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Widgets\TicketsByPriorityWidget;
@@ -66,6 +67,8 @@ return [
             'category' => CategoryResource::class,
             'canned_response' => CannedResponseResource::class,
             'email_channel' => EmailChannelResource::class,
+            // Emails held back because their sender was over the daily limit.
+            'held_email' => HeldEmailResource::class,
         ],
         'widgets' => [
             TicketsByPriorityWidget::class,

@@ -14,6 +14,7 @@ use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\Select;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -184,17 +185,23 @@ class TicketResource extends Resource
                             $operatorModel = config('help-desk.models.operator');
                             $operator = $operatorModel::find($data['assigned_to_id']);
 
-                            /** @var TicketService $ticketService */
-                            $ticketService = app(TicketService::class);
-                            $assignedBy = Filament::auth()->user();
+                            $skipped = 0;
 
-                            $records->each(function (Ticket $ticket) use ($operator, $ticketService, $assignedBy): void {
-                                $ticketService->assign(
-                                    ticket: $ticket,
-                                    operator: $operator,
-                                    assignedBy: $assignedBy,
-                                );
+                            $records->each(function (Ticket $ticket) use ($operator, &$skipped): void {
+                                if (! static::attemptAssignTicket($ticket, $operator)) {
+                                    $skipped++;
+                                }
                             });
+
+                            if ($skipped > 0) {
+                                Notification::make()
+                                    ->title(__('filament-help-desk::filament-help-desk.notifications.tickets_assigned_partial', [
+                                        'assigned' => $records->count() - $skipped,
+                                        'skipped' => $skipped,
+                                    ]))
+                                    ->warning()
+                                    ->send();
+                            }
                         })
                         ->deselectRecordsAfterCompletion(),
 

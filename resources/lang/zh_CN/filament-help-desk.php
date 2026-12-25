@@ -32,6 +32,11 @@ return [
             'model_label' => '邮件渠道',
             'plural_model_label' => '邮件渠道',
         ],
+        'held_email' => [
+            'navigation_label' => '暂扣的邮件',
+            'model_label' => '暂扣的邮件',
+            'plural_model_label' => '暂扣的邮件',
+        ],
     ],
     'fields' => [
         'reference_number' => '编号',
@@ -75,6 +80,9 @@ return [
         'email_notifications' => '邮件通知',
         'only_owner_replies' => '仅负责人可回复',
         'only_owner_replies_help' => '启用后，只有被分配的客服人员可以发送公开回复。其他人员仍可撰写内部备注。',
+        'from' => '发件人',
+        'subject' => '主题',
+        'received_at' => '接收时间',
     ],
     'statuses' => [
         'open' => '待处理',
@@ -122,6 +130,8 @@ return [
         'take_ticket' => '接手此工单',
         'take_over' => '接管',
         'take_over_confirmation' => '此工单目前由 :owner 负责。确定要接管吗？',
+        'release_email' => '放行',
+        'release_email_description' => '尽管发件人已超过每日上限，仍会为此邮件创建工单。',
     ],
     'tabs' => [
         'all' => '全部',
@@ -214,6 +224,9 @@ return [
         'ticket_already_taken' => '此工单刚刚被 :owner 接手。',
         'ticket_taken_over' => '您已接管此工单。',
         'tickets_taken_partial' => '已接手 :taken 个工单；:skipped 个已有负责人。',
+        'ticket_needs_take_over' => '此工单由 :owner 负责。如需更换负责人，请使用“接管”。',
+        'tickets_assigned_partial' => '已分配 :assigned 个工单；:skipped 个因已有负责人而跳过。',
+        'email_released' => '邮件已放行。',
         'only_owner_replies' => '只有工单负责人（:owner）可以发布公开回复。',
         'only_owner_replies_unassigned' => '发布公开回复前请先接手此工单。',
     ],

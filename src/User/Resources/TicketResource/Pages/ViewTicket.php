@@ -115,6 +115,7 @@ class ViewTicket extends ViewRecord
                     )
                     ->disk(config('help-desk.ticket.attachment_disk', 'local'))
                     ->directory(config('help-desk.ticket.attachment_path', 'help-desk/attachments'))
+                    ->storeFiles(false)
                     ->columnSpanFull(),
             ])
             ->statePath('commentData');

@@ -32,6 +32,11 @@ return [
             'model_label' => 'メールチャネル',
             'plural_model_label' => 'メールチャネル',
         ],
+        'held_email' => [
+            'navigation_label' => '保留中のメール',
+            'model_label' => '保留中のメール',
+            'plural_model_label' => '保留中のメール',
+        ],
     ],
     'fields' => [
         'reference_number' => '参照番号',
@@ -75,6 +80,9 @@ return [
         'email_notifications' => 'メール通知',
         'only_owner_replies' => '担当者のみ返信可能',
         'only_owner_replies_help' => '有効にすると、割り当てられた担当者のみが公開返信を送信できます。それ以外のメンバーも内部メモは引き続き作成できます。',
+        'from' => '差出人',
+        'subject' => '件名',
+        'received_at' => '受信日時',
     ],
     'statuses' => [
         'open' => 'オープン',
@@ -122,6 +130,8 @@ return [
         'take_ticket' => 'このチケットを担当する',
         'take_over' => '引き継ぐ',
         'take_over_confirmation' => 'このチケットは現在 :owner が担当しています。引き継ぎますか？',
+        'release_email' => '保留を解除',
+        'release_email_description' => '差出人は1日の上限を超えていますが、このメールのチケットが作成されます。',
     ],
     'tabs' => [
         'all' => 'すべて',
@@ -214,6 +224,9 @@ return [
         'ticket_already_taken' => 'このチケットはたった今 :owner が担当しました。',
         'ticket_taken_over' => 'このチケットを引き継ぎました。',
         'tickets_taken_partial' => ':taken 件を担当しました。:skipped 件はすでに担当済みです。',
+        'ticket_needs_take_over' => 'このチケットは :owner が担当しています。担当者を変更するには「引き継ぐ」を使用してください。',
+        'tickets_assigned_partial' => ':assigned 件のチケットを割り当てました。:skipped 件は既に担当者がいるためスキップしました。',
+        'email_released' => 'メールの保留を解除しました。',
         'only_owner_replies' => '公開返信を投稿できるのはチケット担当者（:owner）のみです。',
         'only_owner_replies_unassigned' => '公開返信を投稿する前に、このチケットを担当してください。',
     ],

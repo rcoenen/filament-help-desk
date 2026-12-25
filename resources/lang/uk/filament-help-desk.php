@@ -32,6 +32,11 @@ return [
             'model_label' => 'Поштовий канал',
             'plural_model_label' => 'Поштові канали',
         ],
+        'held_email' => [
+            'navigation_label' => 'Затримані листи',
+            'model_label' => 'Затриманий лист',
+            'plural_model_label' => 'Затримані листи',
+        ],
     ],
     'fields' => [
         'reference_number' => 'Номер',
@@ -75,6 +80,9 @@ return [
         'email_notifications' => 'Сповіщення електронною поштою',
         'only_owner_replies' => 'Відповідати може лише власник',
         'only_owner_replies_help' => 'Коли увімкнено, публічні відповіді може надсилати лише призначений оператор. Інші й надалі можуть писати внутрішні нотатки.',
+        'from' => 'Від',
+        'subject' => 'Тема',
+        'received_at' => 'Отримано',
     ],
     'statuses' => [
         'open' => 'Відкрита',
@@ -122,6 +130,8 @@ return [
         'take_ticket' => 'Взяти цю заявку',
         'take_over' => 'Перейняти',
         'take_over_confirmation' => 'Ця заявка зараз належить :owner. Перейняти її?',
+        'release_email' => 'Пропустити',
+        'release_email_description' => 'Для цього листа буде створено заявку, хоча відправник перевищив денний ліміт.',
     ],
     'tabs' => [
         'all' => 'Усі',
@@ -214,6 +224,9 @@ return [
         'ticket_already_taken' => 'Цю заявку щойно взяв :owner.',
         'ticket_taken_over' => 'Ви перейняли цю заявку.',
         'tickets_taken_partial' => 'Взято заявок: :taken; уже зайнято: :skipped.',
+        'ticket_needs_take_over' => 'Ця заявка належить :owner. Щоб змінити власника, скористайтеся «Перейняти».',
+        'tickets_assigned_partial' => 'Призначено заявок: :assigned; пропущено, бо вже мають власника: :skipped.',
+        'email_released' => 'Лист пропущено.',
         'only_owner_replies' => 'Публічну відповідь може залишити лише власник заявки (:owner).',
         'only_owner_replies_unassigned' => 'Візьміть цю заявку перед тим, як надсилати публічну відповідь.',
     ],

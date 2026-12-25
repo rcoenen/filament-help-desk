@@ -32,6 +32,11 @@ return [
             'model_label' => 'E-poçt kanalı',
             'plural_model_label' => 'E-poçt kanalları',
         ],
+        'held_email' => [
+            'navigation_label' => 'Saxlanılan e-məktublar',
+            'model_label' => 'Saxlanılan e-məktub',
+            'plural_model_label' => 'Saxlanılan e-məktublar',
+        ],
     ],
     'fields' => [
         'reference_number' => 'İstinad',
@@ -75,6 +80,9 @@ return [
         'email_notifications' => 'E-poçt bildirişləri',
         'only_owner_replies' => 'Yalnız sahibi cavab verə bilər',
         'only_owner_replies_help' => 'Aktiv olduqda yalnız təyin edilmiş operator açıq cavab göndərə bilər. Qalan hər kəs daxili qeyd yaza bilər.',
+        'from' => 'Kimdən',
+        'subject' => 'Mövzu',
+        'received_at' => 'Alınma tarixi',
     ],
     'statuses' => [
         'open' => 'Açıq',
@@ -122,6 +130,8 @@ return [
         'take_ticket' => 'Bu bileti götür',
         'take_over' => 'Təhvil al',
         'take_over_confirmation' => 'Bu bilet hazırda :owner adlı şəxsə məxsusdur. Təhvil almaq istəyirsiniz?',
+        'release_email' => 'Burax',
+        'release_email_description' => 'Göndərən gündəlik limiti aşsa da, bu e-məktub üçün bilet açılacaq.',
     ],
     'tabs' => [
         'all' => 'Hamısı',
@@ -214,6 +224,9 @@ return [
         'ticket_already_taken' => 'Bu bilet indicə :owner tərəfindən götürüldü.',
         'ticket_taken_over' => 'Bu bileti təhvil aldınız.',
         'tickets_taken_partial' => ':taken bilet götürüldü; :skipped artıq sahibə malik idi.',
+        'ticket_needs_take_over' => 'Bu bilet :owner adlı şəxsə məxsusdur. Sahibini dəyişmək üçün «Təhvil al» seçimindən istifadə edin.',
+        'tickets_assigned_partial' => ':assigned bilet təyin edildi; :skipped bilet artıq sahibi olduğu üçün ötürüldü.',
+        'email_released' => 'E-məktub buraxıldı.',
         'only_owner_replies' => 'Açıq cavabı yalnız biletin sahibi (:owner) göndərə bilər.',
         'only_owner_replies_unassigned' => 'Açıq cavab göndərməzdən əvvəl bu bileti götürün.',
     ],

@@ -44,6 +44,11 @@ return [
             'model_label' => 'Canal de Email',
             'plural_model_label' => 'Canais de Email',
         ],
+        'held_email' => [
+            'navigation_label' => 'E-mails Retidos',
+            'model_label' => 'E-mail Retido',
+            'plural_model_label' => 'E-mails Retidos',
+        ],
     ],
 
     /*
@@ -93,6 +98,9 @@ return [
         'email_notifications' => 'Notificações por E-mail',
         'only_owner_replies' => 'Apenas o responsável pode responder',
         'only_owner_replies_help' => 'Quando ativado, apenas o operador atribuído pode enviar respostas públicas. Os demais ainda podem escrever notas internas.',
+        'from' => 'De',
+        'subject' => 'Assunto',
+        'received_at' => 'Recebido em',
     ],
 
     /*
@@ -164,6 +172,8 @@ return [
         'take_ticket' => 'Assumir este ticket',
         'take_over' => 'Assumir no lugar',
         'take_over_confirmation' => 'Este ticket está atualmente com :owner. Deseja assumi-lo?',
+        'release_email' => 'Liberar',
+        'release_email_description' => 'Um ticket será aberto para este e-mail, embora o remetente tenha ultrapassado o limite diário.',
     ],
 
     /*
@@ -292,6 +302,9 @@ return [
         'ticket_already_taken' => 'Este ticket acabou de ser assumido por :owner.',
         'ticket_taken_over' => 'Você assumiu este ticket.',
         'tickets_taken_partial' => ':taken ticket(s) assumido(s); :skipped já tinham responsável.',
+        'ticket_needs_take_over' => 'Este ticket é de :owner. Use Assumir no lugar para mudar o responsável.',
+        'tickets_assigned_partial' => ':assigned ticket(s) atribuído(s); :skipped ignorado(s) por já terem responsável.',
+        'email_released' => 'E-mail liberado.',
         'only_owner_replies' => 'Apenas o responsável pelo ticket (:owner) pode publicar uma resposta pública.',
         'only_owner_replies_unassigned' => 'Assuma este ticket antes de publicar uma resposta pública.',
     ],

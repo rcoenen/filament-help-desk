@@ -18,17 +18,14 @@ use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Storage;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\HandlesTicketOwnership;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\InteractsWithTicketComments;
 use JeffersonGoncalves\FilamentHelpDesk\Operator\Resources\TicketResource;
 use JeffersonGoncalves\HelpDesk\Enums\TicketPriority;
 use JeffersonGoncalves\HelpDesk\Enums\TicketStatus;
-use JeffersonGoncalves\HelpDesk\Events\AttachmentAdded;
 use JeffersonGoncalves\HelpDesk\Exceptions\UnauthorizedOperatorException;
 use JeffersonGoncalves\HelpDesk\Models\CannedResponse;
 use JeffersonGoncalves\HelpDesk\Models\Ticket;
-use JeffersonGoncalves\HelpDesk\Models\TicketAttachment;
 use JeffersonGoncalves\HelpDesk\Services\CommentService;
 use JeffersonGoncalves\HelpDesk\Services\TicketService;
 use Symfony\Component\Mime\MimeTypes;
@@ -171,6 +168,7 @@ class ViewTicket extends ViewRecord
                         )
                         ->disk(config('help-desk.ticket.attachment_disk', 'local'))
                         ->directory(config('help-desk.ticket.attachment_path', 'help-desk/attachments'))
+                        ->storeFiles(false)
                         ->columnSpanFull(),
                 ])
                     ->extraAttributes(
@@ -187,83 +185,6 @@ class ViewTicket extends ViewRecord
         }
 
         return (bool) ($this->commentData['is_internal'] ?? false);
-    }
-
-    public function submitComment(): void
-    {
-        $data = $this->commentForm->getState();
-
-        if (empty($data['body'])) {
-            return;
-        }
-
-        /** @var CommentService $commentService */
-        $commentService = app(CommentService::class);
-
-        /** @var Ticket $ticket */
-        $ticket = $this->record;
-
-        $author = Filament::auth()->user();
-
-        try {
-            if ($data['is_internal'] ?? false) {
-                $comment = $commentService->addNote(
-                    ticket: $ticket,
-                    author: $author,
-                    body: $data['body'],
-                );
-            } else {
-                $comment = $commentService->addReply(
-                    ticket: $ticket,
-                    author: $author,
-                    body: $data['body'],
-                );
-            }
-        } catch (UnauthorizedOperatorException) {
-            $this->onUnauthorizedReply($ticket);
-
-            return;
-        }
-
-        $attachments = $data['attachments'] ?? [];
-
-        if (! empty($attachments)) {
-            $disk = config('help-desk.ticket.attachment_disk', 'local');
-            $storage = Storage::disk($disk);
-            $storagePath = config('help-desk.ticket.attachment_path', 'help-desk/attachments');
-
-            foreach ($attachments as $filePath) {
-                $mimeType = $storage->mimeType($filePath) ?: 'application/octet-stream';
-                $fileSize = $storage->size($filePath) ?: 0;
-                $destination = $storagePath.'/'.$ticket->uuid.'/'.basename($filePath);
-
-                $storage->move($filePath, $destination);
-
-                $attachment = TicketAttachment::create([
-                    'ticket_id' => $ticket->id,
-                    'comment_id' => $comment->id,
-                    'uploaded_by_type' => $author->getMorphClass(),
-                    'uploaded_by_id' => $author->getKey(),
-                    'file_name' => basename($filePath),
-                    'file_path' => $destination,
-                    'disk' => $disk,
-                    'mime_type' => $mimeType,
-                    'file_size' => $fileSize,
-                    'metadata' => ['uploader' => TicketAttachment::snapshotOf($author)],
-                ]);
-
-                event(new AttachmentAdded($ticket, $attachment));
-            }
-        }
-
-        $this->resetCommentForm();
-
-        Notification::make()
-            ->title(__('filament-help-desk::filament-help-desk.notifications.comment_added'))
-            ->success()
-            ->send();
-
-        $this->dispatch('$refresh');
     }
 
     public function getComments(): Collection

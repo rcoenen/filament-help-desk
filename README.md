@@ -309,6 +309,7 @@ return [
             'category' => \JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\CategoryResource::class,
             'canned_response' => \JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\CannedResponseResource::class,
             'email_channel' => \JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\EmailChannelResource::class,
+            'held_email' => \JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\HeldEmailResource::class,
         ],
         'widgets' => [
             \JeffersonGoncalves\FilamentHelpDesk\Admin\Widgets\TicketsByPriorityWidget::class,

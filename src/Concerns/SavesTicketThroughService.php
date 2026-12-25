@@ -19,6 +19,8 @@ use JeffersonGoncalves\HelpDesk\Services\TicketService;
  */
 trait SavesTicketThroughService
 {
+    use HandlesTicketOwnership;
+
     /**
      * @param  Ticket  $record
      * @param  array<string, mixed>  $data
@@ -40,6 +42,12 @@ trait SavesTicketThroughService
 
         try {
             $record->getConnection()->transaction(function () use ($record, $data, $performer, $ticketService, $changesOperator, $operator): void {
+                // Before the update, which can move the ticket to a department
+                // with other rules.
+                if ($changesOperator) {
+                    $this->refuseSilentOwnerChange($record, $operator, $performer);
+                }
+
                 $ticketService->update($record, $data, $performer);
 
                 if ($changesOperator) {
@@ -53,6 +61,24 @@ trait SavesTicketThroughService
         }
 
         return $record;
+    }
+
+    /**
+     * The form carries the owner of when it was opened. Where replacing an
+     * owner takes a deliberate take over, saving it may not do so on the side.
+     * The owner may still let go of the ticket.
+     */
+    private function refuseSilentOwnerChange(Ticket $ticket, ?Model $operator, ?Model $performer): void
+    {
+        $current = $ticket->newQueryWithoutScopes()->lockForUpdate()->findOrFail($ticket->getKey());
+
+        if (static::needsTakeOver($current) && static::isOwnedBySomeoneElse($current, $operator ?? $performer)) {
+            throw ValidationException::withMessages([
+                $this->form->getStatePath().'.assigned_to_id' => __('filament-help-desk::filament-help-desk.notifications.ticket_needs_take_over', [
+                    'owner' => static::ticketOwnerName($current),
+                ]),
+            ]);
+        }
     }
 
     private function syncOperator(Ticket $ticket, ?Model $operator, TicketService $ticketService, ?Model $performer): void

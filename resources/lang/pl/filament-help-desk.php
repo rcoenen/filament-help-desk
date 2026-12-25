@@ -32,6 +32,11 @@ return [
             'model_label' => 'Kanał e-mail',
             'plural_model_label' => 'Kanały e-mail',
         ],
+        'held_email' => [
+            'navigation_label' => 'Wstrzymane e-maile',
+            'model_label' => 'Wstrzymany e-mail',
+            'plural_model_label' => 'Wstrzymane e-maile',
+        ],
     ],
     'fields' => [
         'reference_number' => 'Numer referencyjny',
@@ -75,6 +80,9 @@ return [
         'email_notifications' => 'Powiadomienia e-mail',
         'only_owner_replies' => 'Tylko właściciel może odpowiadać',
         'only_owner_replies_help' => 'Po włączeniu tylko przypisany operator może wysyłać odpowiedzi publiczne. Pozostali nadal mogą pisać notatki wewnętrzne.',
+        'from' => 'Od',
+        'subject' => 'Temat',
+        'received_at' => 'Otrzymano',
     ],
     'statuses' => [
         'open' => 'Otwarte',
@@ -122,6 +130,8 @@ return [
         'take_ticket' => 'Przejmij to zgłoszenie',
         'take_over' => 'Przejmij od właściciela',
         'take_over_confirmation' => 'To zgłoszenie należy obecnie do :owner. Czy chcesz je przejąć?',
+        'release_email' => 'Zwolnij',
+        'release_email_description' => 'Dla tej wiadomości zostanie otwarte zgłoszenie, mimo że nadawca przekroczył dzienny limit.',
     ],
     'tabs' => [
         'all' => 'Wszystkie',
@@ -214,6 +224,9 @@ return [
         'ticket_already_taken' => 'To zgłoszenie zostało właśnie przejęte przez :owner.',
         'ticket_taken_over' => 'Przejąłeś to zgłoszenie.',
         'tickets_taken_partial' => 'Przejęto :taken zgłoszeń; :skipped już miało właściciela.',
+        'ticket_needs_take_over' => 'To zgłoszenie należy do :owner. Użyj opcji „Przejmij od właściciela”, aby zmienić właściciela.',
+        'tickets_assigned_partial' => 'Przypisane zgłoszenia: :assigned; pominięte, bo mają już właściciela: :skipped.',
+        'email_released' => 'E-mail zwolniony.',
         'only_owner_replies' => 'Tylko właściciel zgłoszenia (:owner) może dodać publiczną odpowiedź.',
         'only_owner_replies_unassigned' => 'Przejmij to zgłoszenie przed dodaniem publicznej odpowiedzi.',
     ],

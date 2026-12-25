@@ -32,6 +32,11 @@ return [
             'model_label' => 'Canal e-mail',
             'plural_model_label' => 'Canaux e-mail',
         ],
+        'held_email' => [
+            'navigation_label' => 'E-mails retenus',
+            'model_label' => 'E-mail retenu',
+            'plural_model_label' => 'E-mails retenus',
+        ],
     ],
     'fields' => [
         'reference_number' => 'Référence',
@@ -75,6 +80,9 @@ return [
         'email_notifications' => 'Notifications par e-mail',
         'only_owner_replies' => 'Seul le propriétaire peut répondre',
         'only_owner_replies_help' => 'Lorsque cette option est activée, seul l\'opérateur assigné peut envoyer des réponses publiques. Tous les autres peuvent toujours rédiger des notes internes.',
+        'from' => 'De',
+        'subject' => 'Objet',
+        'received_at' => 'Reçu le',
     ],
     'statuses' => [
         'open' => 'Ouvert',
@@ -122,6 +130,8 @@ return [
         'take_ticket' => 'Prendre ce ticket',
         'take_over' => 'Reprendre',
         'take_over_confirmation' => 'Ce ticket appartient actuellement à :owner. Voulez-vous le reprendre ?',
+        'release_email' => 'Libérer',
+        'release_email_description' => 'Un ticket sera ouvert pour cet e-mail, bien que son expéditeur ait dépassé la limite quotidienne.',
     ],
     'tabs' => [
         'all' => 'Tous',
@@ -214,6 +224,9 @@ return [
         'ticket_already_taken' => 'Ce ticket vient d\'être pris par :owner.',
         'ticket_taken_over' => 'Vous avez repris ce ticket.',
         'tickets_taken_partial' => ':taken ticket(s) pris ; :skipped déjà attribué(s).',
+        'ticket_needs_take_over' => 'Ce ticket appartient à :owner. Utilisez Reprendre pour changer de responsable.',
+        'tickets_assigned_partial' => ':assigned ticket(s) attribué(s) ; :skipped ignoré(s), car déjà attribué(s).',
+        'email_released' => 'E-mail libéré.',
         'only_owner_replies' => 'Seul le propriétaire du ticket (:owner) peut publier une réponse publique.',
         'only_owner_replies_unassigned' => 'Prenez ce ticket avant de publier une réponse publique.',
     ],

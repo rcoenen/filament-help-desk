@@ -6,6 +6,7 @@ use Illuminate\Support\Carbon;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\DepartmentResource\Pages\EditDepartment;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\TicketResource\Pages\ListTickets as AdminListTickets;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\TicketResource\Pages\ViewTicket as AdminViewTicket;
+use JeffersonGoncalves\FilamentHelpDesk\Operator\Resources\TicketResource\Pages\EditTicket as OperatorEditTicket;
 use JeffersonGoncalves\FilamentHelpDesk\Operator\Resources\TicketResource\Pages\ListTickets as OperatorListTickets;
 use JeffersonGoncalves\FilamentHelpDesk\Operator\Resources\TicketResource\Pages\ViewTicket as OperatorViewTicket;
 use JeffersonGoncalves\FilamentHelpDesk\Tests\Factories\DepartmentFactory;
@@ -258,4 +259,42 @@ it('saves only_owner_replies from the department form', function () {
         ->assertHasNoFormErrors();
 
     expect($department->refresh()->only_owner_replies)->toBeTrue();
+});
+
+it('leaves an owner to a take over where only the owner replies, but still assigns a free ticket', function () {
+    $department = DepartmentFactory::new()->create(['only_owner_replies' => true]);
+    $other = UserFactory::new()->create();
+
+    $ticket = fn (?User $owner): Ticket => TicketFactory::new()->create([
+        'department_id' => $department->id,
+        'user_type' => User::class,
+        'user_id' => $this->requester->id,
+        'assigned_to_type' => $owner ? User::class : null,
+        'assigned_to_id' => $owner?->id,
+    ]);
+
+    $owned = $ticket($this->owner);
+    $free = $ticket(null);
+
+    livewire(AdminListTickets::class)
+        ->callTableBulkAction('assign', [$owned, $free], ['assigned_to_id' => $other->id])
+        ->assertNotified(__('filament-help-desk::filament-help-desk.notifications.tickets_assigned_partial', [
+            'assigned' => 1,
+            'skipped' => 1,
+        ]));
+
+    expect($owned->refresh()->assigned_to_id)->toBe($this->owner->id)
+        ->and($free->refresh()->assigned_to_id)->toBe($other->id);
+
+    livewire(AdminViewTicket::class, ['record' => $owned->uuid])->assertActionHidden('assign');
+    livewire(AdminViewTicket::class, ['record' => $ticket(null)->uuid])->assertActionVisible('assign');
+
+    filament()->setCurrentPanel(filament()->getPanel('operator'));
+
+    livewire(OperatorEditTicket::class, ['record' => $owned->uuid])
+        ->fillForm(['assigned_to_id' => $other->id])
+        ->call('save')
+        ->assertHasFormErrors(['assigned_to_id']);
+
+    expect($owned->refresh()->assigned_to_id)->toBe($this->owner->id);
 });

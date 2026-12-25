@@ -10,6 +10,7 @@ use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\CannedResponseResource;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\CategoryResource;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\DepartmentResource;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\EmailChannelResource;
+use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\HeldEmailResource;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\TicketResource;
 use JeffersonGoncalves\FilamentHelpDesk\Exceptions\UnsupportedDriverException;
 
@@ -32,6 +33,7 @@ class FilamentHelpDeskAdminPlugin implements Plugin
             'category' => CategoryResource::class,
             'canned_response' => CannedResponseResource::class,
             'email_channel' => EmailChannelResource::class,
+            'held_email' => HeldEmailResource::class,
         ]));
 
         $panel->widgets(ConfiguredComponents::list('filament-help-desk.admin.widgets'));

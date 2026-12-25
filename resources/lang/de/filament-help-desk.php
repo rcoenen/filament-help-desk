@@ -32,6 +32,11 @@ return [
             'model_label' => 'E-Mail-Kanal',
             'plural_model_label' => 'E-Mail-Kanäle',
         ],
+        'held_email' => [
+            'navigation_label' => 'Zurückgehaltene E-Mails',
+            'model_label' => 'Zurückgehaltene E-Mail',
+            'plural_model_label' => 'Zurückgehaltene E-Mails',
+        ],
     ],
     'fields' => [
         'reference_number' => 'Referenz',
@@ -75,6 +80,9 @@ return [
         'email_notifications' => 'E-Mail-Benachrichtigungen',
         'only_owner_replies' => 'Nur Bearbeiter darf antworten',
         'only_owner_replies_help' => 'Wenn aktiviert, darf nur der zugewiesene Bearbeiter öffentliche Antworten senden. Alle anderen können weiterhin interne Notizen schreiben.',
+        'from' => 'Von',
+        'subject' => 'Betreff',
+        'received_at' => 'Empfangen am',
     ],
     'statuses' => [
         'open' => 'Offen',
@@ -122,6 +130,8 @@ return [
         'take_ticket' => 'Dieses Ticket übernehmen',
         'take_over' => 'Übernehmen',
         'take_over_confirmation' => 'Dieses Ticket gehört derzeit :owner. Möchten Sie es übernehmen?',
+        'release_email' => 'Freigeben',
+        'release_email_description' => 'Für diese E-Mail wird ein Ticket eröffnet, obwohl der Absender über dem Tageslimit liegt.',
     ],
     'tabs' => [
         'all' => 'Alle',
@@ -214,6 +224,9 @@ return [
         'ticket_already_taken' => 'Dieses Ticket wurde gerade von :owner übernommen.',
         'ticket_taken_over' => 'Sie haben dieses Ticket übernommen.',
         'tickets_taken_partial' => ':taken Ticket(s) übernommen; :skipped bereits vergeben.',
+        'ticket_needs_take_over' => 'Dieses Ticket gehört :owner. Verwenden Sie „Übernehmen“, um den Besitzer zu ändern.',
+        'tickets_assigned_partial' => ':assigned Ticket(s) zugewiesen; :skipped übersprungen, da sie bereits einen Besitzer haben.',
+        'email_released' => 'E-Mail freigegeben.',
         'only_owner_replies' => 'Nur der Ticket-Eigentümer (:owner) darf eine öffentliche Antwort senden.',
         'only_owner_replies_unassigned' => 'Übernehmen Sie dieses Ticket, bevor Sie eine öffentliche Antwort senden.',
     ],

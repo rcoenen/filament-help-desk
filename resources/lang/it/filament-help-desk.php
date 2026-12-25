@@ -32,6 +32,11 @@ return [
             'model_label' => 'Canale email',
             'plural_model_label' => 'Canali email',
         ],
+        'held_email' => [
+            'navigation_label' => 'Email trattenute',
+            'model_label' => 'Email trattenuta',
+            'plural_model_label' => 'Email trattenute',
+        ],
     ],
     'fields' => [
         'reference_number' => 'Riferimento',
@@ -75,6 +80,9 @@ return [
         'email_notifications' => 'Notifiche email',
         'only_owner_replies' => 'Solo il proprietario può rispondere',
         'only_owner_replies_help' => 'Se attivo, solo l\'operatore assegnato può inviare risposte pubbliche. Tutti gli altri possono comunque scrivere note interne.',
+        'from' => 'Da',
+        'subject' => 'Oggetto',
+        'received_at' => 'Ricevuta il',
     ],
     'statuses' => [
         'open' => 'Aperto',
@@ -122,6 +130,8 @@ return [
         'take_ticket' => 'Prendi questo ticket',
         'take_over' => 'Subentra',
         'take_over_confirmation' => 'Questo ticket è attualmente assegnato a :owner. Vuoi subentrare?',
+        'release_email' => 'Rilascia',
+        'release_email_description' => 'Verrà aperto un ticket per questa email, anche se il mittente ha superato il limite giornaliero.',
     ],
     'tabs' => [
         'all' => 'Tutti',
@@ -214,6 +224,9 @@ return [
         'ticket_already_taken' => 'Questo ticket è stato appena preso da :owner.',
         'ticket_taken_over' => 'Sei subentrato in questo ticket.',
         'tickets_taken_partial' => ':taken ticket presi; :skipped già assegnati.',
+        'ticket_needs_take_over' => 'Questo ticket è di :owner. Usa Subentra per cambiare assegnatario.',
+        'tickets_assigned_partial' => ':assigned ticket assegnati; :skipped ignorati perché hanno già un assegnatario.',
+        'email_released' => 'Email rilasciata.',
         'only_owner_replies' => 'Solo il proprietario del ticket (:owner) può pubblicare una risposta pubblica.',
         'only_owner_replies_unassigned' => 'Prendi questo ticket prima di pubblicare una risposta pubblica.',
     ],

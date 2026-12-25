@@ -32,6 +32,11 @@ return [
             'model_label' => 'E-posta kanalı',
             'plural_model_label' => 'E-posta kanalları',
         ],
+        'held_email' => [
+            'navigation_label' => 'Bekletilen e-postalar',
+            'model_label' => 'Bekletilen e-posta',
+            'plural_model_label' => 'Bekletilen e-postalar',
+        ],
     ],
     'fields' => [
         'reference_number' => 'Referans',
@@ -75,6 +80,9 @@ return [
         'email_notifications' => 'E-posta bildirimleri',
         'only_owner_replies' => 'Yalnızca sahibi yanıtlayabilir',
         'only_owner_replies_help' => 'Etkinleştirildiğinde, yalnızca atanan operatör herkese açık yanıt gönderebilir. Diğer herkes dahili not yazmaya devam edebilir.',
+        'from' => 'Gönderen',
+        'subject' => 'Konu',
+        'received_at' => 'Alınma tarihi',
     ],
     'statuses' => [
         'open' => 'Açık',
@@ -122,6 +130,8 @@ return [
         'take_ticket' => 'Bu talebi üstlen',
         'take_over' => 'Devral',
         'take_over_confirmation' => 'Bu talep şu anda :owner üzerinde. Devralmak istiyor musunuz?',
+        'release_email' => 'Serbest bırak',
+        'release_email_description' => 'Gönderen günlük sınırı aşmış olsa da bu e-posta için bir talep açılır.',
     ],
     'tabs' => [
         'all' => 'Tümü',
@@ -214,6 +224,9 @@ return [
         'ticket_already_taken' => 'Bu talep az önce :owner tarafından üstlenildi.',
         'ticket_taken_over' => 'Bu talebi devraldınız.',
         'tickets_taken_partial' => ':taken talep üstlenildi; :skipped zaten atanmıştı.',
+        'ticket_needs_take_over' => 'Bu talep :owner üzerinde. Sahibini değiştirmek için Devral seçeneğini kullanın.',
+        'tickets_assigned_partial' => ':assigned talep atandı; :skipped talep zaten bir sahibi olduğu için atlandı.',
+        'email_released' => 'E-posta serbest bırakıldı.',
         'only_owner_replies' => 'Yalnızca talep sahibi (:owner) herkese açık yanıt gönderebilir.',
         'only_owner_replies_unassigned' => 'Herkese açık yanıt göndermeden önce bu talebi üstlenin.',
     ],

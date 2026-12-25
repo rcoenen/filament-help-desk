@@ -32,6 +32,11 @@ return [
             'model_label' => 'کانال ایمیل',
             'plural_model_label' => 'کانال‌های ایمیل',
         ],
+        'held_email' => [
+            'navigation_label' => 'ایمیل‌های نگه‌داشته‌شده',
+            'model_label' => 'ایمیل نگه‌داشته‌شده',
+            'plural_model_label' => 'ایمیل‌های نگه‌داشته‌شده',
+        ],
     ],
     'fields' => [
         'reference_number' => 'شماره مرجع',
@@ -75,6 +80,9 @@ return [
         'email_notifications' => 'اعلان‌های ایمیلی',
         'only_owner_replies' => 'فقط مالک می‌تواند پاسخ دهد',
         'only_owner_replies_help' => 'در صورت فعال بودن، تنها اپراتور منتسب‌شده می‌تواند پاسخ عمومی ارسال کند. بقیه همچنان می‌توانند یادداشت داخلی بنویسند.',
+        'from' => 'از',
+        'subject' => 'موضوع',
+        'received_at' => 'زمان دریافت',
     ],
     'statuses' => [
         'open' => 'باز',
@@ -122,6 +130,8 @@ return [
         'take_ticket' => 'بر عهده گرفتن این تیکت',
         'take_over' => 'تحویل گرفتن',
         'take_over_confirmation' => 'این تیکت در حال حاضر در اختیار :owner است. آن را تحویل می‌گیرید؟',
+        'release_email' => 'آزادسازی',
+        'release_email_description' => 'با اینکه فرستنده از سقف روزانه گذشته است، برای این ایمیل یک تیکت باز می‌شود.',
     ],
     'tabs' => [
         'all' => 'همه',
@@ -214,6 +224,9 @@ return [
         'ticket_already_taken' => 'این تیکت هم‌اکنون توسط :owner گرفته شد.',
         'ticket_taken_over' => 'این تیکت را تحویل گرفتید.',
         'tickets_taken_partial' => ':taken تیکت گرفته شد؛ :skipped تیکت قبلاً واگذار شده بود.',
+        'ticket_needs_take_over' => 'این تیکت در اختیار :owner است. برای تغییر مالک از «تحویل گرفتن» استفاده کنید.',
+        'tickets_assigned_partial' => ':assigned تیکت واگذار شد؛ :skipped تیکت چون از قبل مالک دارد رد شد.',
+        'email_released' => 'ایمیل آزاد شد.',
         'only_owner_replies' => 'فقط مالک تیکت (:owner) می‌تواند پاسخ عمومی ارسال کند.',
         'only_owner_replies_unassigned' => 'پیش از ارسال پاسخ عمومی، این تیکت را بر عهده بگیرید.',
     ],

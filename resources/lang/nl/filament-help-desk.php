@@ -32,6 +32,11 @@ return [
             'model_label' => 'E-mailkanaal',
             'plural_model_label' => 'E-mailkanalen',
         ],
+        'held_email' => [
+            'navigation_label' => 'Tegengehouden e-mails',
+            'model_label' => 'Tegengehouden e-mail',
+            'plural_model_label' => 'Tegengehouden e-mails',
+        ],
     ],
     'fields' => [
         'reference_number' => 'Referentie',
@@ -75,6 +80,9 @@ return [
         'email_notifications' => 'E-mailmeldingen',
         'only_owner_replies' => 'Alleen eigenaar mag antwoorden',
         'only_owner_replies_help' => 'Wanneer ingeschakeld mag alleen de toegewezen medewerker openbare reacties sturen. Iedereen kan nog steeds interne notities schrijven.',
+        'from' => 'Van',
+        'subject' => 'Onderwerp',
+        'received_at' => 'Ontvangen op',
     ],
     'statuses' => [
         'open' => 'Open',
@@ -122,6 +130,8 @@ return [
         'take_ticket' => 'Dit ticket oppakken',
         'take_over' => 'Overnemen',
         'take_over_confirmation' => 'Dit ticket is momenteel van :owner. Wil je het overnemen?',
+        'release_email' => 'Vrijgeven',
+        'release_email_description' => 'Voor deze e-mail wordt een ticket geopend, ook al zit de afzender boven de daglimiet.',
     ],
     'tabs' => [
         'all' => 'Alle',
@@ -214,6 +224,9 @@ return [
         'ticket_already_taken' => 'Dit ticket is zojuist opgepakt door :owner.',
         'ticket_taken_over' => 'Je hebt dit ticket overgenomen.',
         'tickets_taken_partial' => ':taken ticket(s) opgepakt; :skipped al in bezit.',
+        'ticket_needs_take_over' => 'Dit ticket is van :owner. Gebruik Overnemen om de eigenaar te wijzigen.',
+        'tickets_assigned_partial' => ':assigned ticket(s) toegewezen; :skipped overgeslagen omdat ze al een eigenaar hebben.',
+        'email_released' => 'E-mail vrijgegeven.',
         'only_owner_replies' => 'Alleen de eigenaar van het ticket (:owner) mag een openbare reactie plaatsen.',
         'only_owner_replies_unassigned' => 'Pak dit ticket op voordat je een openbare reactie plaatst.',
     ],

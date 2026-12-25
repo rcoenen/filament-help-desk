@@ -32,6 +32,11 @@ return [
             'model_label' => 'قناة بريد',
             'plural_model_label' => 'قنوات البريد',
         ],
+        'held_email' => [
+            'navigation_label' => 'رسائل محتجزة',
+            'model_label' => 'رسالة محتجزة',
+            'plural_model_label' => 'رسائل محتجزة',
+        ],
     ],
     'fields' => [
         'reference_number' => 'المرجع',
@@ -75,6 +80,9 @@ return [
         'email_notifications' => 'إشعارات البريد الإلكتروني',
         'only_owner_replies' => 'المالك فقط يمكنه الرد',
         'only_owner_replies_help' => 'عند التفعيل، يمكن للموظف المُسندة إليه التذكرة فقط إرسال ردود عامة. لا يزال بإمكان الآخرين كتابة ملاحظات داخلية.',
+        'from' => 'من',
+        'subject' => 'الموضوع',
+        'received_at' => 'تاريخ الاستلام',
     ],
     'statuses' => [
         'open' => 'مفتوحة',
@@ -122,6 +130,8 @@ return [
         'take_ticket' => 'استلام هذه التذكرة',
         'take_over' => 'تولي التذكرة',
         'take_over_confirmation' => 'هذه التذكرة مملوكة حالياً لـ :owner. هل تريد توليها؟',
+        'release_email' => 'إفراج',
+        'release_email_description' => 'سيتم فتح تذكرة لهذه الرسالة رغم أن مرسلها تجاوز الحد اليومي.',
     ],
     'tabs' => [
         'all' => 'الكل',
@@ -214,6 +224,9 @@ return [
         'ticket_already_taken' => 'لقد تم استلام هذه التذكرة للتو من قبل :owner.',
         'ticket_taken_over' => 'لقد توليت هذه التذكرة.',
         'tickets_taken_partial' => 'تم استلام :taken تذكرة؛ وتم تخطي :skipped لأنها مملوكة بالفعل.',
+        'ticket_needs_take_over' => 'هذه التذكرة مملوكة لـ :owner. استخدم «تولي التذكرة» لتغيير مالكها.',
+        'tickets_assigned_partial' => 'تم إسناد :assigned تذكرة؛ وتم تخطي :skipped لأن لها مالكًا بالفعل.',
+        'email_released' => 'تم الإفراج عن الرسالة.',
         'only_owner_replies' => 'يمكن لمالك التذكرة (:owner) فقط نشر رد عام.',
         'only_owner_replies_unassigned' => 'استلم هذه التذكرة قبل نشر رد عام.',
     ],

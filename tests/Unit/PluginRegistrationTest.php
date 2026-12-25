@@ -7,6 +7,7 @@ use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\CannedResponseResource;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\CategoryResource;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\DepartmentResource;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\EmailChannelResource;
+use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\HeldEmailResource;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\TicketResource as AdminTicketResource;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Widgets\TicketStatsOverviewWidget;
 use JeffersonGoncalves\FilamentHelpDesk\FilamentHelpDeskAdminPlugin;
@@ -116,6 +117,7 @@ it('omits resources, pages and widgets disabled with null or false', function (m
         DepartmentResource::class,
         CategoryResource::class,
         CannedResponseResource::class,
+        HeldEmailResource::class,
     ])
         ->and($adminPanel->getWidgets())->toBe([TicketStatsOverviewWidget::class])
         ->and(EmailChannelResource::shouldRegisterNavigation())->toBeFalse();
@@ -171,6 +173,7 @@ it('keeps defaults when configuration keys are absent', function () {
         CategoryResource::class,
         CannedResponseResource::class,
         EmailChannelResource::class,
+        HeldEmailResource::class,
     ])
         ->and($adminPartial->getWidgets())->toBe([])
         ->and(EmailChannelResource::shouldRegisterNavigation())->toBeTrue();
@@ -187,6 +190,7 @@ it('keeps defaults when configuration keys are absent', function () {
         CategoryResource::class,
         CannedResponseResource::class,
         EmailChannelResource::class,
+        HeldEmailResource::class,
     ])
         ->and(AdminTicketResource::shouldRegisterNavigation())->toBeTrue();
 });
@@ -231,6 +235,7 @@ it('uses replacement classes when configured', function () {
         CategoryResource::class,
         CannedResponseResource::class,
         EmailChannelResource::class,
+        HeldEmailResource::class,
     ])
         ->and($adminPanel->getWidgets())->toBe([$customAdminWidget]);
 });

@@ -185,6 +185,7 @@ class ViewTicket extends ViewRecord
                         )
                         ->disk(config('help-desk.ticket.attachment_disk', 'local'))
                         ->directory(config('help-desk.ticket.attachment_path', 'help-desk/attachments'))
+                        ->storeFiles(false)
                         ->columnSpanFull(),
                 ])
                     ->extraAttributes(
@@ -242,7 +243,7 @@ class ViewTicket extends ViewRecord
                 ->label(__('filament-help-desk::filament-help-desk.actions.assign'))
                 ->icon(Heroicon::OutlinedUserPlus)
                 ->color('info')
-                ->hidden(fn (): bool => $this->record->trashed())
+                ->hidden(fn (): bool => $this->record->trashed() || static::needsTakeOver($this->record))
                 ->form([
                     Select::make('assigned_to_id')
                         ->label(__('filament-help-desk::filament-help-desk.fields.assigned_to'))
@@ -258,21 +259,20 @@ class ViewTicket extends ViewRecord
                     $operatorModel = config('help-desk.models.operator');
                     $operator = $operatorModel::find($data['assigned_to_id']);
 
-                    /** @var TicketService $ticketService */
-                    $ticketService = app(TicketService::class);
+                    if (static::attemptAssignTicket($this->record, $operator)) {
+                        Notification::make()
+                            ->title(__('filament-help-desk::filament-help-desk.notifications.ticket_assigned'))
+                            ->success()
+                            ->send();
+                    } else {
+                        Notification::make()
+                            ->title(__('filament-help-desk::filament-help-desk.notifications.ticket_needs_take_over', [
+                                'owner' => static::ticketOwnerName($this->record),
+                            ]))
+                            ->warning()
+                            ->send();
+                    }
 
-                    $ticketService->assign(
-                        ticket: $this->record,
-                        operator: $operator,
-                        assignedBy: Filament::auth()->user(),
-                    );
-
-                    Notification::make()
-                        ->title(__('filament-help-desk::filament-help-desk.notifications.ticket_assigned'))
-                        ->success()
-                        ->send();
-
-                    $this->record->refresh();
                     $this->dispatch('$refresh');
                 }),
 

@@ -32,6 +32,11 @@ return [
             'model_label' => 'ईमेल चैनल',
             'plural_model_label' => 'ईमेल चैनल',
         ],
+        'held_email' => [
+            'navigation_label' => 'रोके गए ईमेल',
+            'model_label' => 'रोका गया ईमेल',
+            'plural_model_label' => 'रोके गए ईमेल',
+        ],
     ],
     'fields' => [
         'reference_number' => 'संदर्भ',
@@ -75,6 +80,9 @@ return [
         'email_notifications' => 'ईमेल सूचनाएँ',
         'only_owner_replies' => 'केवल स्वामी ही उत्तर दे सकता है',
         'only_owner_replies_help' => 'सक्षम होने पर, केवल सौंपा गया ऑपरेटर ही सार्वजनिक उत्तर भेज सकता है। बाकी सभी लोग आंतरिक नोट लिख सकते हैं।',
+        'from' => 'प्रेषक',
+        'subject' => 'विषय',
+        'received_at' => 'प्राप्त होने का समय',
     ],
     'statuses' => [
         'open' => 'खुला',
@@ -122,6 +130,8 @@ return [
         'take_ticket' => 'यह टिकट लें',
         'take_over' => 'अधिकार लें',
         'take_over_confirmation' => 'यह टिकट अभी :owner के पास है। क्या आप इसे अपने पास लेना चाहते हैं?',
+        'release_email' => 'जारी करें',
+        'release_email_description' => 'इस ईमेल के लिए टिकट खोला जाएगा, भले ही प्रेषक दैनिक सीमा पार कर चुका है।',
     ],
     'tabs' => [
         'all' => 'सभी',
@@ -214,6 +224,9 @@ return [
         'ticket_already_taken' => 'यह टिकट अभी-अभी :owner ने ले लिया है।',
         'ticket_taken_over' => 'आपने यह टिकट अपने पास ले लिया है।',
         'tickets_taken_partial' => ':taken टिकट लिए गए; :skipped पहले से सौंपे हुए थे।',
+        'ticket_needs_take_over' => 'यह टिकट :owner के पास है। इसका मालिक बदलने के लिए "अधिकार लें" का उपयोग करें।',
+        'tickets_assigned_partial' => ':assigned टिकट सौंपे गए; :skipped छोड़ दिए गए क्योंकि उनका मालिक पहले से है।',
+        'email_released' => 'ईमेल जारी किया गया।',
         'only_owner_replies' => 'केवल टिकट का स्वामी (:owner) ही सार्वजनिक उत्तर पोस्ट कर सकता है।',
         'only_owner_replies_unassigned' => 'सार्वजनिक उत्तर पोस्ट करने से पहले यह टिकट लें।',
     ],

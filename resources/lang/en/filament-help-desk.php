@@ -44,6 +44,11 @@ return [
             'model_label' => 'Email Channel',
             'plural_model_label' => 'Email Channels',
         ],
+        'held_email' => [
+            'navigation_label' => 'Held Emails',
+            'model_label' => 'Held Email',
+            'plural_model_label' => 'Held Emails',
+        ],
     ],
 
     /*
@@ -94,6 +99,9 @@ return [
         'email_notifications' => 'Email Notifications',
         'only_owner_replies' => 'Only owner may reply',
         'only_owner_replies_help' => 'When enabled, only the assigned operator may send public replies. Everyone else can still write internal notes.',
+        'from' => 'From',
+        'subject' => 'Subject',
+        'received_at' => 'Received At',
     ],
 
     /*
@@ -165,6 +173,8 @@ return [
         'take_ticket' => 'Take this ticket',
         'take_over' => 'Take over',
         'take_over_confirmation' => 'This ticket is currently owned by :owner. Take it over?',
+        'release_email' => 'Release',
+        'release_email_description' => 'A ticket is opened for this email, although its sender is over the daily limit.',
     ],
 
     /*
@@ -294,6 +304,9 @@ return [
         'ticket_already_taken' => 'This ticket was just taken by :owner.',
         'ticket_taken_over' => 'You have taken over this ticket.',
         'tickets_taken_partial' => ':taken ticket(s) taken; :skipped already owned.',
+        'ticket_needs_take_over' => 'This ticket belongs to :owner. Use Take over to change its owner.',
+        'tickets_assigned_partial' => ':assigned ticket(s) assigned; :skipped skipped, as they already have an owner.',
+        'email_released' => 'Email released.',
         'only_owner_replies' => 'Only the ticket owner (:owner) may post a public reply.',
         'only_owner_replies_unassigned' => 'Take this ticket before posting a public reply.',
     ],

@@ -9,6 +9,7 @@ use Filament\Facades\Filament;
 use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Database\Eloquent\Model;
+use JeffersonGoncalves\HelpDesk\Models\Department;
 use JeffersonGoncalves\HelpDesk\Models\Ticket;
 use JeffersonGoncalves\HelpDesk\Services\TicketService;
 
@@ -42,6 +43,47 @@ trait HandlesTicketOwnership
 
         return $ticket->assigned_to_type !== $user->getMorphClass()
             || (string) $ticket->assigned_to_id !== (string) $user->getKey();
+    }
+
+    /**
+     * Whether only a deliberate take over may change who has this ticket: it
+     * has an owner, in a department where only the owner replies.
+     */
+    public static function needsTakeOver(Ticket $ticket): bool
+    {
+        return $ticket->assigned_to_id !== null
+            // A deleted department still has the rules its tickets were opened under.
+            && (bool) Department::withTrashed()->find($ticket->department_id)?->only_owner_replies;
+    }
+
+    /**
+     * Give a ticket to an operator, unless that needs a take over. Checked on a
+     * locked row: someone may have taken the ticket since the page was loaded.
+     */
+    protected static function attemptAssignTicket(Ticket $ticket, Model $operator): bool
+    {
+        return $ticket->getConnection()->transaction(function () use ($ticket, $operator): bool {
+            $current = $ticket->newQueryWithoutScopes()->lockForUpdate()->find($ticket->getKey());
+
+            if (! $current instanceof Ticket) {
+                return false;
+            }
+
+            $refused = static::needsTakeOver($current) && static::isOwnedBySomeoneElse($current, $operator);
+
+            if (! $refused) {
+                app(TicketService::class)->assign(
+                    ticket: $current,
+                    operator: $operator,
+                    assignedBy: Filament::auth()->user(),
+                );
+            }
+
+            $ticket->setRawAttributes($current->getAttributes(), sync: true);
+            $ticket->unsetRelation('assignedTo');
+
+            return ! $refused;
+        });
     }
 
     /**
