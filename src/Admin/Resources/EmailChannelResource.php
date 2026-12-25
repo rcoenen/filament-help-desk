@@ -22,6 +22,7 @@ use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\EmailChannelResource\Pages;
+use JeffersonGoncalves\FilamentHelpDesk\ConfiguredComponents;
 use JeffersonGoncalves\HelpDesk\Contracts\EmailDriver;
 use JeffersonGoncalves\HelpDesk\Exceptions\EmailProcessingException;
 use JeffersonGoncalves\HelpDesk\Mail\Drivers\ImapDriver;
@@ -184,7 +185,7 @@ class EmailChannelResource extends Resource
 
     public static function shouldRegisterNavigation(): bool
     {
-        return config('filament-help-desk.admin.resources.email_channel') !== null;
+        return ConfiguredComponents::entry('filament-help-desk.admin.resources', 'email_channel', static::class) !== null;
     }
 
     public static function resolveDriver(?string $driver): EmailDriver

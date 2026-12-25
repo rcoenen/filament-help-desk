@@ -50,12 +50,16 @@ class FilamentHelpDeskServiceProvider extends PackageServiceProvider
         Ticket::resolveNotificationUrlUsing(function (Ticket $ticket, object $notifiable, bool $forOperator): string {
             $targets = $forOperator
                 ? [
-                    'filament-help-desk-operator' => config('filament-help-desk.operator.resource', OperatorTicketResource::class),
-                    'filament-help-desk-admin' => config('filament-help-desk.admin.resources.ticket', AdminTicketResource::class),
+                    'filament-help-desk-operator' => ConfiguredComponents::one('filament-help-desk.operator.resource', OperatorTicketResource::class),
+                    'filament-help-desk-admin' => ConfiguredComponents::entry('filament-help-desk.admin.resources', 'ticket', AdminTicketResource::class),
                 ]
-                : ['filament-help-desk-user' => config('filament-help-desk.user.resource', UserTicketResource::class)];
+                : ['filament-help-desk-user' => ConfiguredComponents::one('filament-help-desk.user.resource', UserTicketResource::class)];
 
             foreach ($targets as $pluginId => $resource) {
+                if ($resource === null) {
+                    continue;
+                }
+
                 foreach (Filament::getPanels() as $panel) {
                     if (! $panel->hasPlugin($pluginId)) {
                         continue;

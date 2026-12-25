@@ -22,6 +22,7 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\CategoryResource\Pages;
+use JeffersonGoncalves\FilamentHelpDesk\ConfiguredComponents;
 use JeffersonGoncalves\HelpDesk\Models\Category;
 use JeffersonGoncalves\HelpDesk\Models\Department;
 
@@ -173,7 +174,7 @@ class CategoryResource extends Resource
 
     public static function shouldRegisterNavigation(): bool
     {
-        return config('filament-help-desk.admin.resources.category') !== null;
+        return ConfiguredComponents::entry('filament-help-desk.admin.resources', 'category', static::class) !== null;
     }
 
     public static function getPages(): array
