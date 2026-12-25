@@ -112,6 +112,8 @@ return [
         'add_comment' => 'Añadir comentario',
         'delete' => 'Eliminar',
         'restore' => 'Restaurar',
+        'erase_permanently' => 'Borrar definitivamente',
+        'erase_permanently_description' => 'Se borrarán el ticket, sus respuestas, sus archivos adjuntos y los correos de los que procede. Esta acción no se puede deshacer.',
         'test_connection' => 'Probar conexión',
         'enable_email_notifications' => 'Activar correos',
         'disable_email_notifications' => 'Desactivar correos',
@@ -151,6 +153,7 @@ return [
         'internal_note_help' => 'Las notas internas solo son visibles para operadores y administradores.',
         'submitted' => 'Comentario enviado correctamente.',
         'ticket_closed_message' => 'Este ticket está actualmente :status. Reábrelo para añadir nuevas respuestas.',
+        'ticket_deleted_message' => 'Este ticket está eliminado. Restáuralo para responder.',
     ],
     'widgets' => [
         'admin_stats' => [
@@ -192,6 +195,8 @@ return [
         'ticket_updated' => 'Ticket actualizado correctamente.',
         'ticket_closed' => 'Ticket cerrado.',
         'ticket_reopened' => 'Ticket reabierto.',
+        'ticket_restored' => 'Ticket restaurado.',
+        'ticket_erased' => 'Ticket borrado definitivamente.',
         'ticket_resolved' => '¡Nos alegra haber ayudado! Tu ticket se ha marcado como resuelto.',
         'ticket_assigned' => 'Ticket asignado correctamente.',
         'status_changed' => 'Estado cambiado correctamente.',

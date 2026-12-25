@@ -112,6 +112,8 @@ return [
         'add_comment' => 'Aggiungi commento',
         'delete' => 'Elimina',
         'restore' => 'Ripristina',
+        'erase_permanently' => 'Elimina definitivamente',
+        'erase_permanently_description' => 'Il ticket, le risposte, gli allegati e le e-mail da cui proviene verranno eliminati. Questa operazione non può essere annullata.',
         'test_connection' => 'Verifica connessione',
         'enable_email_notifications' => 'Attiva email',
         'disable_email_notifications' => 'Disattiva email',
@@ -151,6 +153,7 @@ return [
         'internal_note_help' => 'Le note interne sono visibili solo a operatori e amministratori.',
         'submitted' => 'Commento inviato correttamente.',
         'ticket_closed_message' => 'Questo ticket è attualmente :status. Riaprilo per aggiungere nuove risposte.',
+        'ticket_deleted_message' => 'Questo ticket è stato eliminato. Ripristinalo per rispondere.',
     ],
     'widgets' => [
         'admin_stats' => [
@@ -192,6 +195,8 @@ return [
         'ticket_updated' => 'Ticket aggiornato correttamente.',
         'ticket_closed' => 'Ticket chiuso.',
         'ticket_reopened' => 'Ticket riaperto.',
+        'ticket_restored' => 'Ticket ripristinato.',
+        'ticket_erased' => 'Ticket eliminato definitivamente.',
         'ticket_resolved' => 'Siamo felici di esserti stati d\'aiuto! Il tuo ticket è stato contrassegnato come risolto.',
         'ticket_assigned' => 'Ticket assegnato correttamente.',
         'status_changed' => 'Stato modificato correttamente.',

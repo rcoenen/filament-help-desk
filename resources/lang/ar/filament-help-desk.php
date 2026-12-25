@@ -112,6 +112,8 @@ return [
         'add_comment' => 'إضافة تعليق',
         'delete' => 'حذف',
         'restore' => 'استعادة',
+        'erase_permanently' => 'حذف نهائي',
+        'erase_permanently_description' => 'سيتم حذف التذكرة وردودها ومرفقاتها ورسائل البريد الإلكتروني التي أُنشئت منها. لا يمكن التراجع عن هذا الإجراء.',
         'test_connection' => 'اختبار الاتصال',
         'enable_email_notifications' => 'تفعيل رسائل البريد',
         'disable_email_notifications' => 'تعطيل رسائل البريد',
@@ -151,6 +153,7 @@ return [
         'internal_note_help' => 'الملاحظات الداخلية مرئية للموظفين والمسؤولين فقط.',
         'submitted' => 'تم إرسال التعليق بنجاح.',
         'ticket_closed_message' => 'هذه التذكرة حاليًا :status. أعد فتحها لإضافة ردود جديدة.',
+        'ticket_deleted_message' => 'هذه التذكرة محذوفة. استعدها للرد عليها.',
     ],
     'widgets' => [
         'admin_stats' => [
@@ -192,6 +195,8 @@ return [
         'ticket_updated' => 'تم تحديث التذكرة بنجاح.',
         'ticket_closed' => 'تم إغلاق التذكرة.',
         'ticket_reopened' => 'تمت إعادة فتح التذكرة.',
+        'ticket_restored' => 'تمت استعادة التذكرة.',
+        'ticket_erased' => 'تم حذف التذكرة نهائيًا.',
         'ticket_resolved' => 'يسعدنا أننا ساعدناك! تم وضع علامة محلولة على تذكرتك.',
         'ticket_assigned' => 'تم إسناد التذكرة بنجاح.',
         'status_changed' => 'تم تغيير الحالة بنجاح.',

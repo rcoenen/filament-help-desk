@@ -112,6 +112,8 @@ return [
         'add_comment' => 'コメントを追加',
         'delete' => '削除',
         'restore' => '復元',
+        'erase_permanently' => '完全に削除',
+        'erase_permanently_description' => 'チケットと、その返信、添付ファイル、作成元のメールが削除されます。この操作は元に戻せません。',
         'test_connection' => '接続をテスト',
         'enable_email_notifications' => 'メールを有効化',
         'disable_email_notifications' => 'メールを無効化',
@@ -151,6 +153,7 @@ return [
         'internal_note_help' => '内部メモは担当者と管理者のみに表示されます。',
         'submitted' => 'コメントを送信しました。',
         'ticket_closed_message' => 'このチケットは現在 :status です。新しい返信を追加するには再オープンしてください。',
+        'ticket_deleted_message' => 'このチケットは削除されています。返信するには復元してください。',
     ],
     'widgets' => [
         'admin_stats' => [
@@ -192,6 +195,8 @@ return [
         'ticket_updated' => 'チケットを更新しました。',
         'ticket_closed' => 'チケットをクローズしました。',
         'ticket_reopened' => 'チケットを再オープンしました。',
+        'ticket_restored' => 'チケットを復元しました。',
+        'ticket_erased' => 'チケットを完全に削除しました。',
         'ticket_resolved' => 'お役に立ててうれしいです！チケットは解決済みになりました。',
         'ticket_assigned' => 'チケットを割り当てました。',
         'status_changed' => 'ステータスを変更しました。',

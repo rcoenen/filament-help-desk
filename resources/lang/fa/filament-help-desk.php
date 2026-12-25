@@ -112,6 +112,8 @@ return [
         'add_comment' => 'افزودن نظر',
         'delete' => 'حذف',
         'restore' => 'بازیابی',
+        'erase_permanently' => 'حذف دائمی',
+        'erase_permanently_description' => 'تیکت، پاسخ‌ها، پیوست‌ها و ایمیل‌هایی که تیکت از آن‌ها ایجاد شده است حذف می‌شوند. این عمل قابل بازگشت نیست.',
         'test_connection' => 'آزمایش اتصال',
         'enable_email_notifications' => 'فعال‌سازی ایمیل‌ها',
         'disable_email_notifications' => 'غیرفعال‌سازی ایمیل‌ها',
@@ -151,6 +153,7 @@ return [
         'internal_note_help' => 'یادداشت‌های داخلی فقط برای اپراتورها و مدیران قابل مشاهده است.',
         'submitted' => 'نظر با موفقیت ثبت شد.',
         'ticket_closed_message' => 'این تیکت در حال حاضر :status است. برای افزودن پاسخ جدید آن را دوباره باز کنید.',
+        'ticket_deleted_message' => 'این تیکت حذف شده است. برای پاسخ دادن آن را بازیابی کنید.',
     ],
     'widgets' => [
         'admin_stats' => [
@@ -192,6 +195,8 @@ return [
         'ticket_updated' => 'تیکت با موفقیت به‌روزرسانی شد.',
         'ticket_closed' => 'تیکت بسته شد.',
         'ticket_reopened' => 'تیکت دوباره باز شد.',
+        'ticket_restored' => 'تیکت بازیابی شد.',
+        'ticket_erased' => 'تیکت برای همیشه حذف شد.',
         'ticket_resolved' => 'خوشحالیم که توانستیم کمک کنیم! تیکت شما به‌عنوان حل‌شده علامت خورد.',
         'ticket_assigned' => 'تیکت با موفقیت واگذار شد.',
         'status_changed' => 'وضعیت با موفقیت تغییر کرد.',

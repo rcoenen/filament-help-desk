@@ -112,6 +112,8 @@ return [
         'add_comment' => 'Opmerking toevoegen',
         'delete' => 'Verwijderen',
         'restore' => 'Herstellen',
+        'erase_permanently' => 'Definitief wissen',
+        'erase_permanently_description' => 'Het ticket, de reacties, de bijlagen en de e-mails waaruit het is ontstaan worden gewist. Dit kan niet ongedaan worden gemaakt.',
         'test_connection' => 'Verbinding testen',
         'enable_email_notifications' => 'E-mails inschakelen',
         'disable_email_notifications' => 'E-mails uitschakelen',
@@ -151,6 +153,7 @@ return [
         'internal_note_help' => 'Interne notities zijn alleen zichtbaar voor medewerkers en beheerders.',
         'submitted' => 'Opmerking succesvol verzonden.',
         'ticket_closed_message' => 'Dit ticket is momenteel :status. Heropen het om nieuwe antwoorden toe te voegen.',
+        'ticket_deleted_message' => 'Dit ticket is verwijderd. Herstel het om te reageren.',
     ],
     'widgets' => [
         'admin_stats' => [
@@ -192,6 +195,8 @@ return [
         'ticket_updated' => 'Ticket succesvol bijgewerkt.',
         'ticket_closed' => 'Ticket gesloten.',
         'ticket_reopened' => 'Ticket heropend.',
+        'ticket_restored' => 'Ticket hersteld.',
+        'ticket_erased' => 'Ticket definitief gewist.',
         'ticket_resolved' => 'Fijn dat we konden helpen! Je ticket is gemarkeerd als opgelost.',
         'ticket_assigned' => 'Ticket succesvol toegewezen.',
         'status_changed' => 'Status succesvol gewijzigd.',

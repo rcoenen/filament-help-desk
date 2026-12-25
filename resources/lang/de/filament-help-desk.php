@@ -112,6 +112,8 @@ return [
         'add_comment' => 'Kommentar hinzufügen',
         'delete' => 'Löschen',
         'restore' => 'Wiederherstellen',
+        'erase_permanently' => 'Endgültig löschen',
+        'erase_permanently_description' => 'Das Ticket, seine Antworten, seine Anhänge und die E-Mails, aus denen es entstanden ist, werden gelöscht. Dies kann nicht rückgängig gemacht werden.',
         'test_connection' => 'Verbindung testen',
         'enable_email_notifications' => 'E-Mails aktivieren',
         'disable_email_notifications' => 'E-Mails deaktivieren',
@@ -151,6 +153,7 @@ return [
         'internal_note_help' => 'Interne Notizen sind nur für Bearbeiter und Administratoren sichtbar.',
         'submitted' => 'Kommentar erfolgreich übermittelt.',
         'ticket_closed_message' => 'Dieses Ticket ist derzeit :status. Öffnen Sie es erneut, um neue Antworten hinzuzufügen.',
+        'ticket_deleted_message' => 'Dieses Ticket ist gelöscht. Stellen Sie es wieder her, um zu antworten.',
     ],
     'widgets' => [
         'admin_stats' => [
@@ -192,6 +195,8 @@ return [
         'ticket_updated' => 'Ticket erfolgreich aktualisiert.',
         'ticket_closed' => 'Ticket geschlossen.',
         'ticket_reopened' => 'Ticket wieder geöffnet.',
+        'ticket_restored' => 'Ticket wiederhergestellt.',
+        'ticket_erased' => 'Ticket endgültig gelöscht.',
         'ticket_resolved' => 'Schön, dass wir helfen konnten! Ihr Ticket wurde als gelöst markiert.',
         'ticket_assigned' => 'Ticket erfolgreich zugewiesen.',
         'status_changed' => 'Status erfolgreich geändert.',

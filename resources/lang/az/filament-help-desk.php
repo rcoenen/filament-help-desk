@@ -112,6 +112,8 @@ return [
         'add_comment' => 'Şərh əlavə et',
         'delete' => 'Sil',
         'restore' => 'Bərpa et',
+        'erase_permanently' => 'Həmişəlik sil',
+        'erase_permanently_description' => 'Bilet, cavabları, əlavələri və biletin yarandığı e-məktublar silinəcək. Bu əməliyyatı geri qaytarmaq mümkün deyil.',
         'test_connection' => 'Bağlantını yoxla',
         'enable_email_notifications' => 'E-poçtları aktiv et',
         'disable_email_notifications' => 'E-poçtları deaktiv et',
@@ -151,6 +153,7 @@ return [
         'internal_note_help' => 'Daxili qeydləri yalnız operatorlar və administratorlar görür.',
         'submitted' => 'Şərh uğurla göndərildi.',
         'ticket_closed_message' => 'Bu bilet hazırda :status vəziyyətindədir. Yeni cavablar əlavə etmək üçün onu yenidən açın.',
+        'ticket_deleted_message' => 'Bu bilet silinib. Cavab vermək üçün onu bərpa edin.',
     ],
     'widgets' => [
         'admin_stats' => [
@@ -192,6 +195,8 @@ return [
         'ticket_updated' => 'Bilet uğurla yeniləndi.',
         'ticket_closed' => 'Bilet bağlandı.',
         'ticket_reopened' => 'Bilet yenidən açıldı.',
+        'ticket_restored' => 'Bilet bərpa edildi.',
+        'ticket_erased' => 'Bilet həmişəlik silindi.',
         'ticket_resolved' => 'Kömək edə bildiyimizə şadıq! Biletiniz həll edilmiş kimi qeyd olundu.',
         'ticket_assigned' => 'Bilet uğurla təyin edildi.',
         'status_changed' => 'Status uğurla dəyişdirildi.',
