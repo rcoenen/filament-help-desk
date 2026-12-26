@@ -33,7 +33,7 @@
 
     {{-- Comments Timeline --}}
     <x-filament::section
-        :heading="__('filament-help-desk::filament-help-desk.comments.reply')"
+        :heading="__('filament-help-desk::filament-help-desk.comments.conversation')"
         icon="heroicon-o-chat-bubble-left-right"
     >
         @include('filament-help-desk::ticket.timeline', [
@@ -58,7 +58,7 @@
                 {{ $this->commentForm }}
 
                 <div class="fi-hd-form-actions">
-                    <x-filament::button type="submit">
+                    <x-filament::button type="submit" form="submitComment">
                         {{ __('filament-help-desk::filament-help-desk.actions.submit_reply') }}
                     </x-filament::button>
                 </div>

@@ -25,35 +25,46 @@ use RuntimeException;
 trait StoresTicketAttachments
 {
     /**
+     * An upload that fails is shown in its own row, with a button to try again.
+     * Livewire also puts an error on the field, which says the same a second
+     * time and stays when the file is taken away.
+     *
+     * @param  string  $name
+     * @param  string|null  $errorsInJson
+     * @param  bool  $isMultiple
+     */
+    public function _uploadErrored($name, $errorsInJson, $isMultiple): void
+    {
+        $this->dispatch('upload:errored', name: $name)->self();
+    }
+
+    /**
      * @param  array<array-key, mixed>  $files
      */
     protected function storeTicketAttachments(Ticket $ticket, array $files, Model $uploadedBy, ?TicketComment $comment = null): void
     {
         $files = array_filter($files, fn (mixed $file): bool => $file instanceof TemporaryUploadedFile);
 
-        try {
-            foreach ($files as $file) {
-                $extension = $file->getClientOriginalExtension();
+        foreach ($files as $file) {
+            $this->storeTicketAttachment(
+                $ticket,
+                $file->get(),
+                $file->getClientOriginalName(),
+                $file->getClientOriginalExtension(),
+                $file->getMimeType(),
+                $uploadedBy,
+                $comment,
+            );
+        }
 
-                $this->storeTicketAttachment(
-                    $ticket,
-                    $file->get(),
-                    Str::ulid().($extension === '' ? '' : '.'.$extension),
-                    $file->getMimeType(),
-                    $uploadedBy,
-                    $comment,
-                );
-            }
-        } finally {
-            // Every file here is a staging copy. When one fails, the ones after
-            // it have to go too: nothing would ever pick them up.
-            foreach ($files as $file) {
-                $file->delete();
-            }
+        // Only now: when one fails they all stay in the form, to send again.
+        // What is never sent, Livewire cleans up.
+        foreach ($files as $file) {
+            $file->delete();
         }
     }
 
-    private function storeTicketAttachment(Ticket $ticket, string $contents, string $fileName, string $mimeType, Model $uploadedBy, ?TicketComment $comment): void
+    private function storeTicketAttachment(Ticket $ticket, string $contents, string $fileName, string $extension, string $mimeType, Model $uploadedBy, ?TicketComment $comment): void
     {
         // storeFromPath() reads a real filesystem path — it has to, since
         // the API driver base64-encodes the bytes into the signed body and
@@ -64,8 +75,10 @@ trait StoresTicketAttachments
         //
         // The staged name keeps the extension because the database driver
         // derives the stored path from it; a tempnam() handle would file
-        // every attachment away as a .tmp.
-        $temporaryPath = sys_get_temp_dir().DIRECTORY_SEPARATOR.Str::random(8).'-'.$fileName;
+        // every attachment away as a .tmp. The rest of the name is generated:
+        // the original one comes from the browser and has no place in a path.
+        $extension = preg_replace('/[^A-Za-z0-9]/', '', $extension);
+        $temporaryPath = sys_get_temp_dir().DIRECTORY_SEPARATOR.Str::ulid().($extension === '' ? '' : '.'.$extension);
 
         try {
             // A full temporary filesystem writes what fits and reports it

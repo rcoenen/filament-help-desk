@@ -156,6 +156,7 @@ return [
         'empty' => 'Tegishli maqolalar topilmadi.',
     ],
     'comments' => [
+        'conversation' => 'Suhbat',
         'reply' => 'Javob',
         'note' => 'Izoh',
         'internal_note' => 'Ichki izoh',
@@ -166,6 +167,8 @@ return [
         'empty' => 'Hali izohlar yoʻq.',
         'reply_placeholder' => 'Javobingizni yozing...',
         'internal_note_help' => 'Ichki izohlarni faqat operatorlar va administratorlar koʻradi.',
+        'files_go_by_mail' => 'Fayllar elektron xat bilan birga yuboriladi, jami koʻpi bilan :size MB.',
+        'files_too_large_for_mail' => 'Bu fayllar birgalikda bitta elektron xat uchun juda katta.',
         'only_owner_replies_unassigned' => 'Bu murojaatning hali egasi yoʻq. Ommaviy javob berish uchun uni oling.',
         'only_owner_replies_owned_by' => 'Bu murojaatga faqat :owner ommaviy javob bera oladi.',
         'submitted' => 'Izoh muvaffaqiyatli yuborildi.',

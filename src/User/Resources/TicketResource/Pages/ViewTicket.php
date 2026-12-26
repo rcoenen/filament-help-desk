@@ -104,6 +104,8 @@ class ViewTicket extends ViewRecord
                 FileUpload::make('attachments')
                     ->label(__('filament-help-desk::filament-help-desk.fields.attachments'))
                     ->multiple()
+                    ->appendFiles()
+                    ->previewable(false)
                     ->maxFiles(config('help-desk.ticket.max_attachments_per_comment', 5))
                     ->maxSize(Driver::maxAttachmentSize())
                     ->acceptedFileTypes(

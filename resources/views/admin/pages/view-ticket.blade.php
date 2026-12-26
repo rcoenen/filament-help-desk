@@ -35,7 +35,7 @@
 
     {{-- Comments Timeline (admins can see internal notes) --}}
     <x-filament::section
-        :heading="__('filament-help-desk::filament-help-desk.comments.reply')"
+        :heading="__('filament-help-desk::filament-help-desk.comments.conversation')"
         icon="heroicon-o-chat-bubble-left-right"
     >
         @include('filament-help-desk::ticket.timeline', [
@@ -102,6 +102,7 @@
                 <div class="fi-hd-form-actions">
                     <x-filament::button
                         type="submit"
+                        form="submitComment"
                         :color="$this->isInternalNote() ? 'warning' : 'primary'"
                     >
                         {{ __($this->isInternalNote()

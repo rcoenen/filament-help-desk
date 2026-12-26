@@ -11,11 +11,13 @@ use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Component;
 use Illuminate\Support\Collection;
+use Illuminate\Validation\ValidationException;
 use JeffersonGoncalves\FilamentHelpDesk\Driver;
 use JeffersonGoncalves\HelpDesk\Exceptions\UnauthorizedOperatorException;
 use JeffersonGoncalves\HelpDesk\Facades\HelpDesk;
 use JeffersonGoncalves\HelpDesk\Models\Ticket;
 use JeffersonGoncalves\HelpDesk\Models\TicketComment;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Symfony\Component\Mime\MimeTypes;
 
 /**
@@ -63,6 +65,8 @@ trait InteractsWithTicketComments
             FileUpload::make('attachments')
                 ->label(__('filament-help-desk::filament-help-desk.fields.attachments'))
                 ->multiple()
+                ->appendFiles()
+                ->previewable(false)
                 ->disk(config('help-desk.ticket.attachment_disk', 'local'))
                 ->directory(config('help-desk.ticket.attachment_path', 'help-desk/attachments'))
                 ->storeFiles(false)
@@ -105,17 +109,30 @@ trait InteractsWithTicketComments
             abort(404);
         }
 
-        try {
-            $comment = ($data['is_internal'] ?? false)
+        $files = $data['attachments'] ?? [];
+        $isInternal = (bool) ($data['is_internal'] ?? false);
+
+        if (! $isInternal) {
+            $this->ensureFilesFitInMail($ticket, $files);
+        }
+
+        $save = function () use ($ticket, $author, $data, $files, $isInternal): void {
+            $comment = $isInternal
                 ? HelpDesk::comments()->addNote(ticket: $ticket, author: $author, body: $data['body'])
                 : HelpDesk::comments()->addReply(ticket: $ticket, author: $author, body: $data['body']);
+
+            $this->storeTicketAttachments($ticket, $files, $author, $comment);
+        };
+
+        try {
+            // Together, because a reply is mailed as soon as it is committed:
+            // saved on its own, the mail could leave before its files are here.
+            Driver::isApi() ? $save() : $ticket->getConnection()->transaction($save);
         } catch (UnauthorizedOperatorException) {
             $this->onUnauthorizedReply($ticket);
 
             return;
         }
-
-        $this->storeTicketAttachments($ticket, $data['attachments'] ?? [], $author, $comment);
 
         if (Driver::isApi()) {
             // The timeline reads relations the show response carried, so the
@@ -132,6 +149,64 @@ trait InteractsWithTicketComments
             ->send();
 
         $this->dispatch('$refresh');
+    }
+
+    /**
+     * Which files may be added. The field itself only names their content types,
+     * and only after one was refused.
+     */
+    protected function filesHelperText(bool $isInternal): string
+    {
+        $extensions = array_map(strtoupper(...), config('help-desk.ticket.allowed_extensions', []));
+
+        return implode('. ', array_filter([
+            implode(', ', $extensions),
+            $isInternal ? null : $this->mailedFilesNotice(),
+        ]));
+    }
+
+    /**
+     * What to know about the files of a public reply on this ticket, or null
+     * when they do not go by mail.
+     */
+    protected function mailedFilesNotice(): ?string
+    {
+        if (Driver::isApi() || ! $this->getTicket()->mailsReplies()) {
+            return null;
+        }
+
+        return __('filament-help-desk::filament-help-desk.comments.files_go_by_mail', [
+            'size' => round($this->maxMailedFilesSize() / 1024, 1),
+        ]);
+    }
+
+    /**
+     * Each file has its own limit, but a mail carries them all.
+     *
+     * @param  array<array-key, mixed>  $files
+     *
+     * @throws ValidationException
+     */
+    protected function ensureFilesFitInMail(Ticket $ticket, array $files): void
+    {
+        if (Driver::isApi() || ! $ticket->mailsReplies()) {
+            return;
+        }
+
+        $bytes = collect($files)
+            ->filter(fn (mixed $file): bool => $file instanceof TemporaryUploadedFile)
+            ->sum(fn (TemporaryUploadedFile $file): int => (int) $file->getSize());
+
+        if ($bytes > $this->maxMailedFilesSize() * 1024) {
+            throw ValidationException::withMessages([
+                $this->commentForm->getStatePath().'.attachments' => __('filament-help-desk::filament-help-desk.comments.files_too_large_for_mail'),
+            ]);
+        }
+    }
+
+    protected function maxMailedFilesSize(): int
+    {
+        return (int) config('help-desk.notifications.guest.max_reply_attachments_size', 15360);
     }
 
     protected function resetCommentForm(): void

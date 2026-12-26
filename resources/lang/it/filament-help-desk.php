@@ -156,6 +156,7 @@ return [
         'empty' => 'Nessun articolo correlato trovato.',
     ],
     'comments' => [
+        'conversation' => 'Conversazione',
         'reply' => 'Risposta',
         'note' => 'Nota',
         'internal_note' => 'Nota interna',
@@ -166,6 +167,8 @@ return [
         'empty' => 'Ancora nessun commento.',
         'reply_placeholder' => 'Scrivi la tua risposta...',
         'internal_note_help' => 'Le note interne sono visibili solo a operatori e amministratori.',
+        'files_go_by_mail' => 'I file vengono inviati con l\'email, al massimo :size MB in totale.',
+        'files_too_large_for_mail' => 'Insieme questi file sono troppo grandi per una sola email.',
         'only_owner_replies_unassigned' => 'Questo ticket non ha ancora un proprietario. Prendilo per rispondere pubblicamente.',
         'only_owner_replies_owned_by' => 'Solo :owner può rispondere pubblicamente a questo ticket.',
         'submitted' => 'Commento inviato correttamente.',

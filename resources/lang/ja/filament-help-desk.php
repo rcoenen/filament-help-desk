@@ -156,6 +156,7 @@ return [
         'empty' => '関連する記事は見つかりませんでした。',
     ],
     'comments' => [
+        'conversation' => '会話',
         'reply' => '返信',
         'note' => 'メモ',
         'internal_note' => '内部メモ',
@@ -166,6 +167,8 @@ return [
         'empty' => 'まだコメントはありません。',
         'reply_placeholder' => '返信を入力...',
         'internal_note_help' => '内部メモは担当者と管理者のみに表示されます。',
+        'files_go_by_mail' => 'ファイルはメールに添付されます。合計 :size MB までです。',
+        'files_too_large_for_mail' => 'ファイルの合計サイズが 1 通のメールには大きすぎます。',
         'only_owner_replies_unassigned' => 'このチケットにはまだ担当者がいません。公開返信するには担当してください。',
         'only_owner_replies_owned_by' => 'このチケットに公開返信できるのは :owner のみです。',
         'submitted' => 'コメントを送信しました。',

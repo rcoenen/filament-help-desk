@@ -156,6 +156,7 @@ return [
         'empty' => 'Nie znaleziono powiązanych artykułów.',
     ],
     'comments' => [
+        'conversation' => 'Rozmowa',
         'reply' => 'Odpowiedź',
         'note' => 'Notatka',
         'internal_note' => 'Notatka wewnętrzna',
@@ -166,6 +167,8 @@ return [
         'empty' => 'Brak komentarzy.',
         'reply_placeholder' => 'Napisz odpowiedź...',
         'internal_note_help' => 'Notatki wewnętrzne są widoczne tylko dla operatorów i administratorów.',
+        'files_go_by_mail' => 'Pliki są wysyłane z e-mailem, łącznie najwyżej :size MB.',
+        'files_too_large_for_mail' => 'Te pliki są razem za duże na jeden e-mail.',
         'only_owner_replies_unassigned' => 'To zgłoszenie nie ma jeszcze właściciela. Przejmij je, aby odpowiedzieć publicznie.',
         'only_owner_replies_owned_by' => 'Tylko :owner może odpowiadać publicznie na to zgłoszenie.',
         'submitted' => 'Komentarz został wysłany.',

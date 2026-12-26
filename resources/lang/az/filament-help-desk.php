@@ -156,6 +156,7 @@ return [
         'empty' => 'Əlaqəli məqalə tapılmadı.',
     ],
     'comments' => [
+        'conversation' => 'Söhbət',
         'reply' => 'Cavab',
         'note' => 'Qeyd',
         'internal_note' => 'Daxili qeyd',
@@ -166,6 +167,8 @@ return [
         'empty' => 'Hələ şərh yoxdur.',
         'reply_placeholder' => 'Cavabınızı yazın...',
         'internal_note_help' => 'Daxili qeydləri yalnız operatorlar və administratorlar görür.',
+        'files_go_by_mail' => 'Fayllar e-poçtla birlikdə göndərilir, cəmi ən çoxu :size MB.',
+        'files_too_large_for_mail' => 'Bu fayllar birlikdə bir e-poçt üçün çox böyükdür.',
         'only_owner_replies_unassigned' => 'Bu biletin hələ sahibi yoxdur. Açıq cavab vermək üçün onu götürün.',
         'only_owner_replies_owned_by' => 'Bu biletə yalnız :owner açıq cavab verə bilər.',
         'submitted' => 'Şərh uğurla göndərildi.',

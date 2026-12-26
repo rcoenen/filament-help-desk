@@ -114,6 +114,7 @@ class ViewTicket extends ViewRecord
             ->schema([
                 ToggleButtons::make('is_internal')
                     ->label(__('filament-help-desk::filament-help-desk.comments.reply_mode'))
+                    ->hiddenLabel()
                     ->helperText(__('filament-help-desk::filament-help-desk.comments.internal_note_help'))
                     ->options([
                         0 => __('filament-help-desk::filament-help-desk.comments.mode_public'),
@@ -137,9 +138,9 @@ class ViewTicket extends ViewRecord
 
                 Group::make([
                     RichEditor::make('body')
-                        ->label(fn (): string => $this->canReplyPublicly()
-                            ? __('filament-help-desk::filament-help-desk.comments.reply')
-                            : __('filament-help-desk::filament-help-desk.comments.internal_note'))
+                        ->label(fn (): string => $this->isInternalNote()
+                            ? __('filament-help-desk::filament-help-desk.comments.note')
+                            : __('filament-help-desk::filament-help-desk.comments.reply'))
                         ->required()
                         ->toolbarButtons([
                             'bold',
@@ -156,7 +157,10 @@ class ViewTicket extends ViewRecord
 
                     FileUpload::make('attachments')
                         ->label(__('filament-help-desk::filament-help-desk.fields.attachments'))
+                        ->helperText(fn (): string => $this->filesHelperText($this->isInternalNote()))
                         ->multiple()
+                        ->appendFiles()
+                        ->previewable(false)
                         ->maxFiles(config('help-desk.ticket.max_attachments_per_comment', 5))
                         ->maxSize(config('help-desk.ticket.max_file_size', 10240))
                         ->acceptedFileTypes(

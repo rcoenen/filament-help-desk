@@ -81,6 +81,8 @@ trait HasTicketForm
             FileUpload::make('attachments')
                 ->label(__('filament-help-desk::filament-help-desk.fields.attachments'))
                 ->multiple()
+                ->appendFiles()
+                ->previewable(false)
                 ->disk(config('help-desk.ticket.attachment_disk', 'local'))
                 ->directory(config('help-desk.ticket.attachment_path', 'help-desk/attachments'))
                 ->storeFiles(false)
