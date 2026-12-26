@@ -31,6 +31,7 @@ class TicketsAboutRecord extends BaseWidget
     public function table(Table $table): Table
     {
         return $table
+            ->pluralModelLabel(__('filament-help-desk::filament-help-desk.navigation.tickets'))
             ->query(function (): Builder {
                 $query = Ticket::query()->with('department');
 

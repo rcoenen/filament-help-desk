@@ -26,8 +26,11 @@ class ListTickets extends ListRecords
 
     public function getTabs(): array
     {
+        $department = $this->tableFilters['department_id']['value'] ?? null;
+
         // Single grouped aggregate instead of one COUNT query per tab.
         $counts = Ticket::query()
+            ->when(filled($department), fn (Builder $query): Builder => $query->where('department_id', $department))
             ->toBase()
             ->selectRaw('status, count(*) as aggregate')
             ->groupBy('status')
