@@ -14,6 +14,7 @@ use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ViewRecord;
 use Filament\Schemas\Components\Group;
 use Filament\Schemas\Components\StateCasts\BooleanStateCast;
+use Filament\Schemas\Components\Text;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -172,9 +173,13 @@ class ViewTicket extends ViewRecord
                         ])
                         ->columnSpanFull(),
 
+                    Text::make(__('filament-help-desk::filament-help-desk.comments.reply_without_files'))
+                        ->hidden(fn (): bool => $this->takesFiles($this->isInternalNote())),
+
                     FileUpload::make('attachments')
                         ->label(__('filament-help-desk::filament-help-desk.fields.attachments'))
                         ->helperText(fn (): string => $this->filesHelperText($this->isInternalNote()))
+                        ->visible(fn (): bool => $this->takesFiles($this->isInternalNote()))
                         ->multiple()
                         ->appendFiles()
                         ->previewable(false)

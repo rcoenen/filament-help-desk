@@ -169,6 +169,7 @@ return [
         'internal_note_help' => 'Interne notities zijn alleen zichtbaar voor medewerkers en beheerders.',
         'files_go_by_mail' => 'Bestanden gaan mee met de e-mail, samen hoogstens :size MB.',
         'files_too_large_for_mail' => 'Samen zijn deze bestanden te groot voor één e-mail.',
+        'reply_without_files' => 'Bij een antwoord kun je hier geen bestanden meesturen.',
         'only_owner_replies_unassigned' => 'Dit ticket heeft nog geen eigenaar. Pak het op om openbaar te antwoorden.',
         'only_owner_replies_owned_by' => 'Alleen :owner mag openbaar antwoorden op dit ticket.',
         'submitted' => 'Opmerking succesvol verzonden.',

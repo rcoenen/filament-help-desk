@@ -166,6 +166,15 @@ trait InteractsWithTicketComments
     }
 
     /**
+     * A private note always takes files; it goes to nobody outside the team.
+     * The field is hidden otherwise, and a hidden field is not submitted.
+     */
+    protected function takesFiles(bool $isInternal): bool
+    {
+        return $isInternal || $this->getTicket()->repliesTakeFiles();
+    }
+
+    /**
      * What to know about the files of a public reply on this ticket, or null
      * when they do not go by mail.
      */

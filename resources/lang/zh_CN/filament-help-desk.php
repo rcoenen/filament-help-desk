@@ -169,6 +169,7 @@ return [
         'internal_note_help' => '内部备注仅客服人员和管理员可见。',
         'files_go_by_mail' => '文件随电子邮件一起发送，总计不超过 :size MB。',
         'files_too_large_for_mail' => '这些文件合计过大，无法用一封电子邮件发送。',
+        'reply_without_files' => '此处的回复不能附带文件。',
         'only_owner_replies_unassigned' => '此工单尚无负责人。接手后即可公开回复。',
         'only_owner_replies_owned_by' => '只有 :owner 可以公开回复此工单。',
         'submitted' => '评论提交成功。',

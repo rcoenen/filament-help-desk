@@ -169,6 +169,7 @@ return [
         'internal_note_help' => 'Interne Notizen sind nur für Bearbeiter und Administratoren sichtbar.',
         'files_go_by_mail' => 'Dateien werden mit der E-Mail gesendet, zusammen höchstens :size MB.',
         'files_too_large_for_mail' => 'Zusammen sind diese Dateien zu groß für eine E-Mail.',
+        'reply_without_files' => 'Mit einer Antwort können hier keine Dateien gesendet werden.',
         'only_owner_replies_unassigned' => 'Dieses Ticket hat noch keinen Bearbeiter. Übernehmen Sie es, um öffentlich zu antworten.',
         'only_owner_replies_owned_by' => 'Nur :owner darf öffentlich auf dieses Ticket antworten.',
         'submitted' => 'Kommentar erfolgreich übermittelt.',

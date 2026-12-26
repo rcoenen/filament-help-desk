@@ -236,6 +236,7 @@ return [
         'internal_note_help' => 'Internal notes are only visible to operators and admins.',
         'files_go_by_mail' => 'Files go along with the email, together at most :size MB.',
         'files_too_large_for_mail' => 'Together these files are too large for one email.',
+        'reply_without_files' => 'Files cannot be sent with a reply here.',
         'only_owner_replies_unassigned' => 'This ticket has no owner yet. Take it to reply publicly.',
         'only_owner_replies_owned_by' => 'Only :owner may reply publicly to this ticket.',
         'submitted' => 'Comment submitted successfully.',

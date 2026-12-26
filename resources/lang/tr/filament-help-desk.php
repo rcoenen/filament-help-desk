@@ -169,6 +169,7 @@ return [
         'internal_note_help' => 'Dahili notları yalnızca operatörler ve yöneticiler görebilir.',
         'files_go_by_mail' => 'Dosyalar e-postayla birlikte gönderilir, toplam en fazla :size MB.',
         'files_too_large_for_mail' => 'Bu dosyalar birlikte tek bir e-posta için çok büyük.',
+        'reply_without_files' => 'Burada yanıtla birlikte dosya gönderilemez.',
         'only_owner_replies_unassigned' => 'Bu talebin henüz sahibi yok. Herkese açık yanıt vermek için üstlenin.',
         'only_owner_replies_owned_by' => 'Bu talebe yalnızca :owner herkese açık yanıt verebilir.',
         'submitted' => 'Yorum başarıyla gönderildi.',

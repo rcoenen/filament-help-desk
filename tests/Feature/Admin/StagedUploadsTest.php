@@ -106,3 +106,37 @@ it('refuses files that do not fit in one mail together, for a reply that goes by
     'admin' => ['admin', AdminViewTicket::class],
     'operator' => ['operator', OperatorViewTicket::class],
 ]);
+
+it('takes no files with a mailed reply of a department that keeps them out, but does with a note', function (string $panel, string $page) {
+    Storage::fake('local');
+    filament()->setCurrentPanel(filament()->getPanel($panel));
+    $this->actingAs(UserFactory::new()->create());
+
+    $department = DepartmentFactory::new()->create(['reply_text_in_mail' => true]);
+    config(['help-desk.notifications.guest.departments_without_reply_files' => [$department->slug]]);
+    $ticket = TicketFactory::new()->create([
+        'department_id' => $department->id,
+        'user_type' => null,
+        'user_id' => null,
+        'requester_name' => 'Jane',
+        'requester_email' => 'jane@example.com',
+    ]);
+
+    $send = fn (int $internal) => livewire($page, ['record' => $ticket->uuid])
+        ->set('commentData.is_internal', 1)
+        ->fillForm(['body' => 'With a file', 'attachments' => [UploadedFile::fake()->create('one.pdf', 8)]], 'commentForm')
+        ->set('commentData.is_internal', $internal)
+        ->{$internal ? 'assertDontSee' : 'assertSee'}('Files cannot be sent with a reply here.')
+        ->call('submitComment')
+        ->assertHasNoErrors();
+
+    $send(0);
+    expect($ticket->comments()->count())->toBe(1)
+        ->and(TicketAttachment::query()->count())->toBe(0);
+
+    $send(1);
+    expect(TicketAttachment::query()->count())->toBe(1);
+})->with([
+    'admin' => ['admin', AdminViewTicket::class],
+    'operator' => ['operator', OperatorViewTicket::class],
+]);

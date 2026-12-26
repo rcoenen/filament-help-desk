@@ -169,6 +169,7 @@ return [
         'internal_note_help' => 'As notas internas só são visíveis para operadores e administradores.',
         'files_go_by_mail' => 'Os ficheiros seguem com o e-mail, no máximo :size MB no total.',
         'files_too_large_for_mail' => 'Em conjunto, estes ficheiros são demasiado grandes para um só e-mail.',
+        'reply_without_files' => 'Aqui não é possível enviar ficheiros com uma resposta.',
         'only_owner_replies_unassigned' => 'Este pedido ainda não tem responsável. Assuma-o para responder publicamente.',
         'only_owner_replies_owned_by' => 'Apenas :owner pode responder publicamente a este pedido.',
         'submitted' => 'Comentário enviado com sucesso.',
