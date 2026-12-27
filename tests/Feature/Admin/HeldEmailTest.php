@@ -26,18 +26,23 @@ it('lists held emails and releases one, only for who may see the tickets', funct
 
     $held = $email('held');
     $processed = $email('processed');
+    $failed = $email('failed');
+    $failed->update(['gave_up_at' => now(), 'attempts' => 24]);
 
-    expect(HeldEmailResource::getNavigationBadge())->toBe('1');
+    expect(HeldEmailResource::getNavigationBadge())->toBe('2');
 
     Event::fake([InboundEmailReceived::class]);
 
     livewire(ListHeldEmails::class)
-        ->assertCanSeeTableRecords([$held])
+        ->assertCanSeeTableRecords([$held, $failed])
         ->assertCanNotSeeTableRecords([$processed])
         ->assertSee('support@example.com')
+        ->assertActionHidden(TestAction::make('release')->table($failed))
+        ->callAction(TestAction::make('retry')->table($failed))
         ->callAction(TestAction::make('release')->table($held));
 
-    expect($held->refresh()->released_at)->not->toBeNull()
+    expect($failed->refresh())->status->toBe('pending')->gave_up_at->toBeNull()
+        ->and($held->refresh()->released_at)->not->toBeNull()
         ->and(HeldEmailResource::getNavigationBadge())->toBeNull();
     Event::assertDispatchedTimes(InboundEmailReceived::class, 1);
 

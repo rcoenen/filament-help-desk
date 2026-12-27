@@ -45,10 +45,18 @@ return [
             'plural_model_label' => 'Email Channels',
         ],
         'held_email' => [
-            'navigation_label' => 'Held Emails',
-            'model_label' => 'Held Email',
-            'plural_model_label' => 'Held Emails',
+            'navigation_label' => 'Emails to Check',
+            'model_label' => 'Email to Check',
+            'plural_model_label' => 'Emails to Check',
         ],
+    ],
+
+    'inbound_statuses' => [
+        'held' => 'Over the daily limit',
+        'locked' => 'Kept back',
+        'failed' => 'Not processed',
+        'pending' => 'Waiting',
+        'processed' => 'Step failed',
     ],
 
     /*
@@ -175,6 +183,9 @@ return [
         'take_over_confirmation' => 'This ticket is currently owned by :owner. Take it over?',
         'release_email' => 'Release',
         'release_email_description' => 'A ticket is opened for this email, although its sender is over the daily limit.',
+        'retry_email' => 'Try again',
+        'dismiss_email' => 'Done',
+        'dismiss_email_description' => 'Use this when the email needs nothing more, for example because you asked the sender to write again. It leaves this list and is not tried again.',
     ],
 
     /*
@@ -313,6 +324,9 @@ return [
         'tickets_assigned_partial' => ':assigned ticket(s) assigned; :skipped skipped, as they already have an owner.',
         'email_released' => 'Email released.',
         'email_not_held' => 'This email is no longer held.',
+        'email_retried' => 'The email will be tried again within the hour.',
+        'email_dismissed' => 'The email is off the list.',
+        'email_not_open' => 'There is nothing left to do for this email.',
         'only_owner_replies' => 'Only the ticket owner (:owner) may post a public reply.',
         'only_owner_replies_unassigned' => 'Take this ticket before posting a public reply.',
     ],

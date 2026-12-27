@@ -33,11 +33,19 @@ return [
             'plural_model_label' => 'E-mailkanalen',
         ],
         'held_email' => [
-            'navigation_label' => 'Tegengehouden e-mails',
-            'model_label' => 'Tegengehouden e-mail',
-            'plural_model_label' => 'Tegengehouden e-mails',
+            'navigation_label' => 'E-mails om na te kijken',
+            'model_label' => 'E-mail om na te kijken',
+            'plural_model_label' => 'E-mails om na te kijken',
         ],
     ],
+    'inbound_statuses' => [
+        'held' => 'Boven de daglimiet',
+        'locked' => 'Tegengehouden',
+        'failed' => 'Niet verwerkt',
+        'pending' => 'Wacht',
+        'processed' => 'Stap mislukt',
+    ],
+
     'fields' => [
         'reference_number' => 'Referentie',
         'title' => 'Titel',
@@ -132,6 +140,9 @@ return [
         'take_over_confirmation' => 'Dit ticket is momenteel van :owner. Wil je het overnemen?',
         'release_email' => 'Vrijgeven',
         'release_email_description' => 'Voor deze e-mail wordt een ticket geopend, ook al zit de afzender boven de daglimiet.',
+        'retry_email' => 'Opnieuw proberen',
+        'dismiss_email' => 'Afgehandeld',
+        'dismiss_email_description' => 'Gebruik dit als er met de e-mail niets meer hoeft te gebeuren, bijvoorbeeld omdat je de afzender hebt gevraagd opnieuw te schrijven. De e-mail verdwijnt uit deze lijst en wordt niet opnieuw geprobeerd.',
     ],
     'tabs' => [
         'all' => 'Alle',
@@ -233,6 +244,9 @@ return [
         'tickets_assigned_partial' => ':assigned ticket(s) toegewezen; :skipped overgeslagen omdat ze al een eigenaar hebben.',
         'email_released' => 'E-mail vrijgegeven.',
         'email_not_held' => 'Deze e-mail wordt niet meer vastgehouden.',
+        'email_retried' => 'De e-mail wordt binnen een uur opnieuw geprobeerd.',
+        'email_dismissed' => 'De e-mail staat niet meer in de lijst.',
+        'email_not_open' => 'Voor deze e-mail hoeft niets meer te gebeuren.',
         'only_owner_replies' => 'Alleen de eigenaar van het ticket (:owner) mag een openbare reactie plaatsen.',
         'only_owner_replies_unassigned' => 'Pak dit ticket op voordat je een openbare reactie plaatst.',
     ],
