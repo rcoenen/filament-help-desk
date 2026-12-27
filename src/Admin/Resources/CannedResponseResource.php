@@ -79,6 +79,7 @@ class CannedResponseResource extends Resource
                 RichEditor::make('body')
                     ->label(__('filament-help-desk::filament-help-desk.fields.body'))
                     ->required()
+                    ->fileAttachments(false)
                     ->columnSpanFull(),
 
                 Toggle::make('is_active')

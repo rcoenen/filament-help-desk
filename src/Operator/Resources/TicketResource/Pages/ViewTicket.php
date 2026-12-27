@@ -104,7 +104,13 @@ class ViewTicket extends ViewRecord
         $this->record->refresh();
 
         if ($this->canReplyPublicly()) {
-            $this->commentData['is_internal'] = 0;
+            if (! static::isCommentDraft($this->commentData)) {
+                $this->commentData['is_internal'] = 0;
+            } elseif (static::needsTakeOver($this->record)) {
+                // What was typed before could only be a note, so it stays one
+                // until the operator chooses otherwise.
+                $this->commentData['is_internal'] = 1;
+            }
         }
 
         $this->dispatch('$refresh');

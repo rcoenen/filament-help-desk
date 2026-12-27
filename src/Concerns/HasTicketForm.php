@@ -44,6 +44,9 @@ trait HasTicketForm
             RichEditor::make('description')
                 ->label(__('filament-help-desk::filament-help-desk.fields.description'))
                 ->required()
+                // An image in the text would land on the default disk, readable
+                // for everyone, and stay there when the ticket is erased.
+                ->fileAttachments(false)
                 ->columnSpanFull(),
 
             Select::make('department_id')
@@ -144,6 +147,9 @@ trait HasTicketForm
             RichEditor::make('description')
                 ->label(__('filament-help-desk::filament-help-desk.fields.description'))
                 ->required()
+                // An image in the text would land on the default disk, readable
+                // for everyone, and stay there when the ticket is erased.
+                ->fileAttachments(false)
                 ->columnSpanFull(),
 
             Select::make('department_id')

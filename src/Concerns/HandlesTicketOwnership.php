@@ -163,4 +163,26 @@ trait HandlesTicketOwnership
                 }
             });
     }
+
+    /**
+     * Whether the comment form holds something the operator typed or attached.
+     *
+     * @param  array<string, mixed>|null  $data
+     */
+    protected static function isCommentDraft(?array $data): bool
+    {
+        $body = $data['body'] ?? null;
+
+        if (! is_array($body)) {
+            return filled(strip_tags((string) $body, '<img>')) || filled($data['attachments'] ?? null);
+        }
+
+        // The editor keeps a document; an empty one still has its paragraph.
+        $typed = false;
+        array_walk_recursive($body, function (mixed $value, int|string $key) use (&$typed): void {
+            $typed = $typed || ($key === 'text' && filled($value)) || ($key === 'type' && $value === 'image');
+        });
+
+        return $typed || filled($data['attachments'] ?? null);
+    }
 }

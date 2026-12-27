@@ -51,6 +51,7 @@ trait InteractsWithTicketComments
             RichEditor::make('body')
                 ->label(__('filament-help-desk::filament-help-desk.fields.reply'))
                 ->required()
+                ->fileAttachments(false)
                 ->columnSpanFull(),
 
             Toggle::make('is_internal')
@@ -130,6 +131,9 @@ trait InteractsWithTicketComments
             Driver::isApi() ? $save() : $ticket->getConnection()->transaction($save);
         } catch (UnauthorizedOperatorException) {
             $this->onUnauthorizedReply($ticket);
+
+            // The form shows a note from here on, so that is what it saves.
+            $this->commentData['is_internal'] = 1;
 
             return;
         }

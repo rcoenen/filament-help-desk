@@ -298,3 +298,39 @@ it('leaves an owner to a take over where only the owner replies, but still assig
 
     expect($owned->refresh()->assigned_to_id)->toBe($this->owner->id);
 });
+
+it('keeps a typed note a note when its writer takes the ticket', function (string $panel, string $page, string $take) {
+    filament()->setCurrentPanel(filament()->getPanel($panel));
+
+    $ticket = TicketFactory::new()->create([
+        'department_id' => DepartmentFactory::new()->create(['only_owner_replies' => true])->id,
+        'user_type' => User::class,
+        'user_id' => $this->requester->id,
+    ]);
+
+    livewire($page, ['record' => $ticket->uuid])
+        ->fillForm(['body' => 'Not for the requester'], 'commentForm')
+        ->callAction($take)
+        ->call('submitComment');
+
+    expect(TicketComment::query()->where('ticket_id', $ticket->id)->sole()->is_internal)->toBeTrue();
+
+    $ticket->refresh()->update(['assigned_to_type' => null, 'assigned_to_id' => null]);
+
+    $open = livewire($page, ['record' => $ticket->uuid])
+        ->callAction($take)
+        ->assertSet('commentData.is_internal', 0);
+
+    // Someone else takes it while the page is open, and the first one takes it back.
+    $colleague = User::create(['name' => 'Colleague', 'email' => 'colleague@example.com', 'password' => bcrypt('password')]);
+    app(TicketService::class)->takeOver($ticket->refresh(), $colleague);
+
+    $open->fillForm(['body' => 'Between us'], 'commentForm')
+        ->callAction('take_over')
+        ->call('submitComment');
+
+    expect(TicketComment::query()->where('ticket_id', $ticket->id)->where('body', 'like', '%Between us%')->sole()->is_internal)->toBeTrue();
+})->with([
+    'admin' => ['admin', AdminViewTicket::class, 'take'],
+    'operator' => ['operator', OperatorViewTicket::class, 'assign_to_me'],
+]);
