@@ -25,6 +25,7 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\Collection;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\TicketResource;
+use JeffersonGoncalves\FilamentHelpDesk\Concerns\DownloadsTicketAttachments;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\HandlesTicketOwnership;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\InteractsWithTicketComments;
 use JeffersonGoncalves\FilamentHelpDesk\Services\TicketContext;
@@ -40,6 +41,7 @@ use Symfony\Component\Mime\MimeTypes;
  */
 class ViewTicket extends ViewRecord
 {
+    use DownloadsTicketAttachments;
     use HandlesTicketOwnership;
     use InteractsWithTicketComments;
 

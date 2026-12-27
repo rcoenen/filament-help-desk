@@ -212,6 +212,7 @@ return [
         'my_assigned_tickets' => 'Призначені мені заявки',
     ],
     'notifications' => [
+        'attachment_unavailable' => 'Не вдалося відкрити файл.',
         'ticket_created' => 'Заявку успішно створено.',
         'ticket_updated' => 'Заявку успішно оновлено.',
         'ticket_closed' => 'Заявку закрито.',
