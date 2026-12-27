@@ -2,6 +2,7 @@
 
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\EmailChannelResource;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\EmailChannelResource\Pages\CreateEmailChannel;
+use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\EmailChannelResource\Pages\EditEmailChannel;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\EmailChannelResource\Pages\ListEmailChannels;
 use JeffersonGoncalves\FilamentHelpDesk\Tests\Factories\UserFactory;
 use JeffersonGoncalves\HelpDesk\Exceptions\EmailProcessingException;
@@ -30,6 +31,20 @@ it('can render the email channel list page', function () {
 it('can render the create email channel page with the test-connection action in the form', function () {
     livewire(CreateEmailChannel::class)
         ->assertSuccessful();
+});
+
+it('keeps the aliases of a channel when its other settings are changed', function () {
+    $channel = EmailChannel::query()->create([
+        'name' => 'Support', 'driver' => 'imap', 'email_address' => 'in@example.com',
+        'settings' => ['aliases' => ['support@example.com'], 'host' => 'one.example.com'],
+    ]);
+
+    livewire(EditEmailChannel::class, ['record' => $channel->getRouteKey()])
+        ->fillForm(['settings' => ['host' => 'two.example.com']])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    expect($channel->fresh()->settings)->toEqual(['aliases' => ['support@example.com'], 'host' => 'two.example.com']);
 });
 
 it('resolves the driver instance matching the stored driver key', function (?string $driver, string $expected) {
