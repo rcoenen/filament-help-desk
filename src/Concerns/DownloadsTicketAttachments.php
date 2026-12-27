@@ -30,9 +30,6 @@ trait DownloadsTicketAttachments
 
         $ticket = $this->getTicket();
 
-        // Filament asks this on every request as of 5.6.3 only.
-        abort_unless(static::getResource()::canView($ticket), 403);
-
         /** @var TicketAttachment $attachment */
         $attachment = $ticket->attachments()
             ->where('uuid', $uuid)
