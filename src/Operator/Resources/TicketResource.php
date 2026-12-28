@@ -17,6 +17,7 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Illuminate\Auth\Access\Response;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\HandlesTicketOwnership;
@@ -172,7 +173,7 @@ class TicketResource extends Resource
                 BulkAction::make('change_status')
                     ->label(__('filament-help-desk::filament-help-desk.actions.change_status'))
                     ->icon(Heroicon::OutlinedArrowPath)
-                    ->form([
+                    ->schema([
                         Select::make('status')
                             ->label(__('filament-help-desk::filament-help-desk.fields.status'))
                             ->options(
@@ -206,7 +207,7 @@ class TicketResource extends Resource
                 BulkAction::make('change_priority')
                     ->label(__('filament-help-desk::filament-help-desk.actions.change_priority'))
                     ->icon(Heroicon::OutlinedFlag)
-                    ->form([
+                    ->schema([
                         Select::make('priority')
                             ->label(__('filament-help-desk::filament-help-desk.fields.priority'))
                             ->options(
@@ -243,9 +244,9 @@ class TicketResource extends Resource
             ->schema(static::getTicketInfolistSchema(showApplication: true, showCompany: true));
     }
 
-    public static function canCreate(): bool
+    public static function getCreateAuthorizationResponse(): Response
     {
-        return false;
+        return Response::deny();
     }
 
     public static function canDelete(Model $record): bool

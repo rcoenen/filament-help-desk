@@ -250,7 +250,7 @@ class ViewTicket extends ViewRecord
                 ->icon(Heroicon::OutlinedArrowPath)
                 ->color('warning')
                 ->visible(fn (): bool => $this->record->status !== TicketStatus::Closed)
-                ->form([
+                ->schema([
                     Select::make('status')
                         ->label(__('filament-help-desk::filament-help-desk.fields.status'))
                         ->options(function (): array {
@@ -287,7 +287,7 @@ class ViewTicket extends ViewRecord
                 ->label(__('filament-help-desk::filament-help-desk.actions.change_priority'))
                 ->icon(Heroicon::OutlinedFlag)
                 ->color('info')
-                ->form([
+                ->schema([
                     Select::make('priority')
                         ->label(__('filament-help-desk::filament-help-desk.fields.priority'))
                         ->options(
@@ -324,7 +324,7 @@ class ViewTicket extends ViewRecord
                 ->icon(Heroicon::OutlinedDocumentText)
                 ->color('gray')
                 ->visible(fn (): bool => ! in_array($this->record->status, [TicketStatus::Closed, TicketStatus::Resolved]) && $this->canReplyPublicly())
-                ->form([
+                ->schema([
                     Select::make('canned_response_id')
                         ->label(__('filament-help-desk::filament-help-desk.placeholders.select_canned_response'))
                         ->options(function (): array {

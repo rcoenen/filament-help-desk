@@ -22,26 +22,43 @@ trait SavesTicketThroughService
     use HandlesTicketOwnership;
 
     /**
+     * Saves the submitted fields and operator in one write, then fires
+     * TicketAssigned when the ticket got another operator. When either step
+     * fails, nothing stays saved.
+     *
      * @param  Ticket  $record
      * @param  array<string, mixed>  $data
+     *
+     * @throws ValidationException When the status transition is not allowed.
      */
     protected function handleRecordUpdate(Model $record, array $data): Model
     {
         $ticketService = app(TicketService::class);
         $performer = Filament::auth()->user();
-
         $changesOperator = array_key_exists('assigned_to_id', $data);
-        $operatorId = $data['assigned_to_id'] ?? null;
-        unset($data['assigned_to_id'], $data['assigned_to_type']);
+        $operator = null;
+        $newOperator = null;
 
-        // Resolved before anything is written: an operator deleted in the
-        // meantime must not leave the ticket half saved.
-        $operator = $operatorId === null
-            ? null
-            : config('help-desk.models.operator')::findOrFail($operatorId);
+        if ($changesOperator) {
+            // Resolved before anything is written: an operator deleted in the
+            // meantime must not leave the ticket half saved.
+            $operator = $data['assigned_to_id'] === null
+                ? null
+                : config('help-desk.models.operator')::findOrFail($data['assigned_to_id']);
+
+            $data['assigned_to_type'] = $operator?->getMorphClass();
+            $data['assigned_to_id'] = $operator?->getKey();
+
+            $newOperator = $operator !== null && ! $this->isAssignedTo($record, $operator) ? $operator : null;
+        }
 
         try {
-            $record->getConnection()->transaction(function () use ($record, $data, $performer, $ticketService, $changesOperator, $operator): void {
+            // The operator is part of the same write as the other fields. The
+            // service fires its events after that write, so an assignment that
+            // cannot be saved never follows a status event that is already out.
+            // The transaction is for what comes after it: a TicketAssigned
+            // listener that throws takes the saved fields back with it.
+            $record->getConnection()->transaction(function () use ($ticketService, $record, $data, $performer, $changesOperator, $operator, $newOperator): void {
                 // Before the update, which can move the ticket to a department
                 // with other rules.
                 if ($changesOperator) {
@@ -50,8 +67,9 @@ trait SavesTicketThroughService
 
                 $ticketService->update($record, $data, $performer);
 
-                if ($changesOperator) {
-                    $this->syncOperator($record, $operator, $ticketService, $performer);
+                if ($newOperator !== null) {
+                    // Nothing is left to write here, this fires TicketAssigned.
+                    $ticketService->assign($record, $newOperator, $performer);
                 }
             });
         } catch (InvalidStatusTransitionException $exception) {
@@ -81,20 +99,13 @@ trait SavesTicketThroughService
         }
     }
 
-    private function syncOperator(Ticket $ticket, ?Model $operator, TicketService $ticketService, ?Model $performer): void
+    /**
+     * Whether the ticket already has this operator, who then must not be
+     * notified again.
+     */
+    private function isAssignedTo(Ticket $ticket, Model $operator): bool
     {
-        if ($operator === null) {
-            if ($ticket->assigned_to_id !== null) {
-                $ticketService->unassign($ticket, $performer);
-            }
-
-            return;
-        }
-
-        if ($ticket->assigned_to_type === $operator->getMorphClass() && (string) $ticket->assigned_to_id === (string) $operator->getKey()) {
-            return;
-        }
-
-        $ticketService->assign($ticket, $operator, $performer);
+        return $ticket->assigned_to_type === $operator->getMorphClass()
+            && (string) $ticket->assigned_to_id === (string) $operator->getKey();
     }
 }

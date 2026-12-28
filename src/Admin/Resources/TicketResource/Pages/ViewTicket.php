@@ -261,7 +261,7 @@ class ViewTicket extends ViewRecord
                 ->icon(Heroicon::OutlinedUserPlus)
                 ->color('info')
                 ->hidden(fn (): bool => $this->record->trashed() || static::needsTakeOver($this->record))
-                ->form([
+                ->schema([
                     Select::make('assigned_to_id')
                         ->label(__('filament-help-desk::filament-help-desk.fields.assigned_to'))
                         ->options(fn (): array => $operatorModel::query()
@@ -298,7 +298,7 @@ class ViewTicket extends ViewRecord
                 ->icon(Heroicon::OutlinedArrowPath)
                 ->color('warning')
                 ->hidden(fn (): bool => $this->record->trashed())
-                ->form([
+                ->schema([
                     Select::make('status')
                         ->label(__('filament-help-desk::filament-help-desk.fields.status'))
                         ->options(
@@ -335,7 +335,7 @@ class ViewTicket extends ViewRecord
                 ->icon(Heroicon::OutlinedFlag)
                 ->color('info')
                 ->hidden(fn (): bool => $this->record->trashed())
-                ->form([
+                ->schema([
                     Select::make('priority')
                         ->label(__('filament-help-desk::filament-help-desk.fields.priority'))
                         ->options(
