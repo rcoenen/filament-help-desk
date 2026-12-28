@@ -140,3 +140,22 @@ it('takes no files with a mailed reply of a department that keeps them out, but 
     'admin' => ['admin', AdminViewTicket::class],
     'operator' => ['operator', OperatorViewTicket::class],
 ]);
+
+it('refuses the path of a file that was never uploaded here', function (string $panel, string $page) {
+    Storage::fake('local');
+    Storage::disk('local')->put('someone-else/passport.pdf', 'private');
+    filament()->setCurrentPanel(filament()->getPanel($panel));
+    $this->actingAs(UserFactory::new()->create());
+    $ticket = TicketFactory::new()->create();
+
+    livewire($page, ['record' => $ticket->uuid])
+        ->fillForm(['body' => 'With a path'], 'commentForm')
+        ->set('commentData.attachments', ['one' => 'someone-else/passport.pdf'])
+        ->call('submitComment')
+        ->assertHasErrors();
+
+    expect($ticket->comments()->count())->toBe(0);
+})->with([
+    'admin' => ['admin', AdminViewTicket::class],
+    'operator' => ['operator', OperatorViewTicket::class],
+]);

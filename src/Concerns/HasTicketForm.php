@@ -89,6 +89,7 @@ trait HasTicketForm
                 ->disk(config('help-desk.ticket.attachment_disk', 'local'))
                 ->directory(config('help-desk.ticket.attachment_path', 'help-desk/attachments'))
                 ->storeFiles(false)
+                ->preventFilePathTampering()
                 ->acceptedFileTypes(
                     collect(config('help-desk.ticket.allowed_extensions', []))
                         ->flatMap(fn (string $ext): array => MimeTypes::getDefault()->getMimeTypes($ext))
