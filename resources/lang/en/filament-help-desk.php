@@ -172,6 +172,7 @@ return [
         'use_canned_response' => 'Use Canned Response',
         'add_comment' => 'Add Comment',
         'delete' => 'Delete',
+        'restore' => 'Restore',
         'erase_permanently' => 'Erase Permanently',
         'erase_permanently_description' => 'The ticket, its replies, its attachments and the emails it came from are erased. This cannot be undone.',
         'test_connection' => 'Test Connection',

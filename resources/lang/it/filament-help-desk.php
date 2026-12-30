@@ -121,6 +121,7 @@ return [
         'use_canned_response' => 'Usa risposta predefinita',
         'add_comment' => 'Aggiungi commento',
         'delete' => 'Elimina',
+        'restore' => 'Ripristina',
         'erase_permanently' => 'Elimina definitivamente',
         'erase_permanently_description' => 'Il ticket, le risposte, gli allegati e le e-mail da cui proviene verranno eliminati. Questa operazione non può essere annullata.',
         'test_connection' => 'Verifica connessione',

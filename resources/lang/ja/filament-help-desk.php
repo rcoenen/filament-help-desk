@@ -121,6 +121,7 @@ return [
         'use_canned_response' => '定型文を使用',
         'add_comment' => 'コメントを追加',
         'delete' => '削除',
+        'restore' => '復元',
         'erase_permanently' => '完全に削除',
         'erase_permanently_description' => 'チケットと、その返信、添付ファイル、作成元のメールが削除されます。この操作は元に戻せません。',
         'test_connection' => '接続をテスト',

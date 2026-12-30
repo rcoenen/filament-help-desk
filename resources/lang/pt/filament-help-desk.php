@@ -121,6 +121,7 @@ return [
         'use_canned_response' => 'Usar resposta predefinida',
         'add_comment' => 'Adicionar comentário',
         'delete' => 'Eliminar',
+        'restore' => 'Restaurar',
         'erase_permanently' => 'Eliminar definitivamente',
         'erase_permanently_description' => 'O pedido, as respostas, os anexos e os e-mails que lhe deram origem serão eliminados. Esta ação não pode ser anulada.',
         'test_connection' => 'Testar ligação',

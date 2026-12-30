@@ -121,6 +121,7 @@ return [
         'use_canned_response' => 'Usar respuesta predefinida',
         'add_comment' => 'Añadir comentario',
         'delete' => 'Eliminar',
+        'restore' => 'Restaurar',
         'erase_permanently' => 'Borrar definitivamente',
         'erase_permanently_description' => 'Se borrarán el ticket, sus respuestas, sus archivos adjuntos y los correos de los que procede. Esta acción no se puede deshacer.',
         'test_connection' => 'Probar conexión',

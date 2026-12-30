@@ -121,6 +121,7 @@ return [
         'use_canned_response' => 'Tayyor javobdan foydalanish',
         'add_comment' => 'Izoh qoʻshish',
         'delete' => 'Oʻchirish',
+        'restore' => 'Tiklash',
         'erase_permanently' => 'Butunlay oʻchirish',
         'erase_permanently_description' => 'Murojaat, uning javoblari, ilovalari va u yaratilgan elektron xatlar oʻchiriladi. Bu amalni ortga qaytarib boʻlmaydi.',
         'test_connection' => 'Ulanishni tekshirish',

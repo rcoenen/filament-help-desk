@@ -129,6 +129,7 @@ return [
         'use_canned_response' => 'Standaardantwoord gebruiken',
         'add_comment' => 'Opmerking toevoegen',
         'delete' => 'Verwijderen',
+        'restore' => 'Herstellen',
         'erase_permanently' => 'Definitief wissen',
         'erase_permanently_description' => 'Het ticket, de reacties, de bijlagen en de e-mails waaruit het is ontstaan worden gewist. Dit kan niet ongedaan worden gemaakt.',
         'test_connection' => 'Verbinding testen',

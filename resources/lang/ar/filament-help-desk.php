@@ -121,6 +121,7 @@ return [
         'use_canned_response' => 'استخدام رد جاهز',
         'add_comment' => 'إضافة تعليق',
         'delete' => 'حذف',
+        'restore' => 'استعادة',
         'erase_permanently' => 'حذف نهائي',
         'erase_permanently_description' => 'سيتم حذف التذكرة وردودها ومرفقاتها ورسائل البريد الإلكتروني التي أُنشئت منها. لا يمكن التراجع عن هذا الإجراء.',
         'test_connection' => 'اختبار الاتصال',

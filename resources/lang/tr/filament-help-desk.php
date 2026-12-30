@@ -121,6 +121,7 @@ return [
         'use_canned_response' => 'Hazır yanıt kullan',
         'add_comment' => 'Yorum ekle',
         'delete' => 'Sil',
+        'restore' => 'Geri yükle',
         'erase_permanently' => 'Kalıcı olarak sil',
         'erase_permanently_description' => 'Talep, yanıtları, ekleri ve talebin oluşturulduğu e-postalar silinir. Bu işlem geri alınamaz.',
         'test_connection' => 'Bağlantıyı test et',

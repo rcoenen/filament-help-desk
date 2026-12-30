@@ -121,6 +121,7 @@ return [
         'use_canned_response' => 'Textbaustein verwenden',
         'add_comment' => 'Kommentar hinzufügen',
         'delete' => 'Löschen',
+        'restore' => 'Wiederherstellen',
         'erase_permanently' => 'Endgültig löschen',
         'erase_permanently_description' => 'Das Ticket, seine Antworten, seine Anhänge und die E-Mails, aus denen es entstanden ist, werden gelöscht. Dies kann nicht rückgängig gemacht werden.',
         'test_connection' => 'Verbindung testen',

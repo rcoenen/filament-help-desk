@@ -163,6 +163,7 @@ return [
         'use_canned_response' => 'Usar Resposta Pronta',
         'add_comment' => 'Adicionar Comentário',
         'delete' => 'Excluir',
+        'restore' => 'Restaurar',
         'erase_permanently' => 'Excluir Definitivamente',
         'erase_permanently_description' => 'O ticket, as respostas, os anexos e os e-mails que o originaram serão excluídos. Esta ação não pode ser desfeita.',
         'test_connection' => 'Testar Conexão',

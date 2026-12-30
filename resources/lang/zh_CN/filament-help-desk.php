@@ -121,6 +121,7 @@ return [
         'use_canned_response' => '使用预设回复',
         'add_comment' => '添加评论',
         'delete' => '删除',
+        'restore' => '恢复',
         'erase_permanently' => '永久删除',
         'erase_permanently_description' => '工单及其回复、附件和来源邮件都将被删除。此操作无法撤销。',
         'test_connection' => '测试连接',

@@ -121,6 +121,7 @@ return [
         'use_canned_response' => 'Hazır cavabdan istifadə et',
         'add_comment' => 'Şərh əlavə et',
         'delete' => 'Sil',
+        'restore' => 'Bərpa et',
         'erase_permanently' => 'Həmişəlik sil',
         'erase_permanently_description' => 'Bilet, cavabları, əlavələri və biletin yarandığı e-məktublar silinəcək. Bu əməliyyatı geri qaytarmaq mümkün deyil.',
         'test_connection' => 'Bağlantını yoxla',

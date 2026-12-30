@@ -121,6 +121,7 @@ return [
         'use_canned_response' => 'استفاده از پاسخ آماده',
         'add_comment' => 'افزودن نظر',
         'delete' => 'حذف',
+        'restore' => 'بازیابی',
         'erase_permanently' => 'حذف دائمی',
         'erase_permanently_description' => 'تیکت، پاسخ‌ها، پیوست‌ها و ایمیل‌هایی که تیکت از آن‌ها ایجاد شده است حذف می‌شوند. این عمل قابل بازگشت نیست.',
         'test_connection' => 'آزمایش اتصال',

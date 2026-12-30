@@ -121,6 +121,7 @@ return [
         'use_canned_response' => 'Użyj gotowej odpowiedzi',
         'add_comment' => 'Dodaj komentarz',
         'delete' => 'Usuń',
+        'restore' => 'Przywróć',
         'erase_permanently' => 'Usuń trwale',
         'erase_permanently_description' => 'Zgłoszenie, odpowiedzi, załączniki oraz wiadomości e-mail, z których powstało, zostaną usunięte. Tej operacji nie można cofnąć.',
         'test_connection' => 'Testuj połączenie',

@@ -97,7 +97,7 @@ class HeldEmailResource extends Resource
     {
         /** @var class-string<TicketResource> */
         return config('filament-help-desk.admin.resources.ticket')
-            ?? TicketResource::class;
+            ?: TicketResource::class;
     }
 
     public static function canCreate(): bool
