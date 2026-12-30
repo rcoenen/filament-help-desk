@@ -20,7 +20,6 @@ use Filament\Tables\Table;
 use Illuminate\Support\Str;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\DepartmentResource\Pages;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\DepartmentResource\RelationManagers\OperatorsRelationManager;
-use JeffersonGoncalves\FilamentHelpDesk\ConfiguredComponents;
 use JeffersonGoncalves\HelpDesk\Models\Department;
 
 class DepartmentResource extends Resource
@@ -155,7 +154,7 @@ class DepartmentResource extends Resource
 
     public static function shouldRegisterNavigation(): bool
     {
-        return ConfiguredComponents::entry('filament-help-desk.admin.resources', 'department', static::class) !== null;
+        return config('filament-help-desk.admin.resources.department') !== null;
     }
 
     public static function getPages(): array

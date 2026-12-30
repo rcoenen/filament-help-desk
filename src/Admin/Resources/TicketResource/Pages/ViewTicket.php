@@ -427,7 +427,7 @@ class ViewTicket extends ViewRecord
             Actions\DeleteAction::make()
                 ->requiresConfirmation(),
 
-            TicketResource::getRestoreTicketAction(),
+            Actions\RestoreAction::make(),
 
             TicketResource::getEraseTicketAction(),
         ];

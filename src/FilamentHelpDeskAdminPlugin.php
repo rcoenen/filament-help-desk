@@ -27,16 +27,26 @@ class FilamentHelpDeskAdminPlugin implements Plugin
             throw UnsupportedDriverException::operatorPanel('Admin');
         }
 
-        $panel->resources(ConfiguredComponents::group('filament-help-desk.admin.resources', [
+        $resources = config('filament-help-desk.admin.resources', [
             'ticket' => TicketResource::class,
             'department' => DepartmentResource::class,
             'category' => CategoryResource::class,
             'canned_response' => CannedResponseResource::class,
             'email_channel' => EmailChannelResource::class,
             'held_email' => HeldEmailResource::class,
-        ]));
+        ]);
 
-        $panel->widgets(ConfiguredComponents::list('filament-help-desk.admin.widgets'));
+        // A key that is missing or null disables the resource, as the README says.
+        $panel->resources(array_values(array_filter([
+            $resources['ticket'] ?? null,
+            $resources['department'] ?? null,
+            $resources['category'] ?? null,
+            $resources['canned_response'] ?? null,
+            $resources['email_channel'] ?? null,
+            $resources['held_email'] ?? null,
+        ])));
+
+        $panel->widgets(config('filament-help-desk.admin.widgets', []));
     }
 
     public function boot(Panel $panel): void

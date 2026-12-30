@@ -25,7 +25,6 @@ use Illuminate\Support\HtmlString;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\HasTicketForm;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\HasTicketInfolist;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\HasTicketTable;
-use JeffersonGoncalves\FilamentHelpDesk\ConfiguredComponents;
 use JeffersonGoncalves\FilamentHelpDesk\Contracts\KnowledgeBaseProvider;
 use JeffersonGoncalves\FilamentHelpDesk\Driver;
 use JeffersonGoncalves\FilamentHelpDesk\User\Resources\TicketResource\Pages;
@@ -284,7 +283,7 @@ class TicketResource extends Resource
 
     public static function shouldRegisterNavigation(): bool
     {
-        return ConfiguredComponents::one('filament-help-desk.user.resource', static::class) !== null;
+        return config('filament-help-desk.user.resource') !== null;
     }
 
     public static function getPages(): array

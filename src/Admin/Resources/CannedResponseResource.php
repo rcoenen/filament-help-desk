@@ -18,7 +18,6 @@ use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\CannedResponseResource\Pages;
-use JeffersonGoncalves\FilamentHelpDesk\ConfiguredComponents;
 use JeffersonGoncalves\HelpDesk\Models\CannedResponse;
 use JeffersonGoncalves\HelpDesk\Models\Department;
 
@@ -126,7 +125,7 @@ class CannedResponseResource extends Resource
 
     public static function shouldRegisterNavigation(): bool
     {
-        return ConfiguredComponents::entry('filament-help-desk.admin.resources', 'canned_response', static::class) !== null;
+        return config('filament-help-desk.admin.resources.canned_response') !== null;
     }
 
     public static function getPages(): array

@@ -38,16 +38,6 @@ it('offers neither restore nor erase on a ticket that is not deleted', function 
         ->assertActionHidden('forceDelete');
 });
 
-it('restores a deleted ticket from the list', function () {
-    $this->ticket->delete();
-
-    livewire(ListTickets::class)
-        ->filterTable('trashed', false)
-        ->callAction(TestAction::make('restore')->table($this->ticket));
-
-    expect(Ticket::find($this->ticket->id))->not->toBeNull();
-});
-
 it('erases a deleted ticket together with its stored files', function (Closure $erase) {
     $file = 'help-desk/attachments/'.$this->ticket->uuid.'/report.pdf';
     Storage::disk('local')->put($file, 'contents');

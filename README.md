@@ -165,6 +165,7 @@ class AdminPanelProvider extends PanelProvider
 - Canned response CRUD
 - Email channel configuration
 - Full ticket management (all tickets, all statuses)
+- Restoring deleted tickets, from the ticket list with the deleted records filter
 - Stats overview and priority distribution widgets
 
 > **Tip:** You can combine plugins in a single panel. For example, register both `FilamentHelpDeskAdminPlugin` and `FilamentHelpDeskOperatorPlugin` in your admin panel.
@@ -378,7 +379,7 @@ Set `admin.navigation_departments` to `true` to list every active department bel
 
 ### Disabling Resources
 
-You can disable any resource by removing or commenting out its key in the config file. The navigation item will automatically be hidden for any resource whose config key is not present.
+You can disable any resource by removing or commenting out its key in the config file. An admin resource whose config key is not present, or is `null`, is not registered: its navigation item, pages and routes are gone.
 
 For example, to disable the email channel resource in the admin panel:
 

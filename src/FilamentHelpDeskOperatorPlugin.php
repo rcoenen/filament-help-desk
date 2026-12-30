@@ -39,16 +39,16 @@ class FilamentHelpDeskOperatorPlugin implements Plugin
             throw UnsupportedDriverException::operatorPanel('Operator');
         }
 
-        $resource = ConfiguredComponents::one('filament-help-desk.operator.resource', TicketResource::class);
+        $panel->resources(array_filter([
+            config('filament-help-desk.operator.resource', TicketResource::class),
+        ]));
 
-        $panel->resources($resource !== null ? [$resource] : []);
-
-        $panel->widgets(ConfiguredComponents::list('filament-help-desk.operator.widgets'));
+        $panel->widgets(config('filament-help-desk.operator.widgets', []));
 
         if ($this->kanbanEnabled && class_exists(KanbanBoard::class)) {
-            $panel->pages(ConfiguredComponents::group('filament-help-desk.operator.pages', [
-                'kanban' => TicketsKanbanBoard::class,
-            ]));
+            $panel->pages([
+                TicketsKanbanBoard::class,
+            ]);
         }
     }
 

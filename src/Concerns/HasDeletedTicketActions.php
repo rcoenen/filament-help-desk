@@ -5,24 +5,16 @@ declare(strict_types=1);
 namespace JeffersonGoncalves\FilamentHelpDesk\Concerns;
 
 use Filament\Actions\ForceDeleteAction;
-use Filament\Actions\RestoreAction;
 use JeffersonGoncalves\HelpDesk\Models\Ticket;
 use JeffersonGoncalves\HelpDesk\Services\TicketEraser;
 
 /**
- * Restoring and erasing a deleted ticket. Both build on Filament's own actions,
- * which only show on a soft-deleted record and ask the ticket policy, when
- * there is one, for "restore" and "forceDelete".
+ * Erasing a deleted ticket. Builds on Filament's own action, which only shows
+ * on a soft-deleted record and asks the ticket policy, when there is one, for
+ * "forceDelete".
  */
 trait HasDeletedTicketActions
 {
-    public static function getRestoreTicketAction(): RestoreAction
-    {
-        return RestoreAction::make()
-            ->label(__('filament-help-desk::filament-help-desk.actions.restore'))
-            ->successNotificationTitle(__('filament-help-desk::filament-help-desk.notifications.ticket_restored'));
-    }
-
     public static function getEraseTicketAction(): ForceDeleteAction
     {
         $label = __('filament-help-desk::filament-help-desk.actions.erase_permanently');

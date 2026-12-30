@@ -11,6 +11,8 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\RestoreAction;
+use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\ViewAction;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\Select;
@@ -27,7 +29,6 @@ use JeffersonGoncalves\FilamentHelpDesk\Concerns\HasDeletedTicketActions;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\HasTicketForm;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\HasTicketInfolist;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\HasTicketTable;
-use JeffersonGoncalves\FilamentHelpDesk\ConfiguredComponents;
 use JeffersonGoncalves\HelpDesk\Enums\TicketPriority;
 use JeffersonGoncalves\HelpDesk\Enums\TicketStatus;
 use JeffersonGoncalves\HelpDesk\Models\Department;
@@ -154,7 +155,7 @@ class TicketResource extends Resource
                     ->hidden(fn (Ticket $record): bool => $record->trashed()),
                 DeleteAction::make()
                     ->requiresConfirmation(),
-                static::getRestoreTicketAction(),
+                RestoreAction::make(),
                 static::getEraseTicketAction(),
             ])
             ->toolbarActions([
@@ -261,6 +262,7 @@ class TicketResource extends Resource
                         ->deselectRecordsAfterCompletion(),
 
                     DeleteBulkAction::make(),
+                    RestoreBulkAction::make(),
                 ]),
             ]);
     }
@@ -274,7 +276,7 @@ class TicketResource extends Resource
 
     public static function shouldRegisterNavigation(): bool
     {
-        return ConfiguredComponents::entry('filament-help-desk.admin.resources', 'ticket', static::class) !== null;
+        return config('filament-help-desk.admin.resources.ticket') !== null;
     }
 
     public static function getPages(): array

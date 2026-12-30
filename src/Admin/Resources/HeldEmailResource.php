@@ -14,7 +14,6 @@ use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\HeldEmailResource\Pages;
-use JeffersonGoncalves\FilamentHelpDesk\ConfiguredComponents;
 use JeffersonGoncalves\HelpDesk\Models\InboundEmail;
 use JeffersonGoncalves\HelpDesk\Services\InboundEmailService;
 
@@ -97,7 +96,7 @@ class HeldEmailResource extends Resource
     protected static function getTicketResource(): string
     {
         /** @var class-string<TicketResource> */
-        return ConfiguredComponents::entry('filament-help-desk.admin.resources', 'ticket', TicketResource::class)
+        return config('filament-help-desk.admin.resources.ticket')
             ?? TicketResource::class;
     }
 
@@ -216,7 +215,7 @@ class HeldEmailResource extends Resource
 
     public static function shouldRegisterNavigation(): bool
     {
-        return ConfiguredComponents::entry('filament-help-desk.admin.resources', 'held_email', static::class) !== null;
+        return config('filament-help-desk.admin.resources.held_email') !== null;
     }
 
     public static function getPages(): array
