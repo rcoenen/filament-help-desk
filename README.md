@@ -373,10 +373,6 @@ To disable all widgets for a panel, set it to an empty array:
 ],
 ```
 
-### Departments in the Admin Menu
-
-Set `admin.navigation_departments` to `true` to list every active department below Tickets. Each item opens the list with only that department's tickets and shows how many of them are open.
-
 ### Disabling Resources
 
 You can disable any resource by removing or commenting out its key in the config file. An admin resource whose config key is not present, or is `null`, is not registered: its navigation item, pages and routes are gone.

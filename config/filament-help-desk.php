@@ -61,8 +61,6 @@ return [
         'navigation_group' => 'Help Desk',
         'navigation_icon' => 'heroicon-o-cog-6-tooth',
         'navigation_sort' => null,
-        // List every active department below Tickets, with its number of open tickets.
-        'navigation_departments' => false,
         'resources' => [
             'ticket' => JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\TicketResource::class,
             'department' => DepartmentResource::class,

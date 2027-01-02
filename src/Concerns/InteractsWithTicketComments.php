@@ -129,7 +129,7 @@ trait InteractsWithTicketComments
         try {
             // Together, because a reply is mailed as soon as it is committed:
             // saved on its own, the mail could leave before its files are here.
-            Driver::isApi() ? $save() : $ticket->getConnection()->transaction($save);
+            Driver::isApi() ? $save() : $ticket->runInTransaction($save);
         } catch (UnauthorizedOperatorException) {
             $this->onUnauthorizedReply($ticket);
 

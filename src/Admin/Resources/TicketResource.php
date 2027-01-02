@@ -16,7 +16,6 @@ use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\ViewAction;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\Select;
-use Filament\Navigation\NavigationItem;
 use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -31,11 +30,8 @@ use JeffersonGoncalves\FilamentHelpDesk\Concerns\HasTicketInfolist;
 use JeffersonGoncalves\FilamentHelpDesk\Concerns\HasTicketTable;
 use JeffersonGoncalves\HelpDesk\Enums\TicketPriority;
 use JeffersonGoncalves\HelpDesk\Enums\TicketStatus;
-use JeffersonGoncalves\HelpDesk\Models\Department;
 use JeffersonGoncalves\HelpDesk\Models\Ticket;
 use JeffersonGoncalves\HelpDesk\Services\TicketService;
-
-use function Filament\Support\original_request;
 
 class TicketResource extends Resource
 {
@@ -64,57 +60,6 @@ class TicketResource extends Resource
     public static function getNavigationLabel(): string
     {
         return __('filament-help-desk::filament-help-desk.navigation.tickets');
-    }
-
-    /**
-     * With `admin.navigation_departments` on, each active department follows as an item of its
-     * own: the list with only its tickets, and how many of them are open.
-     *
-     * @return array<NavigationItem>
-     */
-    public static function getNavigationItems(): array
-    {
-        $items = parent::getNavigationItems();
-
-        if ($items === [] || ! config('filament-help-desk.admin.navigation_departments', false)) {
-            return $items;
-        }
-
-        $chosen = fn (): ?string => static::getNavigationDepartment();
-        $onTickets = static::getNavigationItemActiveRoutePattern();
-        $items[0]->isActiveWhen(fn (): bool => $chosen() === null && original_request()->routeIs($onTickets));
-
-        $open = Ticket::query()->open()->toBase()
-            ->selectRaw('department_id, count(*) as aggregate')
-            ->groupBy('department_id')
-            ->pluck('aggregate', 'department_id');
-
-        foreach (Department::query()->active()->ordered()->get() as $department) {
-            $key = (string) $department->getKey();
-            $count = (int) ($open[$department->getKey()] ?? 0);
-
-            $items[] = NavigationItem::make($department->name)
-                ->key(static::class.'.'.$key)
-                ->group(static::getNavigationGroup())
-                ->sort(static::getNavigationSort())
-                ->badge($count > 0 ? (string) $count : null)
-                ->isActiveWhen(fn (): bool => $chosen() === $key)
-                ->url(static::getUrl('index', ['filters' => ['department_id' => ['value' => $key]]]));
-        }
-
-        return $items;
-    }
-
-    /** The department the list is limited to by its address, for the item to light up. */
-    protected static function getNavigationDepartment(): ?string
-    {
-        if (! original_request()->routeIs(static::getRouteBaseName().'.index')) {
-            return null;
-        }
-
-        $value = original_request()->query('filters')['department_id']['value'] ?? null;
-
-        return is_string($value) && $value !== '' ? $value : null;
     }
 
     public static function getModelLabel(): string

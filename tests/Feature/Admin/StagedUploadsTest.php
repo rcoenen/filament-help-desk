@@ -2,6 +2,7 @@
 
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 use JeffersonGoncalves\FilamentHelpDesk\Admin\Resources\TicketResource\Pages\ViewTicket as AdminViewTicket;
 use JeffersonGoncalves\FilamentHelpDesk\Operator\Resources\TicketResource\Pages\ViewTicket as OperatorViewTicket;
@@ -9,13 +10,18 @@ use JeffersonGoncalves\FilamentHelpDesk\Tests\Factories\DepartmentFactory;
 use JeffersonGoncalves\FilamentHelpDesk\Tests\Factories\TicketFactory;
 use JeffersonGoncalves\FilamentHelpDesk\Tests\Factories\UserFactory;
 use JeffersonGoncalves\HelpDesk\Events\AttachmentAdded;
+use JeffersonGoncalves\HelpDesk\Events\CommentAdded;
+use JeffersonGoncalves\HelpDesk\Listeners\SendCommentAddedNotification;
 use JeffersonGoncalves\HelpDesk\Models\TicketAttachment;
+use JeffersonGoncalves\HelpDesk\Notifications\NewCommentNotification;
 use Livewire\Features\SupportFileUploads\FileUploadConfiguration;
 
 use function Pest\Livewire\livewire;
 
-it('leaves no file behind when a reply is refused or storing an upload fails', function (string $panel, string $page) {
+it('leaves no reply, file or mail behind when a reply is refused or its second file fails', function (string $panel, string $page) {
     Storage::fake('local');
+    Notification::fake();
+    Event::listen(CommentAdded::class, SendCommentAddedNotification::class);
     filament()->setCurrentPanel(filament()->getPanel($panel));
 
     $owner = UserFactory::new()->create();
@@ -49,14 +55,19 @@ it('leaves no file behind when a reply is refused or storing an upload fails', f
     $submit();
     expect($ticket->comments()->count())->toBe(0)
         ->and($stored())->toBe([]);
+    Notification::assertNothingSent();
 
     $this->actingAs($owner);
     $submit();
     expect(TicketAttachment::query()->count())->toBe(2)
         ->and(TicketAttachment::query()->pluck('file_name')->all())->toBe(['one.pdf', 'two.pdf'])
         ->and($stored())->toHaveCount(2);
+    Notification::assertSentTimes(NewCommentNotification::class, 1);
 
-    Event::listen(AttachmentAdded::class, fn () => throw new RuntimeException('Disk trouble'));
+    // The second file, because the first is then already saved.
+    Event::listen(AttachmentAdded::class, fn (AttachmentAdded $event) => $event->attachment->file_name === 'two.pdf'
+        ? throw new RuntimeException('Disk trouble')
+        : null);
     $staged = fn (): int => count(FileUploadConfiguration::storage()->allFiles());
     $before = $staged();
     expect($submit)->toThrow(RuntimeException::class, 'Disk trouble')
@@ -64,6 +75,7 @@ it('leaves no file behind when a reply is refused or storing an upload fails', f
         ->and($staged())->toBeGreaterThan($before)
         ->and($stored())->toHaveCount(2)
         ->and($ticket->comments()->count())->toBe(1);
+    Notification::assertSentTimes(NewCommentNotification::class, 1);
 })->with([
     'admin' => ['admin', AdminViewTicket::class],
     'operator' => ['operator', OperatorViewTicket::class],
